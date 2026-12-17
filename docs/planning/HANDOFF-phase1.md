@@ -1,6 +1,6 @@
 # Phase 1 交接紀錄（2026-12-17）
 
-> 以下保留交接當時的狀態。交接後已完成 CF1 查核與整合。擁有者決定保留 E1 兩份標籤，偏離見[凍結紀錄](internal-eval-plan-freeze.md)第 3 節。現況以[專案進度](../PROGRESS.md)與[待決事項](decisions-needed.md)第 13 節為準。
+> 以下保留交接當時的狀態。交接後已完成 CF1 查核與整合。擁有者已確認 JSON Schema 檔採 MIT（[ADR 0012](../adr/0012-licensing.md) 補記）。擁有者決定保留 E1 兩份標籤，偏離見[凍結紀錄](internal-eval-plan-freeze.md)第 3 節。現況以[專案進度](../PROGRESS.md)與[待決事項](decisions-needed.md)第 13 節為準。
 
 擁有者在 2026-12-17 決定：Claude 的用量快用完，停止 Phase 1 的第二個工作流程（W2），改由 Codex 工作者接手。這份文件記錄停下時的狀態與接下來要做的事。已完成的工作都保留，沒有丟棄。
 
@@ -17,7 +17,7 @@
   - 不做對外的品質宣稱；
   - 不改已 Accepted 的 ADR 的決策內容；
   - 只推 origin，不碰 main，不合併。
-- 授權：schema 檔暫標 MIT，合併前要擁有者確認（ADR 0012 的 2026-12-17 補記）。新檔案依 `REUSE.toml` 標示，`reuse lint` 要通過。
+- 授權：JSON Schema 檔採 MIT（交接後已確認）。新檔案依 `REUSE.toml` 標示，`reuse lint` 要通過。
 - 工作筆記（未公開）不在 repo。下文的 `p1-formal/…` 等路徑都是工作筆記內的相對路徑；筆記根目錄的位置向擁有者或協調者索取。
 
 ## 2. 已完成
@@ -27,7 +27,7 @@
 | 項目 | 檔案 | 狀態 |
 |---|---|---|
 | 內部評估計畫（第 3 項交付） | [internal-eval-plan.md](internal-eval-plan.md)、[凍結紀錄](internal-eval-plan-freeze.md) | 完成，已凍結 |
-| Schema v0（第 4 項交付） | `schemas/`、`data/profiles/formal.json`、`tools/validate_schemas.py`、[schemas-v0.md](schemas-v0.md)、ADR 0012 補記 | 完成；授權待擁有者確認 |
+| Schema v0（第 4 項交付） | `schemas/`、`data/profiles/formal.json`、`tools/validate_schemas.py`、[schemas-v0.md](schemas-v0.md)、ADR 0012 補記 | 完成，授權已於交接後確認 |
 | 編譯核心閘門（第 5 項交付） | [compiled-core-gate.md](compiled-core-gate.md) | 完成；門檻是提案，待擁有者確認 |
 | 治理清單（第 6 項交付） | [governance.md](governance.md) | 完成；貢獻者條款是提案（DCO 1.1 加 CC0 原創聲明） |
 
@@ -100,7 +100,6 @@ W1 每一部分都經過撰寫、對抗式查核、修訂，最後做過一次�
 
 ## 5. 待擁有者決定的事（目前收集到的）
 
-- schema 檔的授權：建議 MIT，目前是暫標，合併前要確認（ADR 0012 補記）。
 - 編譯核心閘門的門檻：[compiled-core-gate.md](compiled-core-gate.md) 的 G-1 到 G-17，包括是否做 G15 訪談。
 - O2：缺資訊規則進不進 MVP。CF1 的建議是延後。
 - 貢獻者條款：提案是 DCO 1.1 加 CC0 原創聲明。記錄方式（新 ADR 或在 ADR 0012 補記）也要擁有者決定。

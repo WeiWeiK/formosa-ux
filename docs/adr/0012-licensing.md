@@ -2,7 +2,7 @@
 
 | 欄位 | 內容 |
 |---|---|
-| 狀態 | Accepted（2026-12-17）。專案擁有者在 Phase 0 追蹤項目上對 D1 選了方案 C。四種邊界情形、貢獻者條款與商標查詢（D7）仍待決定。 |
+| 狀態 | Accepted（2026-12-17）。專案擁有者在 Phase 0 追蹤項目上對 D1 選了方案 C。同日補記：JSON Schema 檔採 MIT。其餘三種邊界情形、貢獻者條款與商標查詢（D7）仍待決定。 |
 | 日期 | 2026-12-17（接受）；證據日期 2026-12-16 |
 | 決策者 | 專案擁有者 |
 | 取代 | 無 |
@@ -116,11 +116,14 @@ E1 held-out 兩部分合計有 15/360 則與量測語料中的字串完全相同
 | 路徑 | 授權 | 說明 |
 |---|---|---|
 | `docs/**`、`README.md`、`AGENTS.md` | CC-BY-4.0 | 文件中附出處的簡短引文，仍依原權利人的條款，不因為放在文件裡就變成 CC BY 4.0。[../research/README.md](../research/README.md) 也寫明這一點 |
+| `schemas/*.schema.json` | MIT | 2026-12-17 補記，見邊界情形 1 |
+| `tools/**` | MIT | 驗證工具 |
+| `schemas/examples/**`、`data/profiles/**` | CC-BY-4.0 | 範例與 profile 資料 |
 | `LICENSE` | 不標示 | 這個檔案就是 MIT 全文。REUSE 3.3 的 Covered Files 不含根目錄的 `LICENSE`，`reuse lint` 不檢查它。若 `reuse lint` 對它報錯，改標為 MIT |
 
 - 每一筆標示的著作權行都是 `2026 LambertWayne Tech Ltd.`，與根目錄 `LICENSE` 相同。
 - 還不存在的路徑，不預先寫進 `REUSE.toml`。
-- `LICENSES/` 只放有檔案使用的授權全文：REUSE 3.3 不允許放沒有任何檔案使用的授權。2026-12-17 只有 `CC-BY-4.0.txt`。MIT 與 CC0-1.0 的全文，在第一個 MIT 程式碼檔、第一份 CC0 原創語料加入的同一個變更裡放入。
+- `LICENSES/` 只放有檔案使用的授權全文：REUSE 3.3 不允許放沒有任何檔案使用的授權。2026-12-17 補記：現有 `CC-BY-4.0.txt` 與 `MIT.txt`。第一份 CC0 原創語料加入時再放入 CC0-1.0 全文。
 
 ### 未來路徑的預定對照
 
@@ -128,34 +131,24 @@ E1 held-out 兩部分合計有 15/360 則與量測語料中的字串完全相同
 
 | 內容 | 授權 |
 |---|---|
-| 程式碼 | MIT |
+| 程式碼與 JSON Schema 檔 | MIT |
 | 規則與用語資料 | CC-BY-4.0 |
 | 100% 原創的評估語料 | CC0-1.0 |
 | 第三方衍生的資料 | 逐檔保留原授權（例如 OGDL-Taiwan-1.0、Unicode-3.0、Apache-2.0），並記錄出處與顯名 |
 
-### 還沒有決定的邊界情形
+### 授權邊界情形
 
-C13 沒有分析下列四種情形，這次也沒有決定。第一個這類檔案入庫時再決定，並補記在本 ADR：
+C13 沒有分析下列四種情形。各類檔案首次入庫時，由擁有者決定授權並補記在本 ADR。
 
-1. JSON Schema 檔：算程式碼（MIT）還是資料（CC BY 4.0）。
-2. 規則 ID 清單：同上。
+1. JSON Schema 檔：2026-12-17 確認採 MIT，見下方補記。
+2. 規則 ID 清單：算程式碼（MIT）還是資料（CC BY 4.0）。
 3. 由規則資料產生的匯出檔（Vale、Weblate、Crowdin）：同上。
 4. 同時出現在書面規範與評估語料中的例句：同一句話放在兩處，就會落在 CC BY 4.0 與 CC0 1.0 兩種授權下。
 
-（2026-12-17 補記）邊界情形 1（JSON Schema 檔）仍未決定。Phase 1 加入第一批 schema 檔，暫時這樣處理：
+**2026-12-17 補記。** 擁有者決定 JSON Schema 檔採 MIT。驗證工具與程式碼產生器會讀取這些檔案，下游也能把它們和程式碼一起散布。
 
-- 新檔案是 `schemas/report.schema.json`、`schemas/rules.schema.json`、`schemas/profile.schema.json`，說明見 [../planning/schemas-v0.md](../planning/schemas-v0.md)。
-- `REUSE.toml` 暫時把 `schemas/*.schema.json` 標為 MIT。這是 Phase 1 協調者的建議，不是決定；合併到 main 之前，由擁有者確認或改定。之後加入的 schema 檔（例如情境事實的 `schemas/context-facts.schema.json`）由同一條標示涵蓋，一樣是暫定。
-- 「影響與長期維護」寫遇到邊界情形要「先決定、補記在本 ADR，再入庫」。這次擁有者還沒有決定；依擁有者 2026-12-17 對 Phase 1 的指示（不自行決定，先暫標建議的授權，合併前由擁有者確認），檔案先帶著暫定的標示放在 Phase 1 的工作分支，等擁有者決定後才合併到 main。
-- 建議 MIT 的理由：
-  - schema 是可執行的介面契約，由驗證工具與程式碼產生器讀取。ADR 0004 把規則資料加 JSON Schema 當成與實作語言無關的契約。
-  - 下游常把 schema 複製進自己的程式碼。
-  - CC 與 FSF 都建議軟體不要用 CC 授權（見「採用理由」第 1 點）。
-  - 有創作性的內容（規則文字、用語、範例）放在資料檔，維持 CC BY 4.0。
-- 所以 schema 不列舉規則 ID（只用 `pattern` 規定格式），也不放例句；驗證工具 `tools/validate_schemas.py` 拒絕 `examples` 關鍵字。邊界情形 2 與 4 這次沒有觸發。範例檔 `schemas/examples/**` 標 CC BY 4.0。
-- 擁有者若改選 CC BY 4.0，只要改 `REUSE.toml` 中 `schemas/*.schema.json` 那一條。目前沒有外部貢獻者，改授權不需要其他人同意。`LICENSES/MIT.txt` 照樣保留，`tools/` 的程式碼使用它。
-- `LICENSES/MIT.txt` 在同一個變更中加入，使用它的是三個 schema 檔（暫定）與 `tools/validate_schemas.py`。「現有路徑的標示」中「2026-12-17 只有 `CC-BY-4.0.txt`」與「影響與長期維護」中「現在只有 CC-BY-4.0」，寫的都是這次變更之前的狀態。
-- 邊界情形 2、3、4 與貢獻者條款，仍未決定。
+- [REUSE.toml](../../REUSE.toml) 的 `schemas/*.schema.json` 涵蓋報告、規則資料、profile 與情境事實四份 [Schema v0](../planning/schemas-v0.md)。[MIT 全文](../../LICENSES/MIT.txt)與根目錄的 `LICENSE` 相同。
+- 規則文字、用語、範例與 profile 資料仍採 CC BY 4.0。Schema 只規定規則 ID 的格式，不列舉 ID，也不放例句。邊界情形 2 至 4 仍待決定。
 
 ### 其他沒有決定或要沿用的細節
 
@@ -187,8 +180,8 @@ C13 的證據：
 | 授權組合（D1） | 已決定（2026-12-17）：方案 C；替代方案 D 沒有採用 | `LICENSES/`、`REUSE.toml`、每個資料檔的授權標示；ADR 0011 的原創語料可以用 CC0 |
 | 現有路徑的標示 | 已決定，見「現有路徑的標示」 | — |
 | 未來路徑 | 依「未來路徑的預定對照」 | 新增檔案時的標示 |
-| 四種邊界情形 | 未決定：第一個這類檔案入庫時決定，補記在本 ADR | 這些檔案的授權標示 |
-| 邊界情形 1：JSON Schema 檔 | （2026-12-17 補記）未決定。暫標 MIT，合併到 main 之前由擁有者確認或改定；見「還沒有決定的邊界情形」的補記 | `REUSE.toml` 中 `schemas/*.schema.json` 的標示 |
+| 邊界情形 1：JSON Schema 檔 | 2026-12-17 補記：擁有者已確認採 MIT | `REUSE.toml` 的 `schemas/*.schema.json` |
+| 邊界情形 2 至 4 | 各類檔案首次入庫時決定，補記在本 ADR | 這些檔案的授權標示 |
 | 貢獻者條款 | 未決定 | 接受外部 PR 的流程 |
 | 商標查詢（D7） | 未決定：發布任何套件之前完成 | 套件名稱（ADR 0004） |
 
@@ -201,7 +194,7 @@ C13 的證據：
 
 ## 影響與長期維護
 
-- `LICENSES/` 只放有檔案使用的授權全文，現在只有 CC-BY-4.0。MIT、CC0-1.0 的全文，等第一個這類檔案加入時再放；OGDL-Taiwan-1.0、Unicode-3.0、Apache-2.0 的全文，等真的收錄樂詞網、Unicode 或 Apache-2.0 的資料時再加。`OGDL-Taiwan-1.0` 在 SPDX 清單內，但不是 OSI 核可的授權。
+- `LICENSES/` 只放有檔案使用的授權全文，現有 CC-BY-4.0 與 MIT。CC0-1.0 的全文等首份原創語料加入時再放；OGDL-Taiwan-1.0、Unicode-3.0、Apache-2.0 的全文，等真的收錄樂詞網、Unicode 或 Apache-2.0 的資料時再加。`OGDL-Taiwan-1.0` 在 SPDX 清單內，但不是 OSI 核可的授權。
 - 新增檔案時，依「未來路徑的預定對照」標示。遇到四種邊界情形之一，先決定、補記在本 ADR，再入庫。
 - 第三方顯名由程式依資料檔的出處欄位產生（ADR 0002 的 sources 欄位），OGDL 照附件格式。OGDL 對顯名錯誤的後果重，手寫容易出錯（`verify/licences.md` 新風險 10）。
 - 樂詞網資料改版時，要重新下載 OGDL CSV，並更新顯名中的年份與資料版本。

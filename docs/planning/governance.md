@@ -77,7 +77,7 @@
 1. **CONTRIBUTING**
    - AGENTS.md 已經有大部分內容：授權標示、不複製第三方文字、不放 held-out 題目、ADR 流程、commit 前的檢查。它的讀者是擁有者指派的 agent 與開發者；CONTRIBUTING 寫給團隊以外的人，指向 AGENTS.md。
    - 至少要寫：各路徑的授權（ADR 0012）；貢獻者條款與 CC0 語料的原創聲明（第 4 節）；哪些內容不收（licensing.md 第 3.4 節）；規則與用語提案要附什麼（第 9 列）；架構或政策層級的提案照 ADR 流程（第 8 列）。
-   - JSON Schema 檔的授權是 ADR 0012 的邊界情形 1，Phase 1 先暫定、等擁有者確認。規則 ID 清單、匯出檔、同時放在規範與語料中的例句（邊界情形 2 到 4）還沒有決定。CONTRIBUTING 至少要說明這幾類檔案先問維護者。
+   - 擁有者已確認 JSON Schema 檔採 MIT（ADR 0012 補記）。規則 ID 清單、匯出檔、同時放在規範與語料中的例句（邊界情形 2 到 4）還沒有決定。CONTRIBUTING 至少要說明這幾類檔案先問維護者。
    - 要引用 DCO 1.1 或行為準則的原文網址時，這些網址目前不在證據中。依 AGENTS.md「只使用證據中引用過的 URL」，寫之前先查核，並登記到來源清單。
    - DCO 1.1 的原文也是第三方文字。CONTRIBUTING 以連結指向原文，另寫繁體中文的說明，不附自己的翻譯。DCO 原文的授權條件（例如能不能翻譯或修改）Phase 0 沒有查（UNKNOWN）；要整份放進 repo，跟行為準則一樣，先經擁有者同意（第 2 列）。
 2. **CODE_OF_CONDUCT**
@@ -175,7 +175,7 @@ ADR 0012 沒有決定貢獻者條款。本節是提案，不是決定。ADR 0012
 
 - 第一輪曾提議貢獻者簽 DCO（`dossiers/nlp-context-and-evaluation.md` §6.1 第 6 點）。第二輪的授權查核只在待查的宣稱中提到它，沒有分析（`verify/licences.md` C13）。
 - 現在沒有外部貢獻者。內容都出自擁有者與擁有者指派的 agent；`REUSE.toml` 的每一筆標示只有一個著作權人。
-- repo 有多種授權：程式碼 MIT；文件、書面規範、規則與用語資料 CC BY 4.0；只有 100% 原創的評估語料用 CC0 1.0；第三方資料保留原授權（ADR 0012）。
+- repo 有多種授權：程式碼與 JSON Schema 檔採 MIT。文件、書面規範、規則與用語資料 CC BY 4.0；只有 100% 原創的評估語料用 CC0 1.0；第三方資料保留原授權（ADR 0012）。
 - 之後要改程式碼授權（例如從 MIT 改成 Apache-2.0），要全部既有貢獻者同意，貢獻者越多越難（`verify/licences.md` C13、新風險 8）。實例：MCP 規格的 repo 從 MIT 轉為 Apache-2.0，新貢獻用 Apache-2.0，沒有取得同意的舊貢獻仍是 MIT（`dossiers/agent-ci-integration.md` §4，round 1 VERIFIED，round 2 沒有重查）。
 - ADR 0012 的重新檢討條件中，有兩條可能牽動程式碼授權：採用者或貢獻者要求明示的專利授權（方案 D）；ADR 0004 的閘門決定加做編譯核心，例如用 Rust 時方案 E 的分量不同（見 [compiled-core-gate.md](compiled-core-gate.md)）。
 

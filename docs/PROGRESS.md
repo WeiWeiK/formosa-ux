@@ -2,7 +2,7 @@
 
 - 最後更新：2026-12-17
 - 目前狀態：Phase 1 設計與試行已完成，[路線圖](planning/roadmap.md)第 4 節的 5/5 項閘門條件已達成。已有開發用的 Schema 驗證工具，還沒有產品文字檢查器。
-- 下一步：合併前請擁有者確認 JSON Schema 檔的授權。O1、O2 與其他提案見[待決事項](planning/decisions-needed.md)第 13 節。Phase 2 尚未開始。
+- 下一步：請擁有者決定 O1、O2 與其他提案，見[待決事項](planning/decisions-needed.md)第 13 節。Phase 2 尚未開始。
 
 > 引用說明：文中的 `verify/…`、`experiments/…`、`gaps/…`、`dossiers/…`、`spikes/…`，以及專案需求文件 REQUIREMENTS，都是 Phase 0 工作筆記（未公開），不在本 repo。REQUIREMENTS 各節的摘要見 [requirements-summary.md](planning/requirements-summary.md)。方括號內是 95% 信賴區間。
 
@@ -20,7 +20,7 @@ Phase 0 做了三輪研究，再做一次綜合，把結論寫進本 repo 的 `d
 
 | 編號 | 決定 | 對工作的影響 |
 |---|---|---|
-| D1 授權 | 方案 C：程式碼 MIT；文件、書面規範、規則與用語資料 CC BY 4.0；100% 原創的評估語料 CC0 1.0；第三方資料保留原授權；用 REUSE 3.3 管理 | `docs/`、`README.md`、`AGENTS.md` 標為 CC BY 4.0。新路徑在加入時才寫進 `REUSE.toml`。`LICENSES/` 只放有檔案使用的授權全文，目前有 CC BY 4.0 與 MIT |
+| D1 授權 | 方案 C：程式碼與 JSON Schema 檔採 MIT。文件、書面規範、規則與用語資料 CC BY 4.0；100% 原創的評估語料 CC0 1.0；第三方資料保留原授權；用 REUSE 3.3 管理 | `docs/`、`README.md`、`AGENTS.md` 標為 CC BY 4.0。新路徑在加入時才寫進 `REUSE.toml`。`LICENSES/` 只放有檔案使用的授權全文，目前有 CC BY 4.0 與 MIT |
 | D2 預設 profile | ADR 0010 方案 B，預設「正式」（`formal`）：稱謂用「您」、祈使句前多半加「請」、UI 冒號用全形 | 不稱它為臺灣標準；專案可以換 profile。另外五個開關的預設值在 Phase 2 附證據提出 |
 | D3 母語標註 | (c) 不出預算 | 不做公開的品質宣稱；數字只當內部參考；Phase 1 的評估計畫改成內部開發集的計畫；母語 benchmark 沒有排程 |
 | D4 外部 LLM 實驗 | (c) 先不做 | G4、G6、G7 不做；路線中沒有語意層；skill 與 AGENTS.md 只當建議；不為了實驗把專案內容送到其他模型服務或付費 API（擁有者指派、在 repo 裡工作的開發 agent 不算在內） |
@@ -49,7 +49,7 @@ Phase 0 做了三輪研究，再做一次綜合，把結論寫進本 repo 的 `d
 
 已決定的項目中，還有幾個細節沒定：
 
-- D1：JSON Schema 檔已暫標 MIT，合併前請擁有者確認。規則 ID 清單、匯出檔及規範與語料共用的例句，等各類檔案首次加入時再定授權，記在 ADR 0012。貢獻者條款建議採 DCO 1.1 加 CC0 原創聲明，待確認。
+- D1：規則 ID 清單、匯出檔及規範與語料共用的例句，等各類檔案首次加入時再定授權，記在 ADR 0012。貢獻者條款建議採 DCO 1.1 加 CC0 原創聲明，待確認。
 - D2：「！」、「之」、確認框標題用問句、中英之間空格、「繼續／開始使用」這五個開關的預設值，Phase 2 提出。
 - D6：第一個發布通路、發布原則與套件名稱仍是提案，跟 D7 一起決定；編譯核心閘門的具體數字在 Phase 1 由擁有者確認（ADR 0004）。
 - O3：是否建立線上測試 repo，要在 Phase 4 的 CI 格式實測之前決定。
@@ -93,7 +93,7 @@ Phase 0 做了三輪研究，再做一次綜合，把結論寫進本 repo 的 `d
 5. **擷取**：33 個 repo 中，有 ≥ 20 個 zh-TW 值的語系檔的 13/33 = 39.4% [22.9, 57.9]，有 ≥ 20 個硬編碼候選字串的 30/33 = 90.9% [75.7, 98.1]；只做語系檔只能涵蓋 5/33 = 15.2% [5.1, 31.9]。所以 MVP 也要有只回報的通用字面值啟發式。PO、ARB、XLIFF、`.properties`、TOML 都是 0/33。效能在 ≤ 26.3 MB 的 repo 上不需要增量模式（`gaps/g12-census.md`）。
 6. **引擎**：自己做小核心，規則資料加 JSON Schema 是單一事實來源；不以 Vale 或 textlint 為必要相依套件（`verify/engines-extraction.md`）。擁有者決定 MVP 參考引擎只用 Python 標準函式庫（D6，ADR 0004）。
 7. **整合**：先做 CLI 加 JSON 報告，再做 15 行以內的 AGENTS.md 片段、CI 格式、skill；MCP 延後。CI 是關卡，agent 整合只是建議（`verify/integration-evaluation.md`）。外部 LLM 實驗不做（D4），所以 skill 與 AGENTS.md 片段對生成品質的效果沒有證據。
-8. **授權**：擁有者選了方案 C（D1）：程式碼 MIT；文件、書面規範、規則與用語資料 CC BY 4.0；100% 原創的語料 CC0 1.0。用 REUSE 3.3 管理。Phase 0 量誤報用的乾淨層 92.9% 是 copyleft 或自訂授權，不能公開（`verify/licences.md`）。
+8. **授權**：擁有者選了方案 C（D1）：程式碼與 JSON Schema 檔採 MIT。文件、書面規範、規則與用語資料 CC BY 4.0；100% 原創的語料 CC0 1.0。用 REUSE 3.3 管理。Phase 0 量誤報用的乾淨層 92.9% 是 copyleft 或自訂授權，不能公開（`verify/licences.md`）。
 9. **原則**：17 條內容設計原則中 16 條 VERIFIED；#15「以第二人稱稱呼使用者」CONTESTED（`gaps/g16-principles.md`）。有爭議的慣例做成 profile 開關。擁有者選的預設 profile 是「正式」（D2），專案可以換。
 10. **名稱**：2026-12-16 查核時，完全同名的套件、帳號與網域都未被使用，發布前要重查；相近名稱很擠；商標狀態 UNKNOWN（`verify/licences.md` C14）。
 
@@ -138,10 +138,9 @@ Phase 0 做了三輪研究，再做一次綜合，把結論寫進本 repo 的 `d
 
 ## 6. 下一步
 
-1. 合併前確認 Schema 授權，補記 ADR 0012，更新 `REUSE.toml`。不要把暫標當成定案。
-2. 請擁有者決定 O1、O2、編譯核心門檻與 G15，並依[待決事項](planning/decisions-needed.md)第 13 節安排治理與 Schema 問題。Phase 2 寫規則前先處理規則 ID 與證據欄位。
-3. Phase 2 依證據提出其餘五個開關的預設值，再另寫 prereg 重算。新的盲標要把工作目錄與凍結輸出分開。
-4. 跨模型重標須經擁有者核准計畫修訂並另寫 prereg。本次未做。母語標註與外部 LLM 實驗仍未排期。
+1. 請擁有者決定 O1、O2、編譯核心門檻與 G15，並依[待決事項](planning/decisions-needed.md)第 13 節安排治理與 Schema 問題。Phase 2 寫規則前先處理規則 ID 與證據欄位。
+2. Phase 2 依證據提出其餘五個開關的預設值，再另寫 prereg 重算。新的盲標要把工作目錄與凍結輸出分開。
+3. 跨模型重標須經擁有者核准計畫修訂並另寫 prereg。本次未做。母語標註與外部 LLM 實驗仍未排期。
 
 ## 7. 文件地圖
 
@@ -186,3 +185,4 @@ Phase 0 做了三輪研究，再做一次綜合，把結論寫進本 repo 的 `d
 - 2026-12-17：依 Phase 0 文件審查修正數字、區間、用詞與交叉引用；新增 [requirements-summary.md](planning/requirements-summary.md)。證據日期仍是 2026-12-16。
 - 2026-12-17：記錄擁有者的決定（D1、D2、D3、D4、D6、O4，以及 O3 的 Phase 0 部分）。12 份 ADR 改為 Accepted；新增 `LICENSES/` 與 `REUSE.toml`；README、AGENTS.md、規劃文件（含 [decisions-needed.md](planning/decisions-needed.md)）與研究文件跟著更新。
 - 2026-12-17：整合 Phase 1。核對凍結計畫與 CF1，記錄 E1 的事後例外及 G12 重標的限制，更新閘門、待決事項與文件地圖。
+- 2026-12-17：擁有者確認 JSON Schema 檔採 MIT。已補記 [ADR 0012](adr/0012-licensing.md)，更新授權對照與待決事項。Schema 範例與 profile 資料仍採 CC BY 4.0。

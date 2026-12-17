@@ -3,7 +3,7 @@
 
 > 狀態：Phase 1 設計與試行已完成，尚無可安裝的產品文字檢查器。
 
-目前可用 [Schema v0](docs/planning/schemas-v0.md) 和驗證工具檢查資料格式。合併前仍須由擁有者確認 JSON Schema 檔的授權。
+目前可用 [Schema v0](docs/planning/schemas-v0.md) 和驗證工具檢查資料格式。
 
 ## 這個專案要做什麼
 
@@ -66,12 +66,12 @@ Formosa UX 的方向是一個離線、確定性、授權開放的品質層，檢
 
 | 內容 | 授權 |
 |---|---|
-| 程式碼 | MIT（[LICENSE](LICENSE)） |
-| 文件、書面規範、規則與用語資料 | CC BY 4.0 |
+| 程式碼與 JSON Schema 檔 | [MIT](LICENSES/MIT.txt) |
+| 文件、書面規範、規則與用語資料、Schema 範例與 profile 資料 | CC BY 4.0 |
 | 評估語料（只限 100% 原創：沒有第三方字串，也沒有樂詞網內容） | CC0 1.0 |
 | 第三方資料 | 保留原授權 |
 
-授權用 REUSE 3.3 管理：各路徑的授權寫在 [REUSE.toml](REUSE.toml)，用到的授權全文放在 [LICENSES/](LICENSES/)。目前 `docs/`、`README.md`、`AGENTS.md` 標為 CC BY 4.0；文件中有出處的簡短引文仍依原權利人的條件，見 ADR 0012。Schema 範例與 profile 資料用 CC BY 4.0，驗證工具用 MIT，JSON Schema 檔暫標 MIT。分析與理由見 [licensing.md](docs/research/licensing.md)。
+授權用 REUSE 3.3 管理：各路徑的授權寫在 [REUSE.toml](REUSE.toml)，用到的授權全文放在 [LICENSES/](LICENSES/)。目前 `docs/`、`README.md`、`AGENTS.md` 標為 CC BY 4.0；文件中有出處的簡短引文仍依原權利人的條件，見 ADR 0012。分析與理由見 [licensing.md](docs/research/licensing.md)。
 
 ## English summary
 
@@ -96,6 +96,6 @@ Formosa UX 的方向是一個離線、確定性、授權開放的品質層，檢
 - Of 33 Taiwanese repositories sampled across 11 strata (10 technology stacks plus government and civic tech; a non-random sample), 30/33 have at least 20 hard-coded zh-TW candidate strings (90.9% [75.7%, 98.1%]); parsing locale files alone covers 5/33 (15.2% [5.1%, 31.9%]).
 - 你/您 (informal/formal "you") and colon width differ across the zh-TW locale files of 13 shipped international products, and style guides disagree on 請 ("please"), so these become profile switches.
 
-**Licence:** the owner chose scheme C ([ADR 0012](docs/adr/0012-licensing.md)). Code is MIT ([LICENSE](LICENSE)). Documentation, the written specification and rule and term data are CC BY 4.0. The evaluation corpus is CC0 1.0, but only where it is 100% original, with no third-party strings and no content from the NAER term bank (樂詞網). Third-party data keeps its own licence. Licensing is managed with REUSE 3.3: per-path licensing is in [REUSE.toml](REUSE.toml), and the texts of the licences in use are in [LICENSES/](LICENSES/). Today `docs/`, `README.md` and `AGENTS.md` are CC BY 4.0; short attributed quotations in the docs stay under their owners' terms (see ADR 0012). Examples and profile data use CC BY 4.0. The validator uses MIT. The MIT licence for JSON Schema files is provisional. The analysis is in [licensing.md](docs/research/licensing.md) (in Traditional Chinese).
+**Licence:** the owner chose scheme C ([ADR 0012](docs/adr/0012-licensing.md)). Code and JSON Schema files use the [MIT licence](LICENSES/MIT.txt). Documentation, the written specification and rule and term data are CC BY 4.0. The evaluation corpus is CC0 1.0, but only where it is 100% original, with no third-party strings and no content from the NAER term bank (樂詞網). Third-party data keeps its own licence. Licensing is managed with REUSE 3.3: per-path licensing is in [REUSE.toml](REUSE.toml), and the texts of the licences in use are in [LICENSES/](LICENSES/). Today `docs/`, `README.md` and `AGENTS.md` are CC BY 4.0; short attributed quotations in the docs stay under their owners' terms (see ADR 0012). Examples and profile data use CC BY 4.0. The analysis is in [licensing.md](docs/research/licensing.md) (in Traditional Chinese).
 
-**Next:** The owner needs to confirm the JSON Schema licence before merge. See [PROGRESS.md](docs/PROGRESS.md), the [Phase 0 report](docs/research/phase-0-report.md) (both in Traditional Chinese) and the [ADR index](docs/adr/README.md).
+**Next:** See [PROGRESS.md](docs/PROGRESS.md), the [Phase 0 report](docs/research/phase-0-report.md) (both in Traditional Chinese) and the [ADR index](docs/adr/README.md).

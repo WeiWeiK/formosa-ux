@@ -1,7 +1,7 @@
 # Schema v0：報告、規則資料、profile 與情境事實
 
 - 版本：Schema 0.1.0，2026-12-17 撰寫。
-- 狀態：提案。四個 schema 檔的授權暫標 MIT，合併到 main 之前由擁有者確認或改定（第 11 節）。
+- 狀態：提案。擁有者已確認四份 JSON Schema 檔採 MIT（第 11 節）。
 - 依據：ADR 0002–0012（對照見第 6.1 節）；[mvp.md](mvp.md) 第 5 節的驗收條件與第 6 節的資料模型草圖；[roadmap.md](roadmap.md) 第 4 節第 7 項；[decisions-needed.md](decisions-needed.md) 的 D1–D4。
 - 相關文件：[內部評估計畫](internal-eval-plan.md)、[開源治理](governance.md)、[編譯核心的閘門](compiled-core-gate.md)、[ADR 索引](../adr/README.md)。
 
@@ -25,10 +25,10 @@
 
 | 檔案 | 內容 | 授權 |
 |---|---|---|
-| [schemas/report.schema.json](../../schemas/report.schema.json) | 報告 | MIT（暫定） |
-| [schemas/rules.schema.json](../../schemas/rules.schema.json) | 規則資料 | MIT（暫定） |
-| [schemas/profile.schema.json](../../schemas/profile.schema.json) | profile | MIT（暫定） |
-| [schemas/context-facts.schema.json](../../schemas/context-facts.schema.json) | 情境事實宣告（第 14 節，2026-12-17 加入） | MIT（暫定） |
+| [schemas/report.schema.json](../../schemas/report.schema.json) | 報告 | MIT |
+| [schemas/rules.schema.json](../../schemas/rules.schema.json) | 規則資料 | MIT |
+| [schemas/profile.schema.json](../../schemas/profile.schema.json) | profile | MIT |
+| [schemas/context-facts.schema.json](../../schemas/context-facts.schema.json) | 情境事實宣告（第 14 節，2026-12-17 加入） | MIT |
 | `schemas/examples/report/` | 合格範例 4 個、不合格範例 16 個、`expected-failures.json` | CC BY 4.0 |
 | `schemas/examples/rules/` | 合格範例 3 個、不合格範例 20 個、`expected-failures.json` | CC BY 4.0 |
 | `schemas/examples/profile/` | 合格範例 2 個、不合格範例 7 個、`expected-failures.json` | CC BY 4.0 |
@@ -477,15 +477,12 @@ ADR 0004 規定只用標準函式庫，所以不用 `jsonschema` 套件，自己
 
 - 放入 `schemas/NAME.schema.json`，以及 `schemas/examples/NAME/` 下的 `valid/`、`invalid/` 與 `expected-failures.json`。驗證工具會自動找到它。
 - schema 要在第 10.2 節的子集內。要用子集以外的關鍵字，先改驗證工具並補自我測試。
-- `REUSE.toml` 已涵蓋 `schemas/*.schema.json`（MIT，暫定）與 `schemas/examples/**`（CC BY 4.0），新檔案不用另外標示。
+- `REUSE.toml` 已涵蓋 `schemas/*.schema.json`（MIT）與 `schemas/examples/**`（CC BY 4.0），新檔案不用另外標示。
 
 ## 11. 授權
 
-- 四個 schema 檔暫標 MIT。JSON Schema 檔是 ADR 0012 的邊界情形 1，還沒有決定；MIT 是 Phase 1 協調者的建議，合併到 main 之前由擁有者確認或改定。理由與改法見 [ADR 0012](../adr/0012-licensing.md)「還沒有決定的邊界情形」的 2026-12-17 補記。
-- 為了讓授權的選擇不影響內容，schema 檔：
-  - 不列舉規則 ID，只用 `pattern`，不觸發邊界情形 2；
-  - 不放例句，驗證工具拒絕 `examples` 關鍵字，不觸發邊界情形 4；
-  - `$comment` 不寫授權，改授權只要改 `REUSE.toml` 的一條。
+- 擁有者於 2026-12-17 確認四份 JSON Schema 檔採 [MIT](../../LICENSES/MIT.txt)，見 [ADR 0012](../adr/0012-licensing.md) 的補記。
+- Schema 用 `pattern` 規定規則 ID 格式，不列舉 ID。驗證工具拒絕 `examples` 關鍵字，例句另存於範例檔。授權由 `REUSE.toml` 依路徑標示。
 - 範例檔與 `formal.json` 是 CC BY 4.0（文件與規則資料，ADR 0012）。範例中的 `FUX-DEMO-*` 不對應任何規則，不是邊界情形 2 的規則 ID 清單。範例句是為本 schema 寫的原創示意句，不放進評估語料；要放進語料時屬於邊界情形 4，先問擁有者。
 - `tools/validate_schemas.py` 是 MIT，檔頭有 SPDX 標籤。`LICENSES/MIT.txt` 與第一批 MIT 檔案（三個 schema 與驗證工具）在同一個變更中加入，內容與根目錄的 `LICENSE` 相同（REUSE 3.3）。
 
@@ -514,11 +511,11 @@ ADR 0004 規定只用標準函式庫，所以不用 `jsonschema` 套件，自己
   - 只延伸一層（驗證工具只查 `data/profiles/`）。
   - 開關的值在 `profile.schema.json`、`rules.schema.json` 與 `report.schema.json` 中相同。
 
-## 13. 待擁有者決定的事
+## 13. 擁有者的決定與待決事項
 
 | # | 問題 | 建議 | 期限 |
 |---|---|---|---|
-| 1 | schema 檔用 MIT 還是 CC BY 4.0（ADR 0012 邊界情形 1） | MIT（第 11 節） | 合併到 main 之前 |
+| 1 | JSON Schema 檔的授權（ADR 0012 邊界情形 1） | 已確認採 MIT（第 11 節） | 2026-12-17 已決定 |
 | 2 | AC-08 與 ADR 0006 第 3 點不一致（第 4.4 節） | AC-08 改成「情境事實沒有宣告時，缺資訊規則不輸出 warning 以上的發現」 | Phase 3 之前 |
 | 3 | `--changed` 下「使用者可見字串消失」的發現（AC-12；ADR 0008 第 6 點）屬於哪一層。v0 的五層都不合適：`missing_info` 要有宣告的事實 | 做 `--changed` 時新增一個層的值（例如 `change`），修正類別固定 `human_confirm` | Phase 3 |
 | 4 | ADR 0008 第 2 點的排版開關還有標點寬度與刪節號形式，不在 8 個開關內。S1 的 PUNC-001（標點寬度）與 PROF-004（刪節號）就是這兩項（第 4.6 節） | Phase 2 寫 profile 資料時決定要不要加開關 | Phase 2 |

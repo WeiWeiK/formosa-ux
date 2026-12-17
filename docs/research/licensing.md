@@ -71,7 +71,7 @@
 
 **擁有者在 2026-12-17 選了方案 C**，也就是協調者原本的建議。
 
-- 程式碼：MIT，維持現狀。根目錄的 `LICENSE` 不變。
+- 程式碼與 JSON Schema 檔採 MIT（ADR 0012 的 2026-12-17 補記）。根目錄的 `LICENSE` 不變。
 - 書面規範、規則與用語資料：CC BY 4.0。樂詞網衍生的內容照樣依 OGDL 附件格式顯名；以 CC BY 4.0 散布，依 OGDL 第 4.2 條視為合規。
 - 評估語料：只有 100% 原創時才用 CC0 1.0。含任何第三方字串或樂詞網內容的語料不能用 CC0。
 - 第三方資料保留原授權。OGDL-Taiwan-1.0、Unicode-3.0、Apache-2.0 的全文，等真的收錄這類資料時才加進 `LICENSES/`。
@@ -112,7 +112,7 @@
    |---|---|
    | `docs/**`、`README.md`、`AGENTS.md` | CC-BY-4.0 |
    | `tools/**` | MIT |
-   | `schemas/*.schema.json` | MIT（暫定） |
+   | `schemas/*.schema.json` | MIT |
    | `schemas/examples/**`、`data/profiles/**` | CC-BY-4.0 |
    | `LICENSE` | 不另外標示。它就是 MIT 全文；REUSE 3.3 的 Covered Files 不含根目錄的 `LICENSE`，`reuse lint` 不檢查它。若 `reuse lint` 要求標示，就標為 MIT |
 
@@ -122,9 +122,8 @@
 4. 第三方顯名由程式依資料檔的出處欄位產生，OGDL 照附件格式。OGDL 對顯名錯誤的後果重（自始不取得授權），手寫容易出錯（`verify/licences.md` 新風險 10）。收錄第一份第三方資料時要有。
 5. 來源清單以授權原文為準，不能只看套件 metadata 或 GitHub 的授權欄。carbon-website、twlint、eslint-plugin-i18next、cuimao-translator、cn-tw-terms 都有 metadata 與授權檔不一致的情形（`verify/licences.md` 新風險 6）。
 
-C13 沒有分析、還沒決定的邊界。加入第一個這類檔案時決定，記在 ADR 0012：
+擁有者已確認 JSON Schema 檔採 MIT。下列邊界情形仍待首次加入時決定，結果記在 ADR 0012。
 
-- JSON Schema 檔已在 Phase 1 加入，暫標 MIT，合併前由擁有者確認（ADR 0012 補記）。
 - 規則 ID 清單，以及由規則資料產生的匯出檔（Vale、Weblate、Crowdin），各算程式碼還是資料。
 - 書面規範裡的正誤例句與評估語料的界線。同一句話若同時放在兩處，會落在兩種授權下。
 
@@ -386,7 +385,7 @@ Common Voice 的說明：
 這裡只列與授權和名稱有關的決定，順序依協調者整理的擁有者決策清單。完整的選項、建議與各自阻擋的工作見 [decisions-needed.md](../planning/decisions-needed.md)。
 
 1. **授權方案：已決定（2026-12-17）。** 方案 C，ADR 0012 Accepted；`LICENSES/` 與 `REUSE.toml` 已加上（第 2.4、2.5 節）。還沒決定的是：
-   - 第 2.5 節的 JSON Schema 授權須在合併前確認。其他邊界檔案有規則 ID 清單、匯出檔、同時出現在規範與語料中的例句。首次加入時決定，記在 ADR 0012。
+   - 第 2.5 節仍待決定的邊界檔案有規則 ID 清單、匯出檔、同時出現在規範與語料中的例句。首次加入時決定，記在 ADR 0012。
    - 貢獻者條款：第一輪曾提議 DCO，第二輪的授權查核沒有分析（ADR 0012）。
    - Claude 撰寫的 180 則要不要公開（第 5.3 節）。
 2. **codex 產生的 180 則**：確認使用條款後入庫，或改由人工重寫（D5，仍待決）。D3 選 (c) 之後，公開 E1 題目不再是任何對外品質宣稱的前提，優先度降低。
