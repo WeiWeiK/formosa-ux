@@ -105,7 +105,7 @@
 1. **已完成（2026-12-17）：根目錄 `LICENSE` 維持 MIT。** GitHub 首頁顯示的授權由根目錄的 `LICENSE` 決定（C13），所以首頁仍顯示 MIT：
    - `MicrosoftDocs/win32` 根目錄放 CC BY 4.0，另放 `LICENSE-CODE`（MIT），GitHub 顯示 CC-BY-4.0。
    - `fsfe/reuse-tool` 只用 `LICENSES/` 與 `REUSE.toml`，GitHub API 的授權欄是 null。
-2. **已完成（2026-12-17）：`LICENSES/` 放授權全文。** REUSE 3.3 不允許放沒有任何檔案使用的授權全文，目前有 CC-BY-4.0 與 MIT。加入第一份 CC0 原創語料時再放 CC0-1.0 全文；收錄樂詞網、Unicode 或 Apache-2.0 資料時，再加 OGDL-Taiwan-1.0、Unicode-3.0、Apache-2.0。這些都是 SPDX id；`OGDL-Taiwan-1.0` 在 SPDX 清單內，但不是 OSI 核可的授權（C1）。
+2. **已完成（2026-12-17）：`LICENSES/` 放授權全文。** REUSE 3.3 不允許放沒有任何檔案使用的授權全文，目前有 CC-BY-4.0 與 MIT。加入第一份 CC0 原創語料時再放 CC0-1.0 全文；收錄樂詞網、Unicode 或 Apache-2.0 資料時，再加 OGDL-Taiwan-1.0、Unicode-3.0、Apache-2.0。2026-12-17 補記：`data/charsets/` 收錄 Unihan 衍生的字集，已加 `LICENSES/Unicode-3.0.txt` 與根目錄的 `NOTICE`（[charsets-unihan.md](../planning/charsets-unihan.md)）。這些都是 SPDX id；`OGDL-Taiwan-1.0` 在 SPDX 清單內，但不是 OSI 核可的授權（C1）。
 3. **已完成（2026-12-17）：`REUSE.toml` 依路徑標示授權。** `reuse lint` 現在在本機執行；repo 還沒有 CI，有 CI 之後放進 CI。現在的對照：
 
    | 路徑 | 授權 |
@@ -114,12 +114,14 @@
    | `tools/**` | MIT |
    | `schemas/*.schema.json` | MIT |
    | `schemas/examples/**`、`data/profiles/**` | CC-BY-4.0 |
+   | `data/charsets/**`（2026-12-17 補記） | Unicode-3.0（Unihan 衍生） |
+   | `NOTICE`（2026-12-17 補記） | CC-BY-4.0；其中的 Unicode 聲明照原文 |
    | `LICENSE` | 不另外標示。它就是 MIT 全文；REUSE 3.3 的 Covered Files 不含根目錄的 `LICENSE`，`reuse lint` 不檢查它。若 `reuse lint` 要求標示，就標為 MIT |
 
    - 每筆標示的著作權行都是「2026 LambertWayne Tech Ltd.」，與根目錄的 `LICENSE` 相同。
    - 文件中附出處的簡短引文，仍依原權利人的條件使用，不因這份對照變成 CC BY 4.0（見[研究文件索引](README.md)與 ADR 0012）。
    - 還不存在的路徑不先寫進 `REUSE.toml`。日後的對照依 ADR 0012：程式碼 MIT；規則與用語資料 CC-BY-4.0；原創的評估語料 CC0-1.0；從第三方衍生的資料逐檔保留原授權。
-4. 第三方顯名由程式依資料檔的出處欄位產生，OGDL 照附件格式。OGDL 對顯名錯誤的後果重（自始不取得授權），手寫容易出錯（`verify/licences.md` 新風險 10）。收錄第一份第三方資料時要有。
+4. 第三方顯名由程式依資料檔的出處欄位產生，OGDL 照附件格式。OGDL 對顯名錯誤的後果重（自始不取得授權），手寫容易出錯（`verify/licences.md` 新風險 10）。收錄第一份第三方資料時要有。2026-12-17 補記：Unihan 字集的 `NOTICE` 是手寫的，因為 Unicode-3.0 的聲明只有一段固定文字；OGDL 資料收錄前仍要有產生程式。
 5. 來源清單以授權原文為準，不能只看套件 metadata 或 GitHub 的授權欄。carbon-website、twlint、eslint-plugin-i18next、cuimao-translator、cn-tw-terms 都有 metadata 與授權檔不一致的情形（`verify/licences.md` 新風險 6）。
 
 擁有者已確認 JSON Schema 檔採 MIT。下列邊界情形仍待首次加入時決定，結果記在 ADR 0012。

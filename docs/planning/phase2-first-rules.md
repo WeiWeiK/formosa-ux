@@ -44,7 +44,7 @@
 - FUX-PROF-002 只看 `error_message` 與 `inline_validation` 兩種角色、固定的 7 個句首動詞，嚴重度 info。理由：formal 定的是「多半加」，依據是 Microsoft 指南與擁有者偏好，沒有產品量測（ADR 0010 第 3 點）。按鈕、選單不加「請」。
 - FUX-PROF-001 的 `omit` 值標記明寫的「你」與「您」。ADR 0010 沒有定義 omit 的檢查方式，這是本文件的讀法，見第 6 節。
 - FUX-LEX-001 的詞界保護只用自編清單。樂詞網臺灣欄能不能當可接受用法的權威仍待決定（O1），所以沒有用。
-- FUX-CHAR-001 到 015 只定行為，字集資料（Unihan 版本、雜湊、排除理由）由另一項工作準備，`detection.params.charset` 先用 `fmin-r1`、`fmin-s2-prime`、`fmin-r3` 三個名稱。
+- FUX-CHAR-001 到 003 只定行為。字集資料（Unihan 版本、雜湊、排除理由）在第 3 步準備，見[字元層字集](charsets-unihan.md)；`detection.params` 的 `charset_file` 指向 `data/charsets/` 下的檔案。第 3 步也改寫了 7 個與字集不符的範例（該文件第 5 節）。
 - 角色名稱用 E1 held-out 的名稱（第 4 節）。Schema 範例中的 `label`、`error`、`confirm` 只是示意，沒有沿用。
 
 ### 2.3 規則 ID
@@ -111,7 +111,7 @@ S1 原型有 24 個標準角色，其中 18 個是產品介面角色（ADR 0006�
 | # | 問題 | 建議 |
 |---|---|---|
 | 6 | `address` 的 `omit` 值怎麼檢查 | 標記明寫的「你」與「您」（FUX-PROF-001 目前的寫法） |
-| 7 | R3 的部首對照依據的 Unicode 資料（`EquivalentUnifiedIdeograph.txt`）不在 sources.json | 由字集資料工作加入來源條目 |
+| 7 | R3 的部首對照依據的 Unicode 資料（`EquivalentUnifiedIdeograph.txt`）不在 sources.json | 由字集資料工作加入來源條目。2026-12-17 補記：第 3 步沒有加，部首先只標記、不替換，見[字元層字集](charsets-unihan.md)第 6 節第 2 題 |
 | 8 | 標點寬度與刪節號要不要加開關（schemas-v0.md 第 13 節第 4 項） | 先不加；標點寬度另寫一份提案 |
 | 9 | 共同核心的「異常碼位」範圍（全形英數、零寬字元、雙向控制字元）與嚴重度 | 需要另寫提案 |
 | 10 | O1：樂詞網臺灣欄的地位 | 決定前，詞界保護只用自編清單（FUX-LEX-001 的做法） |
