@@ -9458,7 +9458,7 @@
      "status": "VERIFIED"
     }
    ],
-   "notes": "Character level only. Basis for a shippable 'simplified character in zh-TW text' check; measured 0 false positives on three zh-TW corpora (shared forms excluded by construction).",
+   "notes": "Character level only. Basis for a shippable 'simplified character in zh-TW text' check; measured 0 false positives on three zh-TW corpora (shared forms excluded by construction). Phase 2（2026-12-17）：data/charsets/ 的 fmin-r1（1,903）、fmin-s2-prime（281）、fmin-r3（1,002 個相容表意字加兩個部首區塊）由 tools/build_charsets.py 從 https://www.unicode.org/Public/18.0.0/ucd/Unihan.zip 產生，SHA-256 4c93ea9c1f636451729a840978f1667a53886af37ba854fdcce109721c63d43e，以 Unicode-3.0 收錄，聲明見 NOTICE。",
    "corrections": [
     "「排除的 430 字是繁簡同形」已更正：其中 284 字是常用簡體字（verify/competitors-lexical.md 第 8 項）。"
    ],

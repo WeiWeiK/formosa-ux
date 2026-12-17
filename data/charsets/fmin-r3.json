@@ -1,0 +1,7129 @@
+{
+ "charset": "fmin-r3",
+ "rules": [
+  "FUX-CHAR-003"
+ ],
+ "description": "F-min R3：有標準分解的相容表意字（列在 chars），以及康熙部首與部首補充兩個區塊（列在 ranges）。",
+ "license": "Unicode-3.0",
+ "source": {
+  "id": "unihan",
+  "name": "Unicode Han Database (Unihan)",
+  "version": "18.0.0",
+  "url": "https://www.unicode.org/Public/18.0.0/ucd/Unihan.zip",
+  "sha256": "4c93ea9c1f636451729a840978f1667a53886af37ba854fdcce109721c63d43e",
+  "fields": [
+   "kCompatibilityVariant"
+  ]
+ },
+ "generator": "tools/build_charsets.py",
+ "count": 1002,
+ "chars_sha256": "4df2777775146665a51e69cfaf6de167b108ef8e09b69bc623b497e1933bd6fe",
+ "targets_note": "targets 是 kCompatibilityVariant 的值，也就是標準分解，只有一個，可以機械替換（ADR 0008）。",
+ "ranges": [
+  {
+   "first": "U+2F00",
+   "last": "U+2FDF",
+   "block": "Kangxi Radicals",
+   "targets": null,
+   "note": "依 ADR 0005 以區塊範圍偵測。部首對應的統一表意字（EquivalentUnifiedIdeograph.txt）還不在 sources.json，所以不提供替換字，見 docs/planning/charsets-unihan.md。"
+  },
+  {
+   "first": "U+2E80",
+   "last": "U+2EFF",
+   "block": "CJK Radicals Supplement",
+   "targets": null,
+   "note": "依 ADR 0005 以區塊範圍偵測。部首對應的統一表意字（EquivalentUnifiedIdeograph.txt）還不在 sources.json，所以不提供替換字，見 docs/planning/charsets-unihan.md。"
+  }
+ ],
+ "exclusions": [
+  {
+   "cp": "U+FA0E",
+   "char": "﨎",
+   "reason": "在相容表意字區塊內，但它是統一表意字，沒有 kCompatibilityVariant（沒有標準分解）。",
+   "basis": "ADR 0005；FUX-CHAR-003 的例外"
+  },
+  {
+   "cp": "U+FA0F",
+   "char": "﨏",
+   "reason": "在相容表意字區塊內，但它是統一表意字，沒有 kCompatibilityVariant（沒有標準分解）。",
+   "basis": "ADR 0005；FUX-CHAR-003 的例外"
+  },
+  {
+   "cp": "U+FA11",
+   "char": "﨑",
+   "reason": "在相容表意字區塊內，但它是統一表意字，沒有 kCompatibilityVariant（沒有標準分解）。",
+   "basis": "ADR 0005；FUX-CHAR-003 的例外"
+  },
+  {
+   "cp": "U+FA13",
+   "char": "﨓",
+   "reason": "在相容表意字區塊內，但它是統一表意字，沒有 kCompatibilityVariant（沒有標準分解）。",
+   "basis": "ADR 0005；FUX-CHAR-003 的例外"
+  },
+  {
+   "cp": "U+FA14",
+   "char": "﨔",
+   "reason": "在相容表意字區塊內，但它是統一表意字，沒有 kCompatibilityVariant（沒有標準分解）。",
+   "basis": "ADR 0005；FUX-CHAR-003 的例外"
+  },
+  {
+   "cp": "U+FA1F",
+   "char": "﨟",
+   "reason": "在相容表意字區塊內，但它是統一表意字，沒有 kCompatibilityVariant（沒有標準分解）。",
+   "basis": "ADR 0005；FUX-CHAR-003 的例外"
+  },
+  {
+   "cp": "U+FA21",
+   "char": "﨡",
+   "reason": "在相容表意字區塊內，但它是統一表意字，沒有 kCompatibilityVariant（沒有標準分解）。",
+   "basis": "ADR 0005；FUX-CHAR-003 的例外"
+  },
+  {
+   "cp": "U+FA23",
+   "char": "﨣",
+   "reason": "在相容表意字區塊內，但它是統一表意字，沒有 kCompatibilityVariant（沒有標準分解）。",
+   "basis": "ADR 0005；FUX-CHAR-003 的例外"
+  },
+  {
+   "cp": "U+FA24",
+   "char": "﨤",
+   "reason": "在相容表意字區塊內，但它是統一表意字，沒有 kCompatibilityVariant（沒有標準分解）。",
+   "basis": "ADR 0005；FUX-CHAR-003 的例外"
+  },
+  {
+   "cp": "U+FA27",
+   "char": "﨧",
+   "reason": "在相容表意字區塊內，但它是統一表意字，沒有 kCompatibilityVariant（沒有標準分解）。",
+   "basis": "ADR 0005；FUX-CHAR-003 的例外"
+  },
+  {
+   "cp": "U+FA28",
+   "char": "﨨",
+   "reason": "在相容表意字區塊內，但它是統一表意字，沒有 kCompatibilityVariant（沒有標準分解）。",
+   "basis": "ADR 0005；FUX-CHAR-003 的例外"
+  },
+  {
+   "cp": "U+FA29",
+   "char": "﨩",
+   "reason": "在相容表意字區塊內，但它是統一表意字，沒有 kCompatibilityVariant（沒有標準分解）。",
+   "basis": "ADR 0005；FUX-CHAR-003 的例外"
+  }
+ ],
+ "not_included": [],
+ "chars": [
+  {
+   "cp": "U+F900",
+   "char": "豈",
+   "targets": [
+    "豈"
+   ]
+  },
+  {
+   "cp": "U+F901",
+   "char": "更",
+   "targets": [
+    "更"
+   ]
+  },
+  {
+   "cp": "U+F902",
+   "char": "車",
+   "targets": [
+    "車"
+   ]
+  },
+  {
+   "cp": "U+F903",
+   "char": "賈",
+   "targets": [
+    "賈"
+   ]
+  },
+  {
+   "cp": "U+F904",
+   "char": "滑",
+   "targets": [
+    "滑"
+   ]
+  },
+  {
+   "cp": "U+F905",
+   "char": "串",
+   "targets": [
+    "串"
+   ]
+  },
+  {
+   "cp": "U+F906",
+   "char": "句",
+   "targets": [
+    "句"
+   ]
+  },
+  {
+   "cp": "U+F907",
+   "char": "龜",
+   "targets": [
+    "龜"
+   ]
+  },
+  {
+   "cp": "U+F908",
+   "char": "龜",
+   "targets": [
+    "龜"
+   ]
+  },
+  {
+   "cp": "U+F909",
+   "char": "契",
+   "targets": [
+    "契"
+   ]
+  },
+  {
+   "cp": "U+F90A",
+   "char": "金",
+   "targets": [
+    "金"
+   ]
+  },
+  {
+   "cp": "U+F90B",
+   "char": "喇",
+   "targets": [
+    "喇"
+   ]
+  },
+  {
+   "cp": "U+F90C",
+   "char": "奈",
+   "targets": [
+    "奈"
+   ]
+  },
+  {
+   "cp": "U+F90D",
+   "char": "懶",
+   "targets": [
+    "懶"
+   ]
+  },
+  {
+   "cp": "U+F90E",
+   "char": "癩",
+   "targets": [
+    "癩"
+   ]
+  },
+  {
+   "cp": "U+F90F",
+   "char": "羅",
+   "targets": [
+    "羅"
+   ]
+  },
+  {
+   "cp": "U+F910",
+   "char": "蘿",
+   "targets": [
+    "蘿"
+   ]
+  },
+  {
+   "cp": "U+F911",
+   "char": "螺",
+   "targets": [
+    "螺"
+   ]
+  },
+  {
+   "cp": "U+F912",
+   "char": "裸",
+   "targets": [
+    "裸"
+   ]
+  },
+  {
+   "cp": "U+F913",
+   "char": "邏",
+   "targets": [
+    "邏"
+   ]
+  },
+  {
+   "cp": "U+F914",
+   "char": "樂",
+   "targets": [
+    "樂"
+   ]
+  },
+  {
+   "cp": "U+F915",
+   "char": "洛",
+   "targets": [
+    "洛"
+   ]
+  },
+  {
+   "cp": "U+F916",
+   "char": "烙",
+   "targets": [
+    "烙"
+   ]
+  },
+  {
+   "cp": "U+F917",
+   "char": "珞",
+   "targets": [
+    "珞"
+   ]
+  },
+  {
+   "cp": "U+F918",
+   "char": "落",
+   "targets": [
+    "落"
+   ]
+  },
+  {
+   "cp": "U+F919",
+   "char": "酪",
+   "targets": [
+    "酪"
+   ]
+  },
+  {
+   "cp": "U+F91A",
+   "char": "駱",
+   "targets": [
+    "駱"
+   ]
+  },
+  {
+   "cp": "U+F91B",
+   "char": "亂",
+   "targets": [
+    "亂"
+   ]
+  },
+  {
+   "cp": "U+F91C",
+   "char": "卵",
+   "targets": [
+    "卵"
+   ]
+  },
+  {
+   "cp": "U+F91D",
+   "char": "欄",
+   "targets": [
+    "欄"
+   ]
+  },
+  {
+   "cp": "U+F91E",
+   "char": "爛",
+   "targets": [
+    "爛"
+   ]
+  },
+  {
+   "cp": "U+F91F",
+   "char": "蘭",
+   "targets": [
+    "蘭"
+   ]
+  },
+  {
+   "cp": "U+F920",
+   "char": "鸞",
+   "targets": [
+    "鸞"
+   ]
+  },
+  {
+   "cp": "U+F921",
+   "char": "嵐",
+   "targets": [
+    "嵐"
+   ]
+  },
+  {
+   "cp": "U+F922",
+   "char": "濫",
+   "targets": [
+    "濫"
+   ]
+  },
+  {
+   "cp": "U+F923",
+   "char": "藍",
+   "targets": [
+    "藍"
+   ]
+  },
+  {
+   "cp": "U+F924",
+   "char": "襤",
+   "targets": [
+    "襤"
+   ]
+  },
+  {
+   "cp": "U+F925",
+   "char": "拉",
+   "targets": [
+    "拉"
+   ]
+  },
+  {
+   "cp": "U+F926",
+   "char": "臘",
+   "targets": [
+    "臘"
+   ]
+  },
+  {
+   "cp": "U+F927",
+   "char": "蠟",
+   "targets": [
+    "蠟"
+   ]
+  },
+  {
+   "cp": "U+F928",
+   "char": "廊",
+   "targets": [
+    "廊"
+   ]
+  },
+  {
+   "cp": "U+F929",
+   "char": "朗",
+   "targets": [
+    "朗"
+   ]
+  },
+  {
+   "cp": "U+F92A",
+   "char": "浪",
+   "targets": [
+    "浪"
+   ]
+  },
+  {
+   "cp": "U+F92B",
+   "char": "狼",
+   "targets": [
+    "狼"
+   ]
+  },
+  {
+   "cp": "U+F92C",
+   "char": "郎",
+   "targets": [
+    "郎"
+   ]
+  },
+  {
+   "cp": "U+F92D",
+   "char": "來",
+   "targets": [
+    "來"
+   ]
+  },
+  {
+   "cp": "U+F92E",
+   "char": "冷",
+   "targets": [
+    "冷"
+   ]
+  },
+  {
+   "cp": "U+F92F",
+   "char": "勞",
+   "targets": [
+    "勞"
+   ]
+  },
+  {
+   "cp": "U+F930",
+   "char": "擄",
+   "targets": [
+    "擄"
+   ]
+  },
+  {
+   "cp": "U+F931",
+   "char": "櫓",
+   "targets": [
+    "櫓"
+   ]
+  },
+  {
+   "cp": "U+F932",
+   "char": "爐",
+   "targets": [
+    "爐"
+   ]
+  },
+  {
+   "cp": "U+F933",
+   "char": "盧",
+   "targets": [
+    "盧"
+   ]
+  },
+  {
+   "cp": "U+F934",
+   "char": "老",
+   "targets": [
+    "老"
+   ]
+  },
+  {
+   "cp": "U+F935",
+   "char": "蘆",
+   "targets": [
+    "蘆"
+   ]
+  },
+  {
+   "cp": "U+F936",
+   "char": "虜",
+   "targets": [
+    "虜"
+   ]
+  },
+  {
+   "cp": "U+F937",
+   "char": "路",
+   "targets": [
+    "路"
+   ]
+  },
+  {
+   "cp": "U+F938",
+   "char": "露",
+   "targets": [
+    "露"
+   ]
+  },
+  {
+   "cp": "U+F939",
+   "char": "魯",
+   "targets": [
+    "魯"
+   ]
+  },
+  {
+   "cp": "U+F93A",
+   "char": "鷺",
+   "targets": [
+    "鷺"
+   ]
+  },
+  {
+   "cp": "U+F93B",
+   "char": "碌",
+   "targets": [
+    "碌"
+   ]
+  },
+  {
+   "cp": "U+F93C",
+   "char": "祿",
+   "targets": [
+    "祿"
+   ]
+  },
+  {
+   "cp": "U+F93D",
+   "char": "綠",
+   "targets": [
+    "綠"
+   ]
+  },
+  {
+   "cp": "U+F93E",
+   "char": "菉",
+   "targets": [
+    "菉"
+   ]
+  },
+  {
+   "cp": "U+F93F",
+   "char": "錄",
+   "targets": [
+    "錄"
+   ]
+  },
+  {
+   "cp": "U+F940",
+   "char": "鹿",
+   "targets": [
+    "鹿"
+   ]
+  },
+  {
+   "cp": "U+F941",
+   "char": "論",
+   "targets": [
+    "論"
+   ]
+  },
+  {
+   "cp": "U+F942",
+   "char": "壟",
+   "targets": [
+    "壟"
+   ]
+  },
+  {
+   "cp": "U+F943",
+   "char": "弄",
+   "targets": [
+    "弄"
+   ]
+  },
+  {
+   "cp": "U+F944",
+   "char": "籠",
+   "targets": [
+    "籠"
+   ]
+  },
+  {
+   "cp": "U+F945",
+   "char": "聾",
+   "targets": [
+    "聾"
+   ]
+  },
+  {
+   "cp": "U+F946",
+   "char": "牢",
+   "targets": [
+    "牢"
+   ]
+  },
+  {
+   "cp": "U+F947",
+   "char": "磊",
+   "targets": [
+    "磊"
+   ]
+  },
+  {
+   "cp": "U+F948",
+   "char": "賂",
+   "targets": [
+    "賂"
+   ]
+  },
+  {
+   "cp": "U+F949",
+   "char": "雷",
+   "targets": [
+    "雷"
+   ]
+  },
+  {
+   "cp": "U+F94A",
+   "char": "壘",
+   "targets": [
+    "壘"
+   ]
+  },
+  {
+   "cp": "U+F94B",
+   "char": "屢",
+   "targets": [
+    "屢"
+   ]
+  },
+  {
+   "cp": "U+F94C",
+   "char": "樓",
+   "targets": [
+    "樓"
+   ]
+  },
+  {
+   "cp": "U+F94D",
+   "char": "淚",
+   "targets": [
+    "淚"
+   ]
+  },
+  {
+   "cp": "U+F94E",
+   "char": "漏",
+   "targets": [
+    "漏"
+   ]
+  },
+  {
+   "cp": "U+F94F",
+   "char": "累",
+   "targets": [
+    "累"
+   ]
+  },
+  {
+   "cp": "U+F950",
+   "char": "縷",
+   "targets": [
+    "縷"
+   ]
+  },
+  {
+   "cp": "U+F951",
+   "char": "陋",
+   "targets": [
+    "陋"
+   ]
+  },
+  {
+   "cp": "U+F952",
+   "char": "勒",
+   "targets": [
+    "勒"
+   ]
+  },
+  {
+   "cp": "U+F953",
+   "char": "肋",
+   "targets": [
+    "肋"
+   ]
+  },
+  {
+   "cp": "U+F954",
+   "char": "凜",
+   "targets": [
+    "凜"
+   ]
+  },
+  {
+   "cp": "U+F955",
+   "char": "凌",
+   "targets": [
+    "凌"
+   ]
+  },
+  {
+   "cp": "U+F956",
+   "char": "稜",
+   "targets": [
+    "稜"
+   ]
+  },
+  {
+   "cp": "U+F957",
+   "char": "綾",
+   "targets": [
+    "綾"
+   ]
+  },
+  {
+   "cp": "U+F958",
+   "char": "菱",
+   "targets": [
+    "菱"
+   ]
+  },
+  {
+   "cp": "U+F959",
+   "char": "陵",
+   "targets": [
+    "陵"
+   ]
+  },
+  {
+   "cp": "U+F95A",
+   "char": "讀",
+   "targets": [
+    "讀"
+   ]
+  },
+  {
+   "cp": "U+F95B",
+   "char": "拏",
+   "targets": [
+    "拏"
+   ]
+  },
+  {
+   "cp": "U+F95C",
+   "char": "樂",
+   "targets": [
+    "樂"
+   ]
+  },
+  {
+   "cp": "U+F95D",
+   "char": "諾",
+   "targets": [
+    "諾"
+   ]
+  },
+  {
+   "cp": "U+F95E",
+   "char": "丹",
+   "targets": [
+    "丹"
+   ]
+  },
+  {
+   "cp": "U+F95F",
+   "char": "寧",
+   "targets": [
+    "寧"
+   ]
+  },
+  {
+   "cp": "U+F960",
+   "char": "怒",
+   "targets": [
+    "怒"
+   ]
+  },
+  {
+   "cp": "U+F961",
+   "char": "率",
+   "targets": [
+    "率"
+   ]
+  },
+  {
+   "cp": "U+F962",
+   "char": "異",
+   "targets": [
+    "異"
+   ]
+  },
+  {
+   "cp": "U+F963",
+   "char": "北",
+   "targets": [
+    "北"
+   ]
+  },
+  {
+   "cp": "U+F964",
+   "char": "磻",
+   "targets": [
+    "磻"
+   ]
+  },
+  {
+   "cp": "U+F965",
+   "char": "便",
+   "targets": [
+    "便"
+   ]
+  },
+  {
+   "cp": "U+F966",
+   "char": "復",
+   "targets": [
+    "復"
+   ]
+  },
+  {
+   "cp": "U+F967",
+   "char": "不",
+   "targets": [
+    "不"
+   ]
+  },
+  {
+   "cp": "U+F968",
+   "char": "泌",
+   "targets": [
+    "泌"
+   ]
+  },
+  {
+   "cp": "U+F969",
+   "char": "數",
+   "targets": [
+    "數"
+   ]
+  },
+  {
+   "cp": "U+F96A",
+   "char": "索",
+   "targets": [
+    "索"
+   ]
+  },
+  {
+   "cp": "U+F96B",
+   "char": "參",
+   "targets": [
+    "參"
+   ]
+  },
+  {
+   "cp": "U+F96C",
+   "char": "塞",
+   "targets": [
+    "塞"
+   ]
+  },
+  {
+   "cp": "U+F96D",
+   "char": "省",
+   "targets": [
+    "省"
+   ]
+  },
+  {
+   "cp": "U+F96E",
+   "char": "葉",
+   "targets": [
+    "葉"
+   ]
+  },
+  {
+   "cp": "U+F96F",
+   "char": "說",
+   "targets": [
+    "說"
+   ]
+  },
+  {
+   "cp": "U+F970",
+   "char": "殺",
+   "targets": [
+    "殺"
+   ]
+  },
+  {
+   "cp": "U+F971",
+   "char": "辰",
+   "targets": [
+    "辰"
+   ]
+  },
+  {
+   "cp": "U+F972",
+   "char": "沈",
+   "targets": [
+    "沈"
+   ]
+  },
+  {
+   "cp": "U+F973",
+   "char": "拾",
+   "targets": [
+    "拾"
+   ]
+  },
+  {
+   "cp": "U+F974",
+   "char": "若",
+   "targets": [
+    "若"
+   ]
+  },
+  {
+   "cp": "U+F975",
+   "char": "掠",
+   "targets": [
+    "掠"
+   ]
+  },
+  {
+   "cp": "U+F976",
+   "char": "略",
+   "targets": [
+    "略"
+   ]
+  },
+  {
+   "cp": "U+F977",
+   "char": "亮",
+   "targets": [
+    "亮"
+   ]
+  },
+  {
+   "cp": "U+F978",
+   "char": "兩",
+   "targets": [
+    "兩"
+   ]
+  },
+  {
+   "cp": "U+F979",
+   "char": "凉",
+   "targets": [
+    "凉"
+   ]
+  },
+  {
+   "cp": "U+F97A",
+   "char": "梁",
+   "targets": [
+    "梁"
+   ]
+  },
+  {
+   "cp": "U+F97B",
+   "char": "糧",
+   "targets": [
+    "糧"
+   ]
+  },
+  {
+   "cp": "U+F97C",
+   "char": "良",
+   "targets": [
+    "良"
+   ]
+  },
+  {
+   "cp": "U+F97D",
+   "char": "諒",
+   "targets": [
+    "諒"
+   ]
+  },
+  {
+   "cp": "U+F97E",
+   "char": "量",
+   "targets": [
+    "量"
+   ]
+  },
+  {
+   "cp": "U+F97F",
+   "char": "勵",
+   "targets": [
+    "勵"
+   ]
+  },
+  {
+   "cp": "U+F980",
+   "char": "呂",
+   "targets": [
+    "呂"
+   ]
+  },
+  {
+   "cp": "U+F981",
+   "char": "女",
+   "targets": [
+    "女"
+   ]
+  },
+  {
+   "cp": "U+F982",
+   "char": "廬",
+   "targets": [
+    "廬"
+   ]
+  },
+  {
+   "cp": "U+F983",
+   "char": "旅",
+   "targets": [
+    "旅"
+   ]
+  },
+  {
+   "cp": "U+F984",
+   "char": "濾",
+   "targets": [
+    "濾"
+   ]
+  },
+  {
+   "cp": "U+F985",
+   "char": "礪",
+   "targets": [
+    "礪"
+   ]
+  },
+  {
+   "cp": "U+F986",
+   "char": "閭",
+   "targets": [
+    "閭"
+   ]
+  },
+  {
+   "cp": "U+F987",
+   "char": "驪",
+   "targets": [
+    "驪"
+   ]
+  },
+  {
+   "cp": "U+F988",
+   "char": "麗",
+   "targets": [
+    "麗"
+   ]
+  },
+  {
+   "cp": "U+F989",
+   "char": "黎",
+   "targets": [
+    "黎"
+   ]
+  },
+  {
+   "cp": "U+F98A",
+   "char": "力",
+   "targets": [
+    "力"
+   ]
+  },
+  {
+   "cp": "U+F98B",
+   "char": "曆",
+   "targets": [
+    "曆"
+   ]
+  },
+  {
+   "cp": "U+F98C",
+   "char": "歷",
+   "targets": [
+    "歷"
+   ]
+  },
+  {
+   "cp": "U+F98D",
+   "char": "轢",
+   "targets": [
+    "轢"
+   ]
+  },
+  {
+   "cp": "U+F98E",
+   "char": "年",
+   "targets": [
+    "年"
+   ]
+  },
+  {
+   "cp": "U+F98F",
+   "char": "憐",
+   "targets": [
+    "憐"
+   ]
+  },
+  {
+   "cp": "U+F990",
+   "char": "戀",
+   "targets": [
+    "戀"
+   ]
+  },
+  {
+   "cp": "U+F991",
+   "char": "撚",
+   "targets": [
+    "撚"
+   ]
+  },
+  {
+   "cp": "U+F992",
+   "char": "漣",
+   "targets": [
+    "漣"
+   ]
+  },
+  {
+   "cp": "U+F993",
+   "char": "煉",
+   "targets": [
+    "煉"
+   ]
+  },
+  {
+   "cp": "U+F994",
+   "char": "璉",
+   "targets": [
+    "璉"
+   ]
+  },
+  {
+   "cp": "U+F995",
+   "char": "秊",
+   "targets": [
+    "秊"
+   ]
+  },
+  {
+   "cp": "U+F996",
+   "char": "練",
+   "targets": [
+    "練"
+   ]
+  },
+  {
+   "cp": "U+F997",
+   "char": "聯",
+   "targets": [
+    "聯"
+   ]
+  },
+  {
+   "cp": "U+F998",
+   "char": "輦",
+   "targets": [
+    "輦"
+   ]
+  },
+  {
+   "cp": "U+F999",
+   "char": "蓮",
+   "targets": [
+    "蓮"
+   ]
+  },
+  {
+   "cp": "U+F99A",
+   "char": "連",
+   "targets": [
+    "連"
+   ]
+  },
+  {
+   "cp": "U+F99B",
+   "char": "鍊",
+   "targets": [
+    "鍊"
+   ]
+  },
+  {
+   "cp": "U+F99C",
+   "char": "列",
+   "targets": [
+    "列"
+   ]
+  },
+  {
+   "cp": "U+F99D",
+   "char": "劣",
+   "targets": [
+    "劣"
+   ]
+  },
+  {
+   "cp": "U+F99E",
+   "char": "咽",
+   "targets": [
+    "咽"
+   ]
+  },
+  {
+   "cp": "U+F99F",
+   "char": "烈",
+   "targets": [
+    "烈"
+   ]
+  },
+  {
+   "cp": "U+F9A0",
+   "char": "裂",
+   "targets": [
+    "裂"
+   ]
+  },
+  {
+   "cp": "U+F9A1",
+   "char": "說",
+   "targets": [
+    "說"
+   ]
+  },
+  {
+   "cp": "U+F9A2",
+   "char": "廉",
+   "targets": [
+    "廉"
+   ]
+  },
+  {
+   "cp": "U+F9A3",
+   "char": "念",
+   "targets": [
+    "念"
+   ]
+  },
+  {
+   "cp": "U+F9A4",
+   "char": "捻",
+   "targets": [
+    "捻"
+   ]
+  },
+  {
+   "cp": "U+F9A5",
+   "char": "殮",
+   "targets": [
+    "殮"
+   ]
+  },
+  {
+   "cp": "U+F9A6",
+   "char": "簾",
+   "targets": [
+    "簾"
+   ]
+  },
+  {
+   "cp": "U+F9A7",
+   "char": "獵",
+   "targets": [
+    "獵"
+   ]
+  },
+  {
+   "cp": "U+F9A8",
+   "char": "令",
+   "targets": [
+    "令"
+   ]
+  },
+  {
+   "cp": "U+F9A9",
+   "char": "囹",
+   "targets": [
+    "囹"
+   ]
+  },
+  {
+   "cp": "U+F9AA",
+   "char": "寧",
+   "targets": [
+    "寧"
+   ]
+  },
+  {
+   "cp": "U+F9AB",
+   "char": "嶺",
+   "targets": [
+    "嶺"
+   ]
+  },
+  {
+   "cp": "U+F9AC",
+   "char": "怜",
+   "targets": [
+    "怜"
+   ]
+  },
+  {
+   "cp": "U+F9AD",
+   "char": "玲",
+   "targets": [
+    "玲"
+   ]
+  },
+  {
+   "cp": "U+F9AE",
+   "char": "瑩",
+   "targets": [
+    "瑩"
+   ]
+  },
+  {
+   "cp": "U+F9AF",
+   "char": "羚",
+   "targets": [
+    "羚"
+   ]
+  },
+  {
+   "cp": "U+F9B0",
+   "char": "聆",
+   "targets": [
+    "聆"
+   ]
+  },
+  {
+   "cp": "U+F9B1",
+   "char": "鈴",
+   "targets": [
+    "鈴"
+   ]
+  },
+  {
+   "cp": "U+F9B2",
+   "char": "零",
+   "targets": [
+    "零"
+   ]
+  },
+  {
+   "cp": "U+F9B3",
+   "char": "靈",
+   "targets": [
+    "靈"
+   ]
+  },
+  {
+   "cp": "U+F9B4",
+   "char": "領",
+   "targets": [
+    "領"
+   ]
+  },
+  {
+   "cp": "U+F9B5",
+   "char": "例",
+   "targets": [
+    "例"
+   ]
+  },
+  {
+   "cp": "U+F9B6",
+   "char": "禮",
+   "targets": [
+    "禮"
+   ]
+  },
+  {
+   "cp": "U+F9B7",
+   "char": "醴",
+   "targets": [
+    "醴"
+   ]
+  },
+  {
+   "cp": "U+F9B8",
+   "char": "隸",
+   "targets": [
+    "隸"
+   ]
+  },
+  {
+   "cp": "U+F9B9",
+   "char": "惡",
+   "targets": [
+    "惡"
+   ]
+  },
+  {
+   "cp": "U+F9BA",
+   "char": "了",
+   "targets": [
+    "了"
+   ]
+  },
+  {
+   "cp": "U+F9BB",
+   "char": "僚",
+   "targets": [
+    "僚"
+   ]
+  },
+  {
+   "cp": "U+F9BC",
+   "char": "寮",
+   "targets": [
+    "寮"
+   ]
+  },
+  {
+   "cp": "U+F9BD",
+   "char": "尿",
+   "targets": [
+    "尿"
+   ]
+  },
+  {
+   "cp": "U+F9BE",
+   "char": "料",
+   "targets": [
+    "料"
+   ]
+  },
+  {
+   "cp": "U+F9BF",
+   "char": "樂",
+   "targets": [
+    "樂"
+   ]
+  },
+  {
+   "cp": "U+F9C0",
+   "char": "燎",
+   "targets": [
+    "燎"
+   ]
+  },
+  {
+   "cp": "U+F9C1",
+   "char": "療",
+   "targets": [
+    "療"
+   ]
+  },
+  {
+   "cp": "U+F9C2",
+   "char": "蓼",
+   "targets": [
+    "蓼"
+   ]
+  },
+  {
+   "cp": "U+F9C3",
+   "char": "遼",
+   "targets": [
+    "遼"
+   ]
+  },
+  {
+   "cp": "U+F9C4",
+   "char": "龍",
+   "targets": [
+    "龍"
+   ]
+  },
+  {
+   "cp": "U+F9C5",
+   "char": "暈",
+   "targets": [
+    "暈"
+   ]
+  },
+  {
+   "cp": "U+F9C6",
+   "char": "阮",
+   "targets": [
+    "阮"
+   ]
+  },
+  {
+   "cp": "U+F9C7",
+   "char": "劉",
+   "targets": [
+    "劉"
+   ]
+  },
+  {
+   "cp": "U+F9C8",
+   "char": "杻",
+   "targets": [
+    "杻"
+   ]
+  },
+  {
+   "cp": "U+F9C9",
+   "char": "柳",
+   "targets": [
+    "柳"
+   ]
+  },
+  {
+   "cp": "U+F9CA",
+   "char": "流",
+   "targets": [
+    "流"
+   ]
+  },
+  {
+   "cp": "U+F9CB",
+   "char": "溜",
+   "targets": [
+    "溜"
+   ]
+  },
+  {
+   "cp": "U+F9CC",
+   "char": "琉",
+   "targets": [
+    "琉"
+   ]
+  },
+  {
+   "cp": "U+F9CD",
+   "char": "留",
+   "targets": [
+    "留"
+   ]
+  },
+  {
+   "cp": "U+F9CE",
+   "char": "硫",
+   "targets": [
+    "硫"
+   ]
+  },
+  {
+   "cp": "U+F9CF",
+   "char": "紐",
+   "targets": [
+    "紐"
+   ]
+  },
+  {
+   "cp": "U+F9D0",
+   "char": "類",
+   "targets": [
+    "類"
+   ]
+  },
+  {
+   "cp": "U+F9D1",
+   "char": "六",
+   "targets": [
+    "六"
+   ]
+  },
+  {
+   "cp": "U+F9D2",
+   "char": "戮",
+   "targets": [
+    "戮"
+   ]
+  },
+  {
+   "cp": "U+F9D3",
+   "char": "陸",
+   "targets": [
+    "陸"
+   ]
+  },
+  {
+   "cp": "U+F9D4",
+   "char": "倫",
+   "targets": [
+    "倫"
+   ]
+  },
+  {
+   "cp": "U+F9D5",
+   "char": "崙",
+   "targets": [
+    "崙"
+   ]
+  },
+  {
+   "cp": "U+F9D6",
+   "char": "淪",
+   "targets": [
+    "淪"
+   ]
+  },
+  {
+   "cp": "U+F9D7",
+   "char": "輪",
+   "targets": [
+    "輪"
+   ]
+  },
+  {
+   "cp": "U+F9D8",
+   "char": "律",
+   "targets": [
+    "律"
+   ]
+  },
+  {
+   "cp": "U+F9D9",
+   "char": "慄",
+   "targets": [
+    "慄"
+   ]
+  },
+  {
+   "cp": "U+F9DA",
+   "char": "栗",
+   "targets": [
+    "栗"
+   ]
+  },
+  {
+   "cp": "U+F9DB",
+   "char": "率",
+   "targets": [
+    "率"
+   ]
+  },
+  {
+   "cp": "U+F9DC",
+   "char": "隆",
+   "targets": [
+    "隆"
+   ]
+  },
+  {
+   "cp": "U+F9DD",
+   "char": "利",
+   "targets": [
+    "利"
+   ]
+  },
+  {
+   "cp": "U+F9DE",
+   "char": "吏",
+   "targets": [
+    "吏"
+   ]
+  },
+  {
+   "cp": "U+F9DF",
+   "char": "履",
+   "targets": [
+    "履"
+   ]
+  },
+  {
+   "cp": "U+F9E0",
+   "char": "易",
+   "targets": [
+    "易"
+   ]
+  },
+  {
+   "cp": "U+F9E1",
+   "char": "李",
+   "targets": [
+    "李"
+   ]
+  },
+  {
+   "cp": "U+F9E2",
+   "char": "梨",
+   "targets": [
+    "梨"
+   ]
+  },
+  {
+   "cp": "U+F9E3",
+   "char": "泥",
+   "targets": [
+    "泥"
+   ]
+  },
+  {
+   "cp": "U+F9E4",
+   "char": "理",
+   "targets": [
+    "理"
+   ]
+  },
+  {
+   "cp": "U+F9E5",
+   "char": "痢",
+   "targets": [
+    "痢"
+   ]
+  },
+  {
+   "cp": "U+F9E6",
+   "char": "罹",
+   "targets": [
+    "罹"
+   ]
+  },
+  {
+   "cp": "U+F9E7",
+   "char": "裏",
+   "targets": [
+    "裏"
+   ]
+  },
+  {
+   "cp": "U+F9E8",
+   "char": "裡",
+   "targets": [
+    "裡"
+   ]
+  },
+  {
+   "cp": "U+F9E9",
+   "char": "里",
+   "targets": [
+    "里"
+   ]
+  },
+  {
+   "cp": "U+F9EA",
+   "char": "離",
+   "targets": [
+    "離"
+   ]
+  },
+  {
+   "cp": "U+F9EB",
+   "char": "匿",
+   "targets": [
+    "匿"
+   ]
+  },
+  {
+   "cp": "U+F9EC",
+   "char": "溺",
+   "targets": [
+    "溺"
+   ]
+  },
+  {
+   "cp": "U+F9ED",
+   "char": "吝",
+   "targets": [
+    "吝"
+   ]
+  },
+  {
+   "cp": "U+F9EE",
+   "char": "燐",
+   "targets": [
+    "燐"
+   ]
+  },
+  {
+   "cp": "U+F9EF",
+   "char": "璘",
+   "targets": [
+    "璘"
+   ]
+  },
+  {
+   "cp": "U+F9F0",
+   "char": "藺",
+   "targets": [
+    "藺"
+   ]
+  },
+  {
+   "cp": "U+F9F1",
+   "char": "隣",
+   "targets": [
+    "隣"
+   ]
+  },
+  {
+   "cp": "U+F9F2",
+   "char": "鱗",
+   "targets": [
+    "鱗"
+   ]
+  },
+  {
+   "cp": "U+F9F3",
+   "char": "麟",
+   "targets": [
+    "麟"
+   ]
+  },
+  {
+   "cp": "U+F9F4",
+   "char": "林",
+   "targets": [
+    "林"
+   ]
+  },
+  {
+   "cp": "U+F9F5",
+   "char": "淋",
+   "targets": [
+    "淋"
+   ]
+  },
+  {
+   "cp": "U+F9F6",
+   "char": "臨",
+   "targets": [
+    "臨"
+   ]
+  },
+  {
+   "cp": "U+F9F7",
+   "char": "立",
+   "targets": [
+    "立"
+   ]
+  },
+  {
+   "cp": "U+F9F8",
+   "char": "笠",
+   "targets": [
+    "笠"
+   ]
+  },
+  {
+   "cp": "U+F9F9",
+   "char": "粒",
+   "targets": [
+    "粒"
+   ]
+  },
+  {
+   "cp": "U+F9FA",
+   "char": "狀",
+   "targets": [
+    "狀"
+   ]
+  },
+  {
+   "cp": "U+F9FB",
+   "char": "炙",
+   "targets": [
+    "炙"
+   ]
+  },
+  {
+   "cp": "U+F9FC",
+   "char": "識",
+   "targets": [
+    "識"
+   ]
+  },
+  {
+   "cp": "U+F9FD",
+   "char": "什",
+   "targets": [
+    "什"
+   ]
+  },
+  {
+   "cp": "U+F9FE",
+   "char": "茶",
+   "targets": [
+    "茶"
+   ]
+  },
+  {
+   "cp": "U+F9FF",
+   "char": "刺",
+   "targets": [
+    "刺"
+   ]
+  },
+  {
+   "cp": "U+FA00",
+   "char": "切",
+   "targets": [
+    "切"
+   ]
+  },
+  {
+   "cp": "U+FA01",
+   "char": "度",
+   "targets": [
+    "度"
+   ]
+  },
+  {
+   "cp": "U+FA02",
+   "char": "拓",
+   "targets": [
+    "拓"
+   ]
+  },
+  {
+   "cp": "U+FA03",
+   "char": "糖",
+   "targets": [
+    "糖"
+   ]
+  },
+  {
+   "cp": "U+FA04",
+   "char": "宅",
+   "targets": [
+    "宅"
+   ]
+  },
+  {
+   "cp": "U+FA05",
+   "char": "洞",
+   "targets": [
+    "洞"
+   ]
+  },
+  {
+   "cp": "U+FA06",
+   "char": "暴",
+   "targets": [
+    "暴"
+   ]
+  },
+  {
+   "cp": "U+FA07",
+   "char": "輻",
+   "targets": [
+    "輻"
+   ]
+  },
+  {
+   "cp": "U+FA08",
+   "char": "行",
+   "targets": [
+    "行"
+   ]
+  },
+  {
+   "cp": "U+FA09",
+   "char": "降",
+   "targets": [
+    "降"
+   ]
+  },
+  {
+   "cp": "U+FA0A",
+   "char": "見",
+   "targets": [
+    "見"
+   ]
+  },
+  {
+   "cp": "U+FA0B",
+   "char": "廓",
+   "targets": [
+    "廓"
+   ]
+  },
+  {
+   "cp": "U+FA0C",
+   "char": "兀",
+   "targets": [
+    "兀"
+   ]
+  },
+  {
+   "cp": "U+FA0D",
+   "char": "嗀",
+   "targets": [
+    "嗀"
+   ]
+  },
+  {
+   "cp": "U+FA10",
+   "char": "塚",
+   "targets": [
+    "塚"
+   ]
+  },
+  {
+   "cp": "U+FA12",
+   "char": "晴",
+   "targets": [
+    "晴"
+   ]
+  },
+  {
+   "cp": "U+FA15",
+   "char": "凞",
+   "targets": [
+    "凞"
+   ]
+  },
+  {
+   "cp": "U+FA16",
+   "char": "猪",
+   "targets": [
+    "猪"
+   ]
+  },
+  {
+   "cp": "U+FA17",
+   "char": "益",
+   "targets": [
+    "益"
+   ]
+  },
+  {
+   "cp": "U+FA18",
+   "char": "礼",
+   "targets": [
+    "礼"
+   ]
+  },
+  {
+   "cp": "U+FA19",
+   "char": "神",
+   "targets": [
+    "神"
+   ]
+  },
+  {
+   "cp": "U+FA1A",
+   "char": "祥",
+   "targets": [
+    "祥"
+   ]
+  },
+  {
+   "cp": "U+FA1B",
+   "char": "福",
+   "targets": [
+    "福"
+   ]
+  },
+  {
+   "cp": "U+FA1C",
+   "char": "靖",
+   "targets": [
+    "靖"
+   ]
+  },
+  {
+   "cp": "U+FA1D",
+   "char": "精",
+   "targets": [
+    "精"
+   ]
+  },
+  {
+   "cp": "U+FA1E",
+   "char": "羽",
+   "targets": [
+    "羽"
+   ]
+  },
+  {
+   "cp": "U+FA20",
+   "char": "蘒",
+   "targets": [
+    "蘒"
+   ]
+  },
+  {
+   "cp": "U+FA22",
+   "char": "諸",
+   "targets": [
+    "諸"
+   ]
+  },
+  {
+   "cp": "U+FA25",
+   "char": "逸",
+   "targets": [
+    "逸"
+   ]
+  },
+  {
+   "cp": "U+FA26",
+   "char": "都",
+   "targets": [
+    "都"
+   ]
+  },
+  {
+   "cp": "U+FA2A",
+   "char": "飯",
+   "targets": [
+    "飯"
+   ]
+  },
+  {
+   "cp": "U+FA2B",
+   "char": "飼",
+   "targets": [
+    "飼"
+   ]
+  },
+  {
+   "cp": "U+FA2C",
+   "char": "館",
+   "targets": [
+    "館"
+   ]
+  },
+  {
+   "cp": "U+FA2D",
+   "char": "鶴",
+   "targets": [
+    "鶴"
+   ]
+  },
+  {
+   "cp": "U+FA2E",
+   "char": "郞",
+   "targets": [
+    "郞"
+   ]
+  },
+  {
+   "cp": "U+FA2F",
+   "char": "隷",
+   "targets": [
+    "隷"
+   ]
+  },
+  {
+   "cp": "U+FA30",
+   "char": "侮",
+   "targets": [
+    "侮"
+   ]
+  },
+  {
+   "cp": "U+FA31",
+   "char": "僧",
+   "targets": [
+    "僧"
+   ]
+  },
+  {
+   "cp": "U+FA32",
+   "char": "免",
+   "targets": [
+    "免"
+   ]
+  },
+  {
+   "cp": "U+FA33",
+   "char": "勉",
+   "targets": [
+    "勉"
+   ]
+  },
+  {
+   "cp": "U+FA34",
+   "char": "勤",
+   "targets": [
+    "勤"
+   ]
+  },
+  {
+   "cp": "U+FA35",
+   "char": "卑",
+   "targets": [
+    "卑"
+   ]
+  },
+  {
+   "cp": "U+FA36",
+   "char": "喝",
+   "targets": [
+    "喝"
+   ]
+  },
+  {
+   "cp": "U+FA37",
+   "char": "嘆",
+   "targets": [
+    "嘆"
+   ]
+  },
+  {
+   "cp": "U+FA38",
+   "char": "器",
+   "targets": [
+    "器"
+   ]
+  },
+  {
+   "cp": "U+FA39",
+   "char": "塀",
+   "targets": [
+    "塀"
+   ]
+  },
+  {
+   "cp": "U+FA3A",
+   "char": "墨",
+   "targets": [
+    "墨"
+   ]
+  },
+  {
+   "cp": "U+FA3B",
+   "char": "層",
+   "targets": [
+    "層"
+   ]
+  },
+  {
+   "cp": "U+FA3C",
+   "char": "屮",
+   "targets": [
+    "屮"
+   ]
+  },
+  {
+   "cp": "U+FA3D",
+   "char": "悔",
+   "targets": [
+    "悔"
+   ]
+  },
+  {
+   "cp": "U+FA3E",
+   "char": "慨",
+   "targets": [
+    "慨"
+   ]
+  },
+  {
+   "cp": "U+FA3F",
+   "char": "憎",
+   "targets": [
+    "憎"
+   ]
+  },
+  {
+   "cp": "U+FA40",
+   "char": "懲",
+   "targets": [
+    "懲"
+   ]
+  },
+  {
+   "cp": "U+FA41",
+   "char": "敏",
+   "targets": [
+    "敏"
+   ]
+  },
+  {
+   "cp": "U+FA42",
+   "char": "既",
+   "targets": [
+    "既"
+   ]
+  },
+  {
+   "cp": "U+FA43",
+   "char": "暑",
+   "targets": [
+    "暑"
+   ]
+  },
+  {
+   "cp": "U+FA44",
+   "char": "梅",
+   "targets": [
+    "梅"
+   ]
+  },
+  {
+   "cp": "U+FA45",
+   "char": "海",
+   "targets": [
+    "海"
+   ]
+  },
+  {
+   "cp": "U+FA46",
+   "char": "渚",
+   "targets": [
+    "渚"
+   ]
+  },
+  {
+   "cp": "U+FA47",
+   "char": "漢",
+   "targets": [
+    "漢"
+   ]
+  },
+  {
+   "cp": "U+FA48",
+   "char": "煮",
+   "targets": [
+    "煮"
+   ]
+  },
+  {
+   "cp": "U+FA49",
+   "char": "爫",
+   "targets": [
+    "爫"
+   ]
+  },
+  {
+   "cp": "U+FA4A",
+   "char": "琢",
+   "targets": [
+    "琢"
+   ]
+  },
+  {
+   "cp": "U+FA4B",
+   "char": "碑",
+   "targets": [
+    "碑"
+   ]
+  },
+  {
+   "cp": "U+FA4C",
+   "char": "社",
+   "targets": [
+    "社"
+   ]
+  },
+  {
+   "cp": "U+FA4D",
+   "char": "祉",
+   "targets": [
+    "祉"
+   ]
+  },
+  {
+   "cp": "U+FA4E",
+   "char": "祈",
+   "targets": [
+    "祈"
+   ]
+  },
+  {
+   "cp": "U+FA4F",
+   "char": "祐",
+   "targets": [
+    "祐"
+   ]
+  },
+  {
+   "cp": "U+FA50",
+   "char": "祖",
+   "targets": [
+    "祖"
+   ]
+  },
+  {
+   "cp": "U+FA51",
+   "char": "祝",
+   "targets": [
+    "祝"
+   ]
+  },
+  {
+   "cp": "U+FA52",
+   "char": "禍",
+   "targets": [
+    "禍"
+   ]
+  },
+  {
+   "cp": "U+FA53",
+   "char": "禎",
+   "targets": [
+    "禎"
+   ]
+  },
+  {
+   "cp": "U+FA54",
+   "char": "穀",
+   "targets": [
+    "穀"
+   ]
+  },
+  {
+   "cp": "U+FA55",
+   "char": "突",
+   "targets": [
+    "突"
+   ]
+  },
+  {
+   "cp": "U+FA56",
+   "char": "節",
+   "targets": [
+    "節"
+   ]
+  },
+  {
+   "cp": "U+FA57",
+   "char": "練",
+   "targets": [
+    "練"
+   ]
+  },
+  {
+   "cp": "U+FA58",
+   "char": "縉",
+   "targets": [
+    "縉"
+   ]
+  },
+  {
+   "cp": "U+FA59",
+   "char": "繁",
+   "targets": [
+    "繁"
+   ]
+  },
+  {
+   "cp": "U+FA5A",
+   "char": "署",
+   "targets": [
+    "署"
+   ]
+  },
+  {
+   "cp": "U+FA5B",
+   "char": "者",
+   "targets": [
+    "者"
+   ]
+  },
+  {
+   "cp": "U+FA5C",
+   "char": "臭",
+   "targets": [
+    "臭"
+   ]
+  },
+  {
+   "cp": "U+FA5D",
+   "char": "艹",
+   "targets": [
+    "艹"
+   ]
+  },
+  {
+   "cp": "U+FA5E",
+   "char": "艹",
+   "targets": [
+    "艹"
+   ]
+  },
+  {
+   "cp": "U+FA5F",
+   "char": "著",
+   "targets": [
+    "著"
+   ]
+  },
+  {
+   "cp": "U+FA60",
+   "char": "褐",
+   "targets": [
+    "褐"
+   ]
+  },
+  {
+   "cp": "U+FA61",
+   "char": "視",
+   "targets": [
+    "視"
+   ]
+  },
+  {
+   "cp": "U+FA62",
+   "char": "謁",
+   "targets": [
+    "謁"
+   ]
+  },
+  {
+   "cp": "U+FA63",
+   "char": "謹",
+   "targets": [
+    "謹"
+   ]
+  },
+  {
+   "cp": "U+FA64",
+   "char": "賓",
+   "targets": [
+    "賓"
+   ]
+  },
+  {
+   "cp": "U+FA65",
+   "char": "贈",
+   "targets": [
+    "贈"
+   ]
+  },
+  {
+   "cp": "U+FA66",
+   "char": "辶",
+   "targets": [
+    "辶"
+   ]
+  },
+  {
+   "cp": "U+FA67",
+   "char": "逸",
+   "targets": [
+    "逸"
+   ]
+  },
+  {
+   "cp": "U+FA68",
+   "char": "難",
+   "targets": [
+    "難"
+   ]
+  },
+  {
+   "cp": "U+FA69",
+   "char": "響",
+   "targets": [
+    "響"
+   ]
+  },
+  {
+   "cp": "U+FA6A",
+   "char": "頻",
+   "targets": [
+    "頻"
+   ]
+  },
+  {
+   "cp": "U+FA6B",
+   "char": "恵",
+   "targets": [
+    "恵"
+   ]
+  },
+  {
+   "cp": "U+FA6C",
+   "char": "𤋮",
+   "targets": [
+    "𤋮"
+   ]
+  },
+  {
+   "cp": "U+FA6D",
+   "char": "舘",
+   "targets": [
+    "舘"
+   ]
+  },
+  {
+   "cp": "U+FA70",
+   "char": "並",
+   "targets": [
+    "並"
+   ]
+  },
+  {
+   "cp": "U+FA71",
+   "char": "况",
+   "targets": [
+    "况"
+   ]
+  },
+  {
+   "cp": "U+FA72",
+   "char": "全",
+   "targets": [
+    "全"
+   ]
+  },
+  {
+   "cp": "U+FA73",
+   "char": "侀",
+   "targets": [
+    "侀"
+   ]
+  },
+  {
+   "cp": "U+FA74",
+   "char": "充",
+   "targets": [
+    "充"
+   ]
+  },
+  {
+   "cp": "U+FA75",
+   "char": "冀",
+   "targets": [
+    "冀"
+   ]
+  },
+  {
+   "cp": "U+FA76",
+   "char": "勇",
+   "targets": [
+    "勇"
+   ]
+  },
+  {
+   "cp": "U+FA77",
+   "char": "勺",
+   "targets": [
+    "勺"
+   ]
+  },
+  {
+   "cp": "U+FA78",
+   "char": "喝",
+   "targets": [
+    "喝"
+   ]
+  },
+  {
+   "cp": "U+FA79",
+   "char": "啕",
+   "targets": [
+    "啕"
+   ]
+  },
+  {
+   "cp": "U+FA7A",
+   "char": "喙",
+   "targets": [
+    "喙"
+   ]
+  },
+  {
+   "cp": "U+FA7B",
+   "char": "嗢",
+   "targets": [
+    "嗢"
+   ]
+  },
+  {
+   "cp": "U+FA7C",
+   "char": "塚",
+   "targets": [
+    "塚"
+   ]
+  },
+  {
+   "cp": "U+FA7D",
+   "char": "墳",
+   "targets": [
+    "墳"
+   ]
+  },
+  {
+   "cp": "U+FA7E",
+   "char": "奄",
+   "targets": [
+    "奄"
+   ]
+  },
+  {
+   "cp": "U+FA7F",
+   "char": "奔",
+   "targets": [
+    "奔"
+   ]
+  },
+  {
+   "cp": "U+FA80",
+   "char": "婢",
+   "targets": [
+    "婢"
+   ]
+  },
+  {
+   "cp": "U+FA81",
+   "char": "嬨",
+   "targets": [
+    "嬨"
+   ]
+  },
+  {
+   "cp": "U+FA82",
+   "char": "廒",
+   "targets": [
+    "廒"
+   ]
+  },
+  {
+   "cp": "U+FA83",
+   "char": "廙",
+   "targets": [
+    "廙"
+   ]
+  },
+  {
+   "cp": "U+FA84",
+   "char": "彩",
+   "targets": [
+    "彩"
+   ]
+  },
+  {
+   "cp": "U+FA85",
+   "char": "徭",
+   "targets": [
+    "徭"
+   ]
+  },
+  {
+   "cp": "U+FA86",
+   "char": "惘",
+   "targets": [
+    "惘"
+   ]
+  },
+  {
+   "cp": "U+FA87",
+   "char": "慎",
+   "targets": [
+    "慎"
+   ]
+  },
+  {
+   "cp": "U+FA88",
+   "char": "愈",
+   "targets": [
+    "愈"
+   ]
+  },
+  {
+   "cp": "U+FA89",
+   "char": "憎",
+   "targets": [
+    "憎"
+   ]
+  },
+  {
+   "cp": "U+FA8A",
+   "char": "慠",
+   "targets": [
+    "慠"
+   ]
+  },
+  {
+   "cp": "U+FA8B",
+   "char": "懲",
+   "targets": [
+    "懲"
+   ]
+  },
+  {
+   "cp": "U+FA8C",
+   "char": "戴",
+   "targets": [
+    "戴"
+   ]
+  },
+  {
+   "cp": "U+FA8D",
+   "char": "揄",
+   "targets": [
+    "揄"
+   ]
+  },
+  {
+   "cp": "U+FA8E",
+   "char": "搜",
+   "targets": [
+    "搜"
+   ]
+  },
+  {
+   "cp": "U+FA8F",
+   "char": "摒",
+   "targets": [
+    "摒"
+   ]
+  },
+  {
+   "cp": "U+FA90",
+   "char": "敖",
+   "targets": [
+    "敖"
+   ]
+  },
+  {
+   "cp": "U+FA91",
+   "char": "晴",
+   "targets": [
+    "晴"
+   ]
+  },
+  {
+   "cp": "U+FA92",
+   "char": "朗",
+   "targets": [
+    "朗"
+   ]
+  },
+  {
+   "cp": "U+FA93",
+   "char": "望",
+   "targets": [
+    "望"
+   ]
+  },
+  {
+   "cp": "U+FA94",
+   "char": "杖",
+   "targets": [
+    "杖"
+   ]
+  },
+  {
+   "cp": "U+FA95",
+   "char": "歹",
+   "targets": [
+    "歹"
+   ]
+  },
+  {
+   "cp": "U+FA96",
+   "char": "殺",
+   "targets": [
+    "殺"
+   ]
+  },
+  {
+   "cp": "U+FA97",
+   "char": "流",
+   "targets": [
+    "流"
+   ]
+  },
+  {
+   "cp": "U+FA98",
+   "char": "滛",
+   "targets": [
+    "滛"
+   ]
+  },
+  {
+   "cp": "U+FA99",
+   "char": "滋",
+   "targets": [
+    "滋"
+   ]
+  },
+  {
+   "cp": "U+FA9A",
+   "char": "漢",
+   "targets": [
+    "漢"
+   ]
+  },
+  {
+   "cp": "U+FA9B",
+   "char": "瀞",
+   "targets": [
+    "瀞"
+   ]
+  },
+  {
+   "cp": "U+FA9C",
+   "char": "煮",
+   "targets": [
+    "煮"
+   ]
+  },
+  {
+   "cp": "U+FA9D",
+   "char": "瞧",
+   "targets": [
+    "瞧"
+   ]
+  },
+  {
+   "cp": "U+FA9E",
+   "char": "爵",
+   "targets": [
+    "爵"
+   ]
+  },
+  {
+   "cp": "U+FA9F",
+   "char": "犯",
+   "targets": [
+    "犯"
+   ]
+  },
+  {
+   "cp": "U+FAA0",
+   "char": "猪",
+   "targets": [
+    "猪"
+   ]
+  },
+  {
+   "cp": "U+FAA1",
+   "char": "瑱",
+   "targets": [
+    "瑱"
+   ]
+  },
+  {
+   "cp": "U+FAA2",
+   "char": "甆",
+   "targets": [
+    "甆"
+   ]
+  },
+  {
+   "cp": "U+FAA3",
+   "char": "画",
+   "targets": [
+    "画"
+   ]
+  },
+  {
+   "cp": "U+FAA4",
+   "char": "瘝",
+   "targets": [
+    "瘝"
+   ]
+  },
+  {
+   "cp": "U+FAA5",
+   "char": "瘟",
+   "targets": [
+    "瘟"
+   ]
+  },
+  {
+   "cp": "U+FAA6",
+   "char": "益",
+   "targets": [
+    "益"
+   ]
+  },
+  {
+   "cp": "U+FAA7",
+   "char": "盛",
+   "targets": [
+    "盛"
+   ]
+  },
+  {
+   "cp": "U+FAA8",
+   "char": "直",
+   "targets": [
+    "直"
+   ]
+  },
+  {
+   "cp": "U+FAA9",
+   "char": "睊",
+   "targets": [
+    "睊"
+   ]
+  },
+  {
+   "cp": "U+FAAA",
+   "char": "着",
+   "targets": [
+    "着"
+   ]
+  },
+  {
+   "cp": "U+FAAB",
+   "char": "磌",
+   "targets": [
+    "磌"
+   ]
+  },
+  {
+   "cp": "U+FAAC",
+   "char": "窱",
+   "targets": [
+    "窱"
+   ]
+  },
+  {
+   "cp": "U+FAAD",
+   "char": "節",
+   "targets": [
+    "節"
+   ]
+  },
+  {
+   "cp": "U+FAAE",
+   "char": "类",
+   "targets": [
+    "类"
+   ]
+  },
+  {
+   "cp": "U+FAAF",
+   "char": "絛",
+   "targets": [
+    "絛"
+   ]
+  },
+  {
+   "cp": "U+FAB0",
+   "char": "練",
+   "targets": [
+    "練"
+   ]
+  },
+  {
+   "cp": "U+FAB1",
+   "char": "缾",
+   "targets": [
+    "缾"
+   ]
+  },
+  {
+   "cp": "U+FAB2",
+   "char": "者",
+   "targets": [
+    "者"
+   ]
+  },
+  {
+   "cp": "U+FAB3",
+   "char": "荒",
+   "targets": [
+    "荒"
+   ]
+  },
+  {
+   "cp": "U+FAB4",
+   "char": "華",
+   "targets": [
+    "華"
+   ]
+  },
+  {
+   "cp": "U+FAB5",
+   "char": "蝹",
+   "targets": [
+    "蝹"
+   ]
+  },
+  {
+   "cp": "U+FAB6",
+   "char": "襁",
+   "targets": [
+    "襁"
+   ]
+  },
+  {
+   "cp": "U+FAB7",
+   "char": "覆",
+   "targets": [
+    "覆"
+   ]
+  },
+  {
+   "cp": "U+FAB8",
+   "char": "視",
+   "targets": [
+    "視"
+   ]
+  },
+  {
+   "cp": "U+FAB9",
+   "char": "調",
+   "targets": [
+    "調"
+   ]
+  },
+  {
+   "cp": "U+FABA",
+   "char": "諸",
+   "targets": [
+    "諸"
+   ]
+  },
+  {
+   "cp": "U+FABB",
+   "char": "請",
+   "targets": [
+    "請"
+   ]
+  },
+  {
+   "cp": "U+FABC",
+   "char": "謁",
+   "targets": [
+    "謁"
+   ]
+  },
+  {
+   "cp": "U+FABD",
+   "char": "諾",
+   "targets": [
+    "諾"
+   ]
+  },
+  {
+   "cp": "U+FABE",
+   "char": "諭",
+   "targets": [
+    "諭"
+   ]
+  },
+  {
+   "cp": "U+FABF",
+   "char": "謹",
+   "targets": [
+    "謹"
+   ]
+  },
+  {
+   "cp": "U+FAC0",
+   "char": "變",
+   "targets": [
+    "變"
+   ]
+  },
+  {
+   "cp": "U+FAC1",
+   "char": "贈",
+   "targets": [
+    "贈"
+   ]
+  },
+  {
+   "cp": "U+FAC2",
+   "char": "輸",
+   "targets": [
+    "輸"
+   ]
+  },
+  {
+   "cp": "U+FAC3",
+   "char": "遲",
+   "targets": [
+    "遲"
+   ]
+  },
+  {
+   "cp": "U+FAC4",
+   "char": "醙",
+   "targets": [
+    "醙"
+   ]
+  },
+  {
+   "cp": "U+FAC5",
+   "char": "鉶",
+   "targets": [
+    "鉶"
+   ]
+  },
+  {
+   "cp": "U+FAC6",
+   "char": "陼",
+   "targets": [
+    "陼"
+   ]
+  },
+  {
+   "cp": "U+FAC7",
+   "char": "難",
+   "targets": [
+    "難"
+   ]
+  },
+  {
+   "cp": "U+FAC8",
+   "char": "靖",
+   "targets": [
+    "靖"
+   ]
+  },
+  {
+   "cp": "U+FAC9",
+   "char": "韛",
+   "targets": [
+    "韛"
+   ]
+  },
+  {
+   "cp": "U+FACA",
+   "char": "響",
+   "targets": [
+    "響"
+   ]
+  },
+  {
+   "cp": "U+FACB",
+   "char": "頋",
+   "targets": [
+    "頋"
+   ]
+  },
+  {
+   "cp": "U+FACC",
+   "char": "頻",
+   "targets": [
+    "頻"
+   ]
+  },
+  {
+   "cp": "U+FACD",
+   "char": "鬒",
+   "targets": [
+    "鬒"
+   ]
+  },
+  {
+   "cp": "U+FACE",
+   "char": "龜",
+   "targets": [
+    "龜"
+   ]
+  },
+  {
+   "cp": "U+FACF",
+   "char": "𢡊",
+   "targets": [
+    "𢡊"
+   ]
+  },
+  {
+   "cp": "U+FAD0",
+   "char": "𢡄",
+   "targets": [
+    "𢡄"
+   ]
+  },
+  {
+   "cp": "U+FAD1",
+   "char": "𣏕",
+   "targets": [
+    "𣏕"
+   ]
+  },
+  {
+   "cp": "U+FAD2",
+   "char": "㮝",
+   "targets": [
+    "㮝"
+   ]
+  },
+  {
+   "cp": "U+FAD3",
+   "char": "䀘",
+   "targets": [
+    "䀘"
+   ]
+  },
+  {
+   "cp": "U+FAD4",
+   "char": "䀹",
+   "targets": [
+    "䀹"
+   ]
+  },
+  {
+   "cp": "U+FAD5",
+   "char": "𥉉",
+   "targets": [
+    "𥉉"
+   ]
+  },
+  {
+   "cp": "U+FAD6",
+   "char": "𥳐",
+   "targets": [
+    "𥳐"
+   ]
+  },
+  {
+   "cp": "U+FAD7",
+   "char": "𧻓",
+   "targets": [
+    "𧻓"
+   ]
+  },
+  {
+   "cp": "U+FAD8",
+   "char": "齃",
+   "targets": [
+    "齃"
+   ]
+  },
+  {
+   "cp": "U+FAD9",
+   "char": "龎",
+   "targets": [
+    "龎"
+   ]
+  },
+  {
+   "cp": "U+2F800",
+   "char": "丽",
+   "targets": [
+    "丽"
+   ]
+  },
+  {
+   "cp": "U+2F801",
+   "char": "丸",
+   "targets": [
+    "丸"
+   ]
+  },
+  {
+   "cp": "U+2F802",
+   "char": "乁",
+   "targets": [
+    "乁"
+   ]
+  },
+  {
+   "cp": "U+2F803",
+   "char": "𠄢",
+   "targets": [
+    "𠄢"
+   ]
+  },
+  {
+   "cp": "U+2F804",
+   "char": "你",
+   "targets": [
+    "你"
+   ]
+  },
+  {
+   "cp": "U+2F805",
+   "char": "侮",
+   "targets": [
+    "侮"
+   ]
+  },
+  {
+   "cp": "U+2F806",
+   "char": "侻",
+   "targets": [
+    "侻"
+   ]
+  },
+  {
+   "cp": "U+2F807",
+   "char": "倂",
+   "targets": [
+    "倂"
+   ]
+  },
+  {
+   "cp": "U+2F808",
+   "char": "偺",
+   "targets": [
+    "偺"
+   ]
+  },
+  {
+   "cp": "U+2F809",
+   "char": "備",
+   "targets": [
+    "備"
+   ]
+  },
+  {
+   "cp": "U+2F80A",
+   "char": "僧",
+   "targets": [
+    "僧"
+   ]
+  },
+  {
+   "cp": "U+2F80B",
+   "char": "像",
+   "targets": [
+    "像"
+   ]
+  },
+  {
+   "cp": "U+2F80C",
+   "char": "㒞",
+   "targets": [
+    "㒞"
+   ]
+  },
+  {
+   "cp": "U+2F80D",
+   "char": "𠘺",
+   "targets": [
+    "𠘺"
+   ]
+  },
+  {
+   "cp": "U+2F80E",
+   "char": "免",
+   "targets": [
+    "免"
+   ]
+  },
+  {
+   "cp": "U+2F80F",
+   "char": "兔",
+   "targets": [
+    "兔"
+   ]
+  },
+  {
+   "cp": "U+2F810",
+   "char": "兤",
+   "targets": [
+    "兤"
+   ]
+  },
+  {
+   "cp": "U+2F811",
+   "char": "具",
+   "targets": [
+    "具"
+   ]
+  },
+  {
+   "cp": "U+2F812",
+   "char": "𠔜",
+   "targets": [
+    "𠔜"
+   ]
+  },
+  {
+   "cp": "U+2F813",
+   "char": "㒹",
+   "targets": [
+    "㒹"
+   ]
+  },
+  {
+   "cp": "U+2F814",
+   "char": "內",
+   "targets": [
+    "內"
+   ]
+  },
+  {
+   "cp": "U+2F815",
+   "char": "再",
+   "targets": [
+    "再"
+   ]
+  },
+  {
+   "cp": "U+2F816",
+   "char": "𠕋",
+   "targets": [
+    "𠕋"
+   ]
+  },
+  {
+   "cp": "U+2F817",
+   "char": "冗",
+   "targets": [
+    "冗"
+   ]
+  },
+  {
+   "cp": "U+2F818",
+   "char": "冤",
+   "targets": [
+    "冤"
+   ]
+  },
+  {
+   "cp": "U+2F819",
+   "char": "仌",
+   "targets": [
+    "仌"
+   ]
+  },
+  {
+   "cp": "U+2F81A",
+   "char": "冬",
+   "targets": [
+    "冬"
+   ]
+  },
+  {
+   "cp": "U+2F81B",
+   "char": "况",
+   "targets": [
+    "况"
+   ]
+  },
+  {
+   "cp": "U+2F81C",
+   "char": "𩇟",
+   "targets": [
+    "𩇟"
+   ]
+  },
+  {
+   "cp": "U+2F81D",
+   "char": "凵",
+   "targets": [
+    "凵"
+   ]
+  },
+  {
+   "cp": "U+2F81E",
+   "char": "刃",
+   "targets": [
+    "刃"
+   ]
+  },
+  {
+   "cp": "U+2F81F",
+   "char": "㓟",
+   "targets": [
+    "㓟"
+   ]
+  },
+  {
+   "cp": "U+2F820",
+   "char": "刻",
+   "targets": [
+    "刻"
+   ]
+  },
+  {
+   "cp": "U+2F821",
+   "char": "剆",
+   "targets": [
+    "剆"
+   ]
+  },
+  {
+   "cp": "U+2F822",
+   "char": "割",
+   "targets": [
+    "割"
+   ]
+  },
+  {
+   "cp": "U+2F823",
+   "char": "剷",
+   "targets": [
+    "剷"
+   ]
+  },
+  {
+   "cp": "U+2F824",
+   "char": "㔕",
+   "targets": [
+    "㔕"
+   ]
+  },
+  {
+   "cp": "U+2F825",
+   "char": "勇",
+   "targets": [
+    "勇"
+   ]
+  },
+  {
+   "cp": "U+2F826",
+   "char": "勉",
+   "targets": [
+    "勉"
+   ]
+  },
+  {
+   "cp": "U+2F827",
+   "char": "勤",
+   "targets": [
+    "勤"
+   ]
+  },
+  {
+   "cp": "U+2F828",
+   "char": "勺",
+   "targets": [
+    "勺"
+   ]
+  },
+  {
+   "cp": "U+2F829",
+   "char": "包",
+   "targets": [
+    "包"
+   ]
+  },
+  {
+   "cp": "U+2F82A",
+   "char": "匆",
+   "targets": [
+    "匆"
+   ]
+  },
+  {
+   "cp": "U+2F82B",
+   "char": "北",
+   "targets": [
+    "北"
+   ]
+  },
+  {
+   "cp": "U+2F82C",
+   "char": "卉",
+   "targets": [
+    "卉"
+   ]
+  },
+  {
+   "cp": "U+2F82D",
+   "char": "卑",
+   "targets": [
+    "卑"
+   ]
+  },
+  {
+   "cp": "U+2F82E",
+   "char": "博",
+   "targets": [
+    "博"
+   ]
+  },
+  {
+   "cp": "U+2F82F",
+   "char": "即",
+   "targets": [
+    "即"
+   ]
+  },
+  {
+   "cp": "U+2F830",
+   "char": "卽",
+   "targets": [
+    "卽"
+   ]
+  },
+  {
+   "cp": "U+2F831",
+   "char": "卿",
+   "targets": [
+    "卿"
+   ]
+  },
+  {
+   "cp": "U+2F832",
+   "char": "卿",
+   "targets": [
+    "卿"
+   ]
+  },
+  {
+   "cp": "U+2F833",
+   "char": "卿",
+   "targets": [
+    "卿"
+   ]
+  },
+  {
+   "cp": "U+2F834",
+   "char": "𠨬",
+   "targets": [
+    "𠨬"
+   ]
+  },
+  {
+   "cp": "U+2F835",
+   "char": "灰",
+   "targets": [
+    "灰"
+   ]
+  },
+  {
+   "cp": "U+2F836",
+   "char": "及",
+   "targets": [
+    "及"
+   ]
+  },
+  {
+   "cp": "U+2F837",
+   "char": "叟",
+   "targets": [
+    "叟"
+   ]
+  },
+  {
+   "cp": "U+2F838",
+   "char": "𠭣",
+   "targets": [
+    "𠭣"
+   ]
+  },
+  {
+   "cp": "U+2F839",
+   "char": "叫",
+   "targets": [
+    "叫"
+   ]
+  },
+  {
+   "cp": "U+2F83A",
+   "char": "叱",
+   "targets": [
+    "叱"
+   ]
+  },
+  {
+   "cp": "U+2F83B",
+   "char": "吆",
+   "targets": [
+    "吆"
+   ]
+  },
+  {
+   "cp": "U+2F83C",
+   "char": "咞",
+   "targets": [
+    "咞"
+   ]
+  },
+  {
+   "cp": "U+2F83D",
+   "char": "吸",
+   "targets": [
+    "吸"
+   ]
+  },
+  {
+   "cp": "U+2F83E",
+   "char": "呈",
+   "targets": [
+    "呈"
+   ]
+  },
+  {
+   "cp": "U+2F83F",
+   "char": "周",
+   "targets": [
+    "周"
+   ]
+  },
+  {
+   "cp": "U+2F840",
+   "char": "咢",
+   "targets": [
+    "咢"
+   ]
+  },
+  {
+   "cp": "U+2F841",
+   "char": "哶",
+   "targets": [
+    "哶"
+   ]
+  },
+  {
+   "cp": "U+2F842",
+   "char": "唐",
+   "targets": [
+    "唐"
+   ]
+  },
+  {
+   "cp": "U+2F843",
+   "char": "啓",
+   "targets": [
+    "啓"
+   ]
+  },
+  {
+   "cp": "U+2F844",
+   "char": "啣",
+   "targets": [
+    "啣"
+   ]
+  },
+  {
+   "cp": "U+2F845",
+   "char": "善",
+   "targets": [
+    "善"
+   ]
+  },
+  {
+   "cp": "U+2F846",
+   "char": "善",
+   "targets": [
+    "善"
+   ]
+  },
+  {
+   "cp": "U+2F847",
+   "char": "喙",
+   "targets": [
+    "喙"
+   ]
+  },
+  {
+   "cp": "U+2F848",
+   "char": "喫",
+   "targets": [
+    "喫"
+   ]
+  },
+  {
+   "cp": "U+2F849",
+   "char": "喳",
+   "targets": [
+    "喳"
+   ]
+  },
+  {
+   "cp": "U+2F84A",
+   "char": "嗂",
+   "targets": [
+    "嗂"
+   ]
+  },
+  {
+   "cp": "U+2F84B",
+   "char": "圖",
+   "targets": [
+    "圖"
+   ]
+  },
+  {
+   "cp": "U+2F84C",
+   "char": "嘆",
+   "targets": [
+    "嘆"
+   ]
+  },
+  {
+   "cp": "U+2F84D",
+   "char": "圗",
+   "targets": [
+    "圗"
+   ]
+  },
+  {
+   "cp": "U+2F84E",
+   "char": "噑",
+   "targets": [
+    "噑"
+   ]
+  },
+  {
+   "cp": "U+2F84F",
+   "char": "噴",
+   "targets": [
+    "噴"
+   ]
+  },
+  {
+   "cp": "U+2F850",
+   "char": "切",
+   "targets": [
+    "切"
+   ]
+  },
+  {
+   "cp": "U+2F851",
+   "char": "壮",
+   "targets": [
+    "壮"
+   ]
+  },
+  {
+   "cp": "U+2F852",
+   "char": "城",
+   "targets": [
+    "城"
+   ]
+  },
+  {
+   "cp": "U+2F853",
+   "char": "埴",
+   "targets": [
+    "埴"
+   ]
+  },
+  {
+   "cp": "U+2F854",
+   "char": "堍",
+   "targets": [
+    "堍"
+   ]
+  },
+  {
+   "cp": "U+2F855",
+   "char": "型",
+   "targets": [
+    "型"
+   ]
+  },
+  {
+   "cp": "U+2F856",
+   "char": "堲",
+   "targets": [
+    "堲"
+   ]
+  },
+  {
+   "cp": "U+2F857",
+   "char": "報",
+   "targets": [
+    "報"
+   ]
+  },
+  {
+   "cp": "U+2F858",
+   "char": "墬",
+   "targets": [
+    "墬"
+   ]
+  },
+  {
+   "cp": "U+2F859",
+   "char": "𡓤",
+   "targets": [
+    "𡓤"
+   ]
+  },
+  {
+   "cp": "U+2F85A",
+   "char": "売",
+   "targets": [
+    "売"
+   ]
+  },
+  {
+   "cp": "U+2F85B",
+   "char": "壷",
+   "targets": [
+    "壷"
+   ]
+  },
+  {
+   "cp": "U+2F85C",
+   "char": "夆",
+   "targets": [
+    "夆"
+   ]
+  },
+  {
+   "cp": "U+2F85D",
+   "char": "多",
+   "targets": [
+    "多"
+   ]
+  },
+  {
+   "cp": "U+2F85E",
+   "char": "夢",
+   "targets": [
+    "夢"
+   ]
+  },
+  {
+   "cp": "U+2F85F",
+   "char": "奢",
+   "targets": [
+    "奢"
+   ]
+  },
+  {
+   "cp": "U+2F860",
+   "char": "𡚨",
+   "targets": [
+    "𡚨"
+   ]
+  },
+  {
+   "cp": "U+2F861",
+   "char": "𡛪",
+   "targets": [
+    "𡛪"
+   ]
+  },
+  {
+   "cp": "U+2F862",
+   "char": "姬",
+   "targets": [
+    "姬"
+   ]
+  },
+  {
+   "cp": "U+2F863",
+   "char": "娛",
+   "targets": [
+    "娛"
+   ]
+  },
+  {
+   "cp": "U+2F864",
+   "char": "娧",
+   "targets": [
+    "娧"
+   ]
+  },
+  {
+   "cp": "U+2F865",
+   "char": "姘",
+   "targets": [
+    "姘"
+   ]
+  },
+  {
+   "cp": "U+2F866",
+   "char": "婦",
+   "targets": [
+    "婦"
+   ]
+  },
+  {
+   "cp": "U+2F867",
+   "char": "㛮",
+   "targets": [
+    "㛮"
+   ]
+  },
+  {
+   "cp": "U+2F868",
+   "char": "㛼",
+   "targets": [
+    "㛼"
+   ]
+  },
+  {
+   "cp": "U+2F869",
+   "char": "嬈",
+   "targets": [
+    "嬈"
+   ]
+  },
+  {
+   "cp": "U+2F86A",
+   "char": "嬾",
+   "targets": [
+    "嬾"
+   ]
+  },
+  {
+   "cp": "U+2F86B",
+   "char": "嬾",
+   "targets": [
+    "嬾"
+   ]
+  },
+  {
+   "cp": "U+2F86C",
+   "char": "𡧈",
+   "targets": [
+    "𡧈"
+   ]
+  },
+  {
+   "cp": "U+2F86D",
+   "char": "寃",
+   "targets": [
+    "寃"
+   ]
+  },
+  {
+   "cp": "U+2F86E",
+   "char": "寘",
+   "targets": [
+    "寘"
+   ]
+  },
+  {
+   "cp": "U+2F86F",
+   "char": "寧",
+   "targets": [
+    "寧"
+   ]
+  },
+  {
+   "cp": "U+2F870",
+   "char": "寳",
+   "targets": [
+    "寳"
+   ]
+  },
+  {
+   "cp": "U+2F871",
+   "char": "𡬘",
+   "targets": [
+    "𡬘"
+   ]
+  },
+  {
+   "cp": "U+2F872",
+   "char": "寿",
+   "targets": [
+    "寿"
+   ]
+  },
+  {
+   "cp": "U+2F873",
+   "char": "将",
+   "targets": [
+    "将"
+   ]
+  },
+  {
+   "cp": "U+2F874",
+   "char": "当",
+   "targets": [
+    "当"
+   ]
+  },
+  {
+   "cp": "U+2F875",
+   "char": "尢",
+   "targets": [
+    "尢"
+   ]
+  },
+  {
+   "cp": "U+2F876",
+   "char": "㞁",
+   "targets": [
+    "㞁"
+   ]
+  },
+  {
+   "cp": "U+2F877",
+   "char": "屠",
+   "targets": [
+    "屠"
+   ]
+  },
+  {
+   "cp": "U+2F878",
+   "char": "屮",
+   "targets": [
+    "屮"
+   ]
+  },
+  {
+   "cp": "U+2F879",
+   "char": "峀",
+   "targets": [
+    "峀"
+   ]
+  },
+  {
+   "cp": "U+2F87A",
+   "char": "岍",
+   "targets": [
+    "岍"
+   ]
+  },
+  {
+   "cp": "U+2F87B",
+   "char": "𡷤",
+   "targets": [
+    "𡷤"
+   ]
+  },
+  {
+   "cp": "U+2F87C",
+   "char": "嵃",
+   "targets": [
+    "嵃"
+   ]
+  },
+  {
+   "cp": "U+2F87D",
+   "char": "𡷦",
+   "targets": [
+    "𡷦"
+   ]
+  },
+  {
+   "cp": "U+2F87E",
+   "char": "嵮",
+   "targets": [
+    "嵮"
+   ]
+  },
+  {
+   "cp": "U+2F87F",
+   "char": "嵫",
+   "targets": [
+    "嵫"
+   ]
+  },
+  {
+   "cp": "U+2F880",
+   "char": "嵼",
+   "targets": [
+    "嵼"
+   ]
+  },
+  {
+   "cp": "U+2F881",
+   "char": "巡",
+   "targets": [
+    "巡"
+   ]
+  },
+  {
+   "cp": "U+2F882",
+   "char": "巢",
+   "targets": [
+    "巢"
+   ]
+  },
+  {
+   "cp": "U+2F883",
+   "char": "㠯",
+   "targets": [
+    "㠯"
+   ]
+  },
+  {
+   "cp": "U+2F884",
+   "char": "巽",
+   "targets": [
+    "巽"
+   ]
+  },
+  {
+   "cp": "U+2F885",
+   "char": "帨",
+   "targets": [
+    "帨"
+   ]
+  },
+  {
+   "cp": "U+2F886",
+   "char": "帽",
+   "targets": [
+    "帽"
+   ]
+  },
+  {
+   "cp": "U+2F887",
+   "char": "幩",
+   "targets": [
+    "幩"
+   ]
+  },
+  {
+   "cp": "U+2F888",
+   "char": "㡢",
+   "targets": [
+    "㡢"
+   ]
+  },
+  {
+   "cp": "U+2F889",
+   "char": "𢆃",
+   "targets": [
+    "𢆃"
+   ]
+  },
+  {
+   "cp": "U+2F88A",
+   "char": "㡼",
+   "targets": [
+    "㡼"
+   ]
+  },
+  {
+   "cp": "U+2F88B",
+   "char": "庰",
+   "targets": [
+    "庰"
+   ]
+  },
+  {
+   "cp": "U+2F88C",
+   "char": "庳",
+   "targets": [
+    "庳"
+   ]
+  },
+  {
+   "cp": "U+2F88D",
+   "char": "庶",
+   "targets": [
+    "庶"
+   ]
+  },
+  {
+   "cp": "U+2F88E",
+   "char": "廊",
+   "targets": [
+    "廊"
+   ]
+  },
+  {
+   "cp": "U+2F88F",
+   "char": "𪎒",
+   "targets": [
+    "𪎒"
+   ]
+  },
+  {
+   "cp": "U+2F890",
+   "char": "廾",
+   "targets": [
+    "廾"
+   ]
+  },
+  {
+   "cp": "U+2F891",
+   "char": "𢌱",
+   "targets": [
+    "𢌱"
+   ]
+  },
+  {
+   "cp": "U+2F892",
+   "char": "𢌱",
+   "targets": [
+    "𢌱"
+   ]
+  },
+  {
+   "cp": "U+2F893",
+   "char": "舁",
+   "targets": [
+    "舁"
+   ]
+  },
+  {
+   "cp": "U+2F894",
+   "char": "弢",
+   "targets": [
+    "弢"
+   ]
+  },
+  {
+   "cp": "U+2F895",
+   "char": "弢",
+   "targets": [
+    "弢"
+   ]
+  },
+  {
+   "cp": "U+2F896",
+   "char": "㣇",
+   "targets": [
+    "㣇"
+   ]
+  },
+  {
+   "cp": "U+2F897",
+   "char": "𣊸",
+   "targets": [
+    "𣊸"
+   ]
+  },
+  {
+   "cp": "U+2F898",
+   "char": "𦇚",
+   "targets": [
+    "𦇚"
+   ]
+  },
+  {
+   "cp": "U+2F899",
+   "char": "形",
+   "targets": [
+    "形"
+   ]
+  },
+  {
+   "cp": "U+2F89A",
+   "char": "彫",
+   "targets": [
+    "彫"
+   ]
+  },
+  {
+   "cp": "U+2F89B",
+   "char": "㣣",
+   "targets": [
+    "㣣"
+   ]
+  },
+  {
+   "cp": "U+2F89C",
+   "char": "徚",
+   "targets": [
+    "徚"
+   ]
+  },
+  {
+   "cp": "U+2F89D",
+   "char": "忍",
+   "targets": [
+    "忍"
+   ]
+  },
+  {
+   "cp": "U+2F89E",
+   "char": "志",
+   "targets": [
+    "志"
+   ]
+  },
+  {
+   "cp": "U+2F89F",
+   "char": "忹",
+   "targets": [
+    "忹"
+   ]
+  },
+  {
+   "cp": "U+2F8A0",
+   "char": "悁",
+   "targets": [
+    "悁"
+   ]
+  },
+  {
+   "cp": "U+2F8A1",
+   "char": "㤺",
+   "targets": [
+    "㤺"
+   ]
+  },
+  {
+   "cp": "U+2F8A2",
+   "char": "㤜",
+   "targets": [
+    "㤜"
+   ]
+  },
+  {
+   "cp": "U+2F8A3",
+   "char": "悔",
+   "targets": [
+    "悔"
+   ]
+  },
+  {
+   "cp": "U+2F8A4",
+   "char": "𢛔",
+   "targets": [
+    "𢛔"
+   ]
+  },
+  {
+   "cp": "U+2F8A5",
+   "char": "惇",
+   "targets": [
+    "惇"
+   ]
+  },
+  {
+   "cp": "U+2F8A6",
+   "char": "慈",
+   "targets": [
+    "慈"
+   ]
+  },
+  {
+   "cp": "U+2F8A7",
+   "char": "慌",
+   "targets": [
+    "慌"
+   ]
+  },
+  {
+   "cp": "U+2F8A8",
+   "char": "慎",
+   "targets": [
+    "慎"
+   ]
+  },
+  {
+   "cp": "U+2F8A9",
+   "char": "慌",
+   "targets": [
+    "慌"
+   ]
+  },
+  {
+   "cp": "U+2F8AA",
+   "char": "慺",
+   "targets": [
+    "慺"
+   ]
+  },
+  {
+   "cp": "U+2F8AB",
+   "char": "憎",
+   "targets": [
+    "憎"
+   ]
+  },
+  {
+   "cp": "U+2F8AC",
+   "char": "憲",
+   "targets": [
+    "憲"
+   ]
+  },
+  {
+   "cp": "U+2F8AD",
+   "char": "憤",
+   "targets": [
+    "憤"
+   ]
+  },
+  {
+   "cp": "U+2F8AE",
+   "char": "憯",
+   "targets": [
+    "憯"
+   ]
+  },
+  {
+   "cp": "U+2F8AF",
+   "char": "懞",
+   "targets": [
+    "懞"
+   ]
+  },
+  {
+   "cp": "U+2F8B0",
+   "char": "懲",
+   "targets": [
+    "懲"
+   ]
+  },
+  {
+   "cp": "U+2F8B1",
+   "char": "懶",
+   "targets": [
+    "懶"
+   ]
+  },
+  {
+   "cp": "U+2F8B2",
+   "char": "成",
+   "targets": [
+    "成"
+   ]
+  },
+  {
+   "cp": "U+2F8B3",
+   "char": "戛",
+   "targets": [
+    "戛"
+   ]
+  },
+  {
+   "cp": "U+2F8B4",
+   "char": "扝",
+   "targets": [
+    "扝"
+   ]
+  },
+  {
+   "cp": "U+2F8B5",
+   "char": "抱",
+   "targets": [
+    "抱"
+   ]
+  },
+  {
+   "cp": "U+2F8B6",
+   "char": "拔",
+   "targets": [
+    "拔"
+   ]
+  },
+  {
+   "cp": "U+2F8B7",
+   "char": "捐",
+   "targets": [
+    "捐"
+   ]
+  },
+  {
+   "cp": "U+2F8B8",
+   "char": "𢬌",
+   "targets": [
+    "𢬌"
+   ]
+  },
+  {
+   "cp": "U+2F8B9",
+   "char": "挽",
+   "targets": [
+    "挽"
+   ]
+  },
+  {
+   "cp": "U+2F8BA",
+   "char": "拼",
+   "targets": [
+    "拼"
+   ]
+  },
+  {
+   "cp": "U+2F8BB",
+   "char": "捨",
+   "targets": [
+    "捨"
+   ]
+  },
+  {
+   "cp": "U+2F8BC",
+   "char": "掃",
+   "targets": [
+    "掃"
+   ]
+  },
+  {
+   "cp": "U+2F8BD",
+   "char": "揤",
+   "targets": [
+    "揤"
+   ]
+  },
+  {
+   "cp": "U+2F8BE",
+   "char": "𢯱",
+   "targets": [
+    "𢯱"
+   ]
+  },
+  {
+   "cp": "U+2F8BF",
+   "char": "搢",
+   "targets": [
+    "搢"
+   ]
+  },
+  {
+   "cp": "U+2F8C0",
+   "char": "揅",
+   "targets": [
+    "揅"
+   ]
+  },
+  {
+   "cp": "U+2F8C1",
+   "char": "掩",
+   "targets": [
+    "掩"
+   ]
+  },
+  {
+   "cp": "U+2F8C2",
+   "char": "㨮",
+   "targets": [
+    "㨮"
+   ]
+  },
+  {
+   "cp": "U+2F8C3",
+   "char": "摩",
+   "targets": [
+    "摩"
+   ]
+  },
+  {
+   "cp": "U+2F8C4",
+   "char": "摾",
+   "targets": [
+    "摾"
+   ]
+  },
+  {
+   "cp": "U+2F8C5",
+   "char": "撝",
+   "targets": [
+    "撝"
+   ]
+  },
+  {
+   "cp": "U+2F8C6",
+   "char": "摷",
+   "targets": [
+    "摷"
+   ]
+  },
+  {
+   "cp": "U+2F8C7",
+   "char": "㩬",
+   "targets": [
+    "㩬"
+   ]
+  },
+  {
+   "cp": "U+2F8C8",
+   "char": "敏",
+   "targets": [
+    "敏"
+   ]
+  },
+  {
+   "cp": "U+2F8C9",
+   "char": "敬",
+   "targets": [
+    "敬"
+   ]
+  },
+  {
+   "cp": "U+2F8CA",
+   "char": "𣀊",
+   "targets": [
+    "𣀊"
+   ]
+  },
+  {
+   "cp": "U+2F8CB",
+   "char": "旣",
+   "targets": [
+    "旣"
+   ]
+  },
+  {
+   "cp": "U+2F8CC",
+   "char": "書",
+   "targets": [
+    "書"
+   ]
+  },
+  {
+   "cp": "U+2F8CD",
+   "char": "晉",
+   "targets": [
+    "晉"
+   ]
+  },
+  {
+   "cp": "U+2F8CE",
+   "char": "㬙",
+   "targets": [
+    "㬙"
+   ]
+  },
+  {
+   "cp": "U+2F8CF",
+   "char": "暑",
+   "targets": [
+    "暑"
+   ]
+  },
+  {
+   "cp": "U+2F8D0",
+   "char": "㬈",
+   "targets": [
+    "㬈"
+   ]
+  },
+  {
+   "cp": "U+2F8D1",
+   "char": "㫤",
+   "targets": [
+    "㫤"
+   ]
+  },
+  {
+   "cp": "U+2F8D2",
+   "char": "冒",
+   "targets": [
+    "冒"
+   ]
+  },
+  {
+   "cp": "U+2F8D3",
+   "char": "冕",
+   "targets": [
+    "冕"
+   ]
+  },
+  {
+   "cp": "U+2F8D4",
+   "char": "最",
+   "targets": [
+    "最"
+   ]
+  },
+  {
+   "cp": "U+2F8D5",
+   "char": "暜",
+   "targets": [
+    "暜"
+   ]
+  },
+  {
+   "cp": "U+2F8D6",
+   "char": "肭",
+   "targets": [
+    "肭"
+   ]
+  },
+  {
+   "cp": "U+2F8D7",
+   "char": "䏙",
+   "targets": [
+    "䏙"
+   ]
+  },
+  {
+   "cp": "U+2F8D8",
+   "char": "朗",
+   "targets": [
+    "朗"
+   ]
+  },
+  {
+   "cp": "U+2F8D9",
+   "char": "望",
+   "targets": [
+    "望"
+   ]
+  },
+  {
+   "cp": "U+2F8DA",
+   "char": "朡",
+   "targets": [
+    "朡"
+   ]
+  },
+  {
+   "cp": "U+2F8DB",
+   "char": "杞",
+   "targets": [
+    "杞"
+   ]
+  },
+  {
+   "cp": "U+2F8DC",
+   "char": "杓",
+   "targets": [
+    "杓"
+   ]
+  },
+  {
+   "cp": "U+2F8DD",
+   "char": "𣏃",
+   "targets": [
+    "𣏃"
+   ]
+  },
+  {
+   "cp": "U+2F8DE",
+   "char": "㭉",
+   "targets": [
+    "㭉"
+   ]
+  },
+  {
+   "cp": "U+2F8DF",
+   "char": "柺",
+   "targets": [
+    "柺"
+   ]
+  },
+  {
+   "cp": "U+2F8E0",
+   "char": "枅",
+   "targets": [
+    "枅"
+   ]
+  },
+  {
+   "cp": "U+2F8E1",
+   "char": "桒",
+   "targets": [
+    "桒"
+   ]
+  },
+  {
+   "cp": "U+2F8E2",
+   "char": "梅",
+   "targets": [
+    "梅"
+   ]
+  },
+  {
+   "cp": "U+2F8E3",
+   "char": "𣑭",
+   "targets": [
+    "𣑭"
+   ]
+  },
+  {
+   "cp": "U+2F8E4",
+   "char": "梎",
+   "targets": [
+    "梎"
+   ]
+  },
+  {
+   "cp": "U+2F8E5",
+   "char": "栟",
+   "targets": [
+    "栟"
+   ]
+  },
+  {
+   "cp": "U+2F8E6",
+   "char": "椔",
+   "targets": [
+    "椔"
+   ]
+  },
+  {
+   "cp": "U+2F8E7",
+   "char": "㮝",
+   "targets": [
+    "㮝"
+   ]
+  },
+  {
+   "cp": "U+2F8E8",
+   "char": "楂",
+   "targets": [
+    "楂"
+   ]
+  },
+  {
+   "cp": "U+2F8E9",
+   "char": "榣",
+   "targets": [
+    "榣"
+   ]
+  },
+  {
+   "cp": "U+2F8EA",
+   "char": "槪",
+   "targets": [
+    "槪"
+   ]
+  },
+  {
+   "cp": "U+2F8EB",
+   "char": "檨",
+   "targets": [
+    "檨"
+   ]
+  },
+  {
+   "cp": "U+2F8EC",
+   "char": "𣚣",
+   "targets": [
+    "𣚣"
+   ]
+  },
+  {
+   "cp": "U+2F8ED",
+   "char": "櫛",
+   "targets": [
+    "櫛"
+   ]
+  },
+  {
+   "cp": "U+2F8EE",
+   "char": "㰘",
+   "targets": [
+    "㰘"
+   ]
+  },
+  {
+   "cp": "U+2F8EF",
+   "char": "次",
+   "targets": [
+    "次"
+   ]
+  },
+  {
+   "cp": "U+2F8F0",
+   "char": "𣢧",
+   "targets": [
+    "𣢧"
+   ]
+  },
+  {
+   "cp": "U+2F8F1",
+   "char": "歔",
+   "targets": [
+    "歔"
+   ]
+  },
+  {
+   "cp": "U+2F8F2",
+   "char": "㱎",
+   "targets": [
+    "㱎"
+   ]
+  },
+  {
+   "cp": "U+2F8F3",
+   "char": "歲",
+   "targets": [
+    "歲"
+   ]
+  },
+  {
+   "cp": "U+2F8F4",
+   "char": "殟",
+   "targets": [
+    "殟"
+   ]
+  },
+  {
+   "cp": "U+2F8F5",
+   "char": "殺",
+   "targets": [
+    "殺"
+   ]
+  },
+  {
+   "cp": "U+2F8F6",
+   "char": "殻",
+   "targets": [
+    "殻"
+   ]
+  },
+  {
+   "cp": "U+2F8F7",
+   "char": "𣪍",
+   "targets": [
+    "𣪍"
+   ]
+  },
+  {
+   "cp": "U+2F8F8",
+   "char": "𡴋",
+   "targets": [
+    "𡴋"
+   ]
+  },
+  {
+   "cp": "U+2F8F9",
+   "char": "𣫺",
+   "targets": [
+    "𣫺"
+   ]
+  },
+  {
+   "cp": "U+2F8FA",
+   "char": "汎",
+   "targets": [
+    "汎"
+   ]
+  },
+  {
+   "cp": "U+2F8FB",
+   "char": "𣲼",
+   "targets": [
+    "𣲼"
+   ]
+  },
+  {
+   "cp": "U+2F8FC",
+   "char": "沿",
+   "targets": [
+    "沿"
+   ]
+  },
+  {
+   "cp": "U+2F8FD",
+   "char": "泍",
+   "targets": [
+    "泍"
+   ]
+  },
+  {
+   "cp": "U+2F8FE",
+   "char": "汧",
+   "targets": [
+    "汧"
+   ]
+  },
+  {
+   "cp": "U+2F8FF",
+   "char": "洖",
+   "targets": [
+    "洖"
+   ]
+  },
+  {
+   "cp": "U+2F900",
+   "char": "派",
+   "targets": [
+    "派"
+   ]
+  },
+  {
+   "cp": "U+2F901",
+   "char": "海",
+   "targets": [
+    "海"
+   ]
+  },
+  {
+   "cp": "U+2F902",
+   "char": "流",
+   "targets": [
+    "流"
+   ]
+  },
+  {
+   "cp": "U+2F903",
+   "char": "浩",
+   "targets": [
+    "浩"
+   ]
+  },
+  {
+   "cp": "U+2F904",
+   "char": "浸",
+   "targets": [
+    "浸"
+   ]
+  },
+  {
+   "cp": "U+2F905",
+   "char": "涅",
+   "targets": [
+    "涅"
+   ]
+  },
+  {
+   "cp": "U+2F906",
+   "char": "𣴞",
+   "targets": [
+    "𣴞"
+   ]
+  },
+  {
+   "cp": "U+2F907",
+   "char": "洴",
+   "targets": [
+    "洴"
+   ]
+  },
+  {
+   "cp": "U+2F908",
+   "char": "港",
+   "targets": [
+    "港"
+   ]
+  },
+  {
+   "cp": "U+2F909",
+   "char": "湮",
+   "targets": [
+    "湮"
+   ]
+  },
+  {
+   "cp": "U+2F90A",
+   "char": "㴳",
+   "targets": [
+    "㴳"
+   ]
+  },
+  {
+   "cp": "U+2F90B",
+   "char": "滋",
+   "targets": [
+    "滋"
+   ]
+  },
+  {
+   "cp": "U+2F90C",
+   "char": "滇",
+   "targets": [
+    "滇"
+   ]
+  },
+  {
+   "cp": "U+2F90D",
+   "char": "𣻑",
+   "targets": [
+    "𣻑"
+   ]
+  },
+  {
+   "cp": "U+2F90E",
+   "char": "淹",
+   "targets": [
+    "淹"
+   ]
+  },
+  {
+   "cp": "U+2F90F",
+   "char": "潮",
+   "targets": [
+    "潮"
+   ]
+  },
+  {
+   "cp": "U+2F910",
+   "char": "𣽞",
+   "targets": [
+    "𣽞"
+   ]
+  },
+  {
+   "cp": "U+2F911",
+   "char": "𣾎",
+   "targets": [
+    "𣾎"
+   ]
+  },
+  {
+   "cp": "U+2F912",
+   "char": "濆",
+   "targets": [
+    "濆"
+   ]
+  },
+  {
+   "cp": "U+2F913",
+   "char": "瀹",
+   "targets": [
+    "瀹"
+   ]
+  },
+  {
+   "cp": "U+2F914",
+   "char": "瀞",
+   "targets": [
+    "瀞"
+   ]
+  },
+  {
+   "cp": "U+2F915",
+   "char": "瀛",
+   "targets": [
+    "瀛"
+   ]
+  },
+  {
+   "cp": "U+2F916",
+   "char": "㶖",
+   "targets": [
+    "㶖"
+   ]
+  },
+  {
+   "cp": "U+2F917",
+   "char": "灊",
+   "targets": [
+    "灊"
+   ]
+  },
+  {
+   "cp": "U+2F918",
+   "char": "災",
+   "targets": [
+    "災"
+   ]
+  },
+  {
+   "cp": "U+2F919",
+   "char": "灷",
+   "targets": [
+    "灷"
+   ]
+  },
+  {
+   "cp": "U+2F91A",
+   "char": "炭",
+   "targets": [
+    "炭"
+   ]
+  },
+  {
+   "cp": "U+2F91B",
+   "char": "𠔥",
+   "targets": [
+    "𠔥"
+   ]
+  },
+  {
+   "cp": "U+2F91C",
+   "char": "煅",
+   "targets": [
+    "煅"
+   ]
+  },
+  {
+   "cp": "U+2F91D",
+   "char": "𤉣",
+   "targets": [
+    "𤉣"
+   ]
+  },
+  {
+   "cp": "U+2F91E",
+   "char": "熜",
+   "targets": [
+    "熜"
+   ]
+  },
+  {
+   "cp": "U+2F91F",
+   "char": "𤎫",
+   "targets": [
+    "𤎫"
+   ]
+  },
+  {
+   "cp": "U+2F920",
+   "char": "爨",
+   "targets": [
+    "爨"
+   ]
+  },
+  {
+   "cp": "U+2F921",
+   "char": "爵",
+   "targets": [
+    "爵"
+   ]
+  },
+  {
+   "cp": "U+2F922",
+   "char": "牐",
+   "targets": [
+    "牐"
+   ]
+  },
+  {
+   "cp": "U+2F923",
+   "char": "𤘈",
+   "targets": [
+    "𤘈"
+   ]
+  },
+  {
+   "cp": "U+2F924",
+   "char": "犀",
+   "targets": [
+    "犀"
+   ]
+  },
+  {
+   "cp": "U+2F925",
+   "char": "犕",
+   "targets": [
+    "犕"
+   ]
+  },
+  {
+   "cp": "U+2F926",
+   "char": "𤜵",
+   "targets": [
+    "𤜵"
+   ]
+  },
+  {
+   "cp": "U+2F927",
+   "char": "𤠔",
+   "targets": [
+    "𤠔"
+   ]
+  },
+  {
+   "cp": "U+2F928",
+   "char": "獺",
+   "targets": [
+    "獺"
+   ]
+  },
+  {
+   "cp": "U+2F929",
+   "char": "王",
+   "targets": [
+    "王"
+   ]
+  },
+  {
+   "cp": "U+2F92A",
+   "char": "㺬",
+   "targets": [
+    "㺬"
+   ]
+  },
+  {
+   "cp": "U+2F92B",
+   "char": "玥",
+   "targets": [
+    "玥"
+   ]
+  },
+  {
+   "cp": "U+2F92C",
+   "char": "㺸",
+   "targets": [
+    "㺸"
+   ]
+  },
+  {
+   "cp": "U+2F92D",
+   "char": "㺸",
+   "targets": [
+    "㺸"
+   ]
+  },
+  {
+   "cp": "U+2F92E",
+   "char": "瑇",
+   "targets": [
+    "瑇"
+   ]
+  },
+  {
+   "cp": "U+2F92F",
+   "char": "瑜",
+   "targets": [
+    "瑜"
+   ]
+  },
+  {
+   "cp": "U+2F930",
+   "char": "瑱",
+   "targets": [
+    "瑱"
+   ]
+  },
+  {
+   "cp": "U+2F931",
+   "char": "璅",
+   "targets": [
+    "璅"
+   ]
+  },
+  {
+   "cp": "U+2F932",
+   "char": "瓊",
+   "targets": [
+    "瓊"
+   ]
+  },
+  {
+   "cp": "U+2F933",
+   "char": "㼛",
+   "targets": [
+    "㼛"
+   ]
+  },
+  {
+   "cp": "U+2F934",
+   "char": "甤",
+   "targets": [
+    "甤"
+   ]
+  },
+  {
+   "cp": "U+2F935",
+   "char": "𤰶",
+   "targets": [
+    "𤰶"
+   ]
+  },
+  {
+   "cp": "U+2F936",
+   "char": "甾",
+   "targets": [
+    "甾"
+   ]
+  },
+  {
+   "cp": "U+2F937",
+   "char": "𤲒",
+   "targets": [
+    "𤲒"
+   ]
+  },
+  {
+   "cp": "U+2F938",
+   "char": "異",
+   "targets": [
+    "異"
+   ]
+  },
+  {
+   "cp": "U+2F939",
+   "char": "𢆟",
+   "targets": [
+    "𢆟"
+   ]
+  },
+  {
+   "cp": "U+2F93A",
+   "char": "瘐",
+   "targets": [
+    "瘐"
+   ]
+  },
+  {
+   "cp": "U+2F93B",
+   "char": "𤾡",
+   "targets": [
+    "𤾡"
+   ]
+  },
+  {
+   "cp": "U+2F93C",
+   "char": "𤾸",
+   "targets": [
+    "𤾸"
+   ]
+  },
+  {
+   "cp": "U+2F93D",
+   "char": "𥁄",
+   "targets": [
+    "𥁄"
+   ]
+  },
+  {
+   "cp": "U+2F93E",
+   "char": "㿼",
+   "targets": [
+    "㿼"
+   ]
+  },
+  {
+   "cp": "U+2F93F",
+   "char": "䀈",
+   "targets": [
+    "䀈"
+   ]
+  },
+  {
+   "cp": "U+2F940",
+   "char": "直",
+   "targets": [
+    "直"
+   ]
+  },
+  {
+   "cp": "U+2F941",
+   "char": "𥃳",
+   "targets": [
+    "𥃳"
+   ]
+  },
+  {
+   "cp": "U+2F942",
+   "char": "𥃲",
+   "targets": [
+    "𥃲"
+   ]
+  },
+  {
+   "cp": "U+2F943",
+   "char": "𥄙",
+   "targets": [
+    "𥄙"
+   ]
+  },
+  {
+   "cp": "U+2F944",
+   "char": "𥄳",
+   "targets": [
+    "𥄳"
+   ]
+  },
+  {
+   "cp": "U+2F945",
+   "char": "眞",
+   "targets": [
+    "眞"
+   ]
+  },
+  {
+   "cp": "U+2F946",
+   "char": "真",
+   "targets": [
+    "真"
+   ]
+  },
+  {
+   "cp": "U+2F947",
+   "char": "真",
+   "targets": [
+    "真"
+   ]
+  },
+  {
+   "cp": "U+2F948",
+   "char": "睊",
+   "targets": [
+    "睊"
+   ]
+  },
+  {
+   "cp": "U+2F949",
+   "char": "䀹",
+   "targets": [
+    "䀹"
+   ]
+  },
+  {
+   "cp": "U+2F94A",
+   "char": "瞋",
+   "targets": [
+    "瞋"
+   ]
+  },
+  {
+   "cp": "U+2F94B",
+   "char": "䁆",
+   "targets": [
+    "䁆"
+   ]
+  },
+  {
+   "cp": "U+2F94C",
+   "char": "䂖",
+   "targets": [
+    "䂖"
+   ]
+  },
+  {
+   "cp": "U+2F94D",
+   "char": "𥐝",
+   "targets": [
+    "𥐝"
+   ]
+  },
+  {
+   "cp": "U+2F94E",
+   "char": "硎",
+   "targets": [
+    "硎"
+   ]
+  },
+  {
+   "cp": "U+2F94F",
+   "char": "碌",
+   "targets": [
+    "碌"
+   ]
+  },
+  {
+   "cp": "U+2F950",
+   "char": "磌",
+   "targets": [
+    "磌"
+   ]
+  },
+  {
+   "cp": "U+2F951",
+   "char": "䃣",
+   "targets": [
+    "䃣"
+   ]
+  },
+  {
+   "cp": "U+2F952",
+   "char": "𥘦",
+   "targets": [
+    "𥘦"
+   ]
+  },
+  {
+   "cp": "U+2F953",
+   "char": "祖",
+   "targets": [
+    "祖"
+   ]
+  },
+  {
+   "cp": "U+2F954",
+   "char": "𥚚",
+   "targets": [
+    "𥚚"
+   ]
+  },
+  {
+   "cp": "U+2F955",
+   "char": "𥛅",
+   "targets": [
+    "𥛅"
+   ]
+  },
+  {
+   "cp": "U+2F956",
+   "char": "福",
+   "targets": [
+    "福"
+   ]
+  },
+  {
+   "cp": "U+2F957",
+   "char": "秫",
+   "targets": [
+    "秫"
+   ]
+  },
+  {
+   "cp": "U+2F958",
+   "char": "䄯",
+   "targets": [
+    "䄯"
+   ]
+  },
+  {
+   "cp": "U+2F959",
+   "char": "穀",
+   "targets": [
+    "穀"
+   ]
+  },
+  {
+   "cp": "U+2F95A",
+   "char": "穊",
+   "targets": [
+    "穊"
+   ]
+  },
+  {
+   "cp": "U+2F95B",
+   "char": "穏",
+   "targets": [
+    "穏"
+   ]
+  },
+  {
+   "cp": "U+2F95C",
+   "char": "𥥼",
+   "targets": [
+    "𥥼"
+   ]
+  },
+  {
+   "cp": "U+2F95D",
+   "char": "𥪧",
+   "targets": [
+    "𥪧"
+   ]
+  },
+  {
+   "cp": "U+2F95E",
+   "char": "𥪧",
+   "targets": [
+    "𥪧"
+   ]
+  },
+  {
+   "cp": "U+2F95F",
+   "char": "竮",
+   "targets": [
+    "竮"
+   ]
+  },
+  {
+   "cp": "U+2F960",
+   "char": "䈂",
+   "targets": [
+    "䈂"
+   ]
+  },
+  {
+   "cp": "U+2F961",
+   "char": "𥮫",
+   "targets": [
+    "𥮫"
+   ]
+  },
+  {
+   "cp": "U+2F962",
+   "char": "篆",
+   "targets": [
+    "篆"
+   ]
+  },
+  {
+   "cp": "U+2F963",
+   "char": "築",
+   "targets": [
+    "築"
+   ]
+  },
+  {
+   "cp": "U+2F964",
+   "char": "䈧",
+   "targets": [
+    "䈧"
+   ]
+  },
+  {
+   "cp": "U+2F965",
+   "char": "𥲀",
+   "targets": [
+    "𥲀"
+   ]
+  },
+  {
+   "cp": "U+2F966",
+   "char": "糒",
+   "targets": [
+    "糒"
+   ]
+  },
+  {
+   "cp": "U+2F967",
+   "char": "䊠",
+   "targets": [
+    "䊠"
+   ]
+  },
+  {
+   "cp": "U+2F968",
+   "char": "糨",
+   "targets": [
+    "糨"
+   ]
+  },
+  {
+   "cp": "U+2F969",
+   "char": "糣",
+   "targets": [
+    "糣"
+   ]
+  },
+  {
+   "cp": "U+2F96A",
+   "char": "紀",
+   "targets": [
+    "紀"
+   ]
+  },
+  {
+   "cp": "U+2F96B",
+   "char": "𥾆",
+   "targets": [
+    "𥾆"
+   ]
+  },
+  {
+   "cp": "U+2F96C",
+   "char": "絣",
+   "targets": [
+    "絣"
+   ]
+  },
+  {
+   "cp": "U+2F96D",
+   "char": "䌁",
+   "targets": [
+    "䌁"
+   ]
+  },
+  {
+   "cp": "U+2F96E",
+   "char": "緇",
+   "targets": [
+    "緇"
+   ]
+  },
+  {
+   "cp": "U+2F96F",
+   "char": "縂",
+   "targets": [
+    "縂"
+   ]
+  },
+  {
+   "cp": "U+2F970",
+   "char": "繅",
+   "targets": [
+    "繅"
+   ]
+  },
+  {
+   "cp": "U+2F971",
+   "char": "䌴",
+   "targets": [
+    "䌴"
+   ]
+  },
+  {
+   "cp": "U+2F972",
+   "char": "𦈨",
+   "targets": [
+    "𦈨"
+   ]
+  },
+  {
+   "cp": "U+2F973",
+   "char": "𦉇",
+   "targets": [
+    "𦉇"
+   ]
+  },
+  {
+   "cp": "U+2F974",
+   "char": "䍙",
+   "targets": [
+    "䍙"
+   ]
+  },
+  {
+   "cp": "U+2F975",
+   "char": "𦋙",
+   "targets": [
+    "𦋙"
+   ]
+  },
+  {
+   "cp": "U+2F976",
+   "char": "罺",
+   "targets": [
+    "罺"
+   ]
+  },
+  {
+   "cp": "U+2F977",
+   "char": "𦌾",
+   "targets": [
+    "𦌾"
+   ]
+  },
+  {
+   "cp": "U+2F978",
+   "char": "羕",
+   "targets": [
+    "羕"
+   ]
+  },
+  {
+   "cp": "U+2F979",
+   "char": "翺",
+   "targets": [
+    "翺"
+   ]
+  },
+  {
+   "cp": "U+2F97A",
+   "char": "者",
+   "targets": [
+    "者"
+   ]
+  },
+  {
+   "cp": "U+2F97B",
+   "char": "𦓚",
+   "targets": [
+    "𦓚"
+   ]
+  },
+  {
+   "cp": "U+2F97C",
+   "char": "𦔣",
+   "targets": [
+    "𦔣"
+   ]
+  },
+  {
+   "cp": "U+2F97D",
+   "char": "聠",
+   "targets": [
+    "聠"
+   ]
+  },
+  {
+   "cp": "U+2F97E",
+   "char": "𦖨",
+   "targets": [
+    "𦖨"
+   ]
+  },
+  {
+   "cp": "U+2F97F",
+   "char": "聰",
+   "targets": [
+    "聰"
+   ]
+  },
+  {
+   "cp": "U+2F980",
+   "char": "𣍟",
+   "targets": [
+    "𣍟"
+   ]
+  },
+  {
+   "cp": "U+2F981",
+   "char": "䏕",
+   "targets": [
+    "䏕"
+   ]
+  },
+  {
+   "cp": "U+2F982",
+   "char": "育",
+   "targets": [
+    "育"
+   ]
+  },
+  {
+   "cp": "U+2F983",
+   "char": "脃",
+   "targets": [
+    "脃"
+   ]
+  },
+  {
+   "cp": "U+2F984",
+   "char": "䐋",
+   "targets": [
+    "䐋"
+   ]
+  },
+  {
+   "cp": "U+2F985",
+   "char": "脾",
+   "targets": [
+    "脾"
+   ]
+  },
+  {
+   "cp": "U+2F986",
+   "char": "媵",
+   "targets": [
+    "媵"
+   ]
+  },
+  {
+   "cp": "U+2F987",
+   "char": "𦞧",
+   "targets": [
+    "𦞧"
+   ]
+  },
+  {
+   "cp": "U+2F988",
+   "char": "𦞵",
+   "targets": [
+    "𦞵"
+   ]
+  },
+  {
+   "cp": "U+2F989",
+   "char": "𣎓",
+   "targets": [
+    "𣎓"
+   ]
+  },
+  {
+   "cp": "U+2F98A",
+   "char": "𣎜",
+   "targets": [
+    "𣎜"
+   ]
+  },
+  {
+   "cp": "U+2F98B",
+   "char": "舁",
+   "targets": [
+    "舁"
+   ]
+  },
+  {
+   "cp": "U+2F98C",
+   "char": "舄",
+   "targets": [
+    "舄"
+   ]
+  },
+  {
+   "cp": "U+2F98D",
+   "char": "辞",
+   "targets": [
+    "辞"
+   ]
+  },
+  {
+   "cp": "U+2F98E",
+   "char": "䑫",
+   "targets": [
+    "䑫"
+   ]
+  },
+  {
+   "cp": "U+2F98F",
+   "char": "芑",
+   "targets": [
+    "芑"
+   ]
+  },
+  {
+   "cp": "U+2F990",
+   "char": "芋",
+   "targets": [
+    "芋"
+   ]
+  },
+  {
+   "cp": "U+2F991",
+   "char": "芝",
+   "targets": [
+    "芝"
+   ]
+  },
+  {
+   "cp": "U+2F992",
+   "char": "劳",
+   "targets": [
+    "劳"
+   ]
+  },
+  {
+   "cp": "U+2F993",
+   "char": "花",
+   "targets": [
+    "花"
+   ]
+  },
+  {
+   "cp": "U+2F994",
+   "char": "芳",
+   "targets": [
+    "芳"
+   ]
+  },
+  {
+   "cp": "U+2F995",
+   "char": "芽",
+   "targets": [
+    "芽"
+   ]
+  },
+  {
+   "cp": "U+2F996",
+   "char": "苦",
+   "targets": [
+    "苦"
+   ]
+  },
+  {
+   "cp": "U+2F997",
+   "char": "𦬼",
+   "targets": [
+    "𦬼"
+   ]
+  },
+  {
+   "cp": "U+2F998",
+   "char": "若",
+   "targets": [
+    "若"
+   ]
+  },
+  {
+   "cp": "U+2F999",
+   "char": "茝",
+   "targets": [
+    "茝"
+   ]
+  },
+  {
+   "cp": "U+2F99A",
+   "char": "荣",
+   "targets": [
+    "荣"
+   ]
+  },
+  {
+   "cp": "U+2F99B",
+   "char": "莭",
+   "targets": [
+    "莭"
+   ]
+  },
+  {
+   "cp": "U+2F99C",
+   "char": "茣",
+   "targets": [
+    "茣"
+   ]
+  },
+  {
+   "cp": "U+2F99D",
+   "char": "莽",
+   "targets": [
+    "莽"
+   ]
+  },
+  {
+   "cp": "U+2F99E",
+   "char": "菧",
+   "targets": [
+    "菧"
+   ]
+  },
+  {
+   "cp": "U+2F99F",
+   "char": "著",
+   "targets": [
+    "著"
+   ]
+  },
+  {
+   "cp": "U+2F9A0",
+   "char": "荓",
+   "targets": [
+    "荓"
+   ]
+  },
+  {
+   "cp": "U+2F9A1",
+   "char": "菊",
+   "targets": [
+    "菊"
+   ]
+  },
+  {
+   "cp": "U+2F9A2",
+   "char": "菌",
+   "targets": [
+    "菌"
+   ]
+  },
+  {
+   "cp": "U+2F9A3",
+   "char": "菜",
+   "targets": [
+    "菜"
+   ]
+  },
+  {
+   "cp": "U+2F9A4",
+   "char": "𦰶",
+   "targets": [
+    "𦰶"
+   ]
+  },
+  {
+   "cp": "U+2F9A5",
+   "char": "𦵫",
+   "targets": [
+    "𦵫"
+   ]
+  },
+  {
+   "cp": "U+2F9A6",
+   "char": "𦳕",
+   "targets": [
+    "𦳕"
+   ]
+  },
+  {
+   "cp": "U+2F9A7",
+   "char": "䔫",
+   "targets": [
+    "䔫"
+   ]
+  },
+  {
+   "cp": "U+2F9A8",
+   "char": "蓱",
+   "targets": [
+    "蓱"
+   ]
+  },
+  {
+   "cp": "U+2F9A9",
+   "char": "蓳",
+   "targets": [
+    "蓳"
+   ]
+  },
+  {
+   "cp": "U+2F9AA",
+   "char": "蔖",
+   "targets": [
+    "蔖"
+   ]
+  },
+  {
+   "cp": "U+2F9AB",
+   "char": "𧏊",
+   "targets": [
+    "𧏊"
+   ]
+  },
+  {
+   "cp": "U+2F9AC",
+   "char": "蕤",
+   "targets": [
+    "蕤"
+   ]
+  },
+  {
+   "cp": "U+2F9AD",
+   "char": "𦼬",
+   "targets": [
+    "𦼬"
+   ]
+  },
+  {
+   "cp": "U+2F9AE",
+   "char": "䕝",
+   "targets": [
+    "䕝"
+   ]
+  },
+  {
+   "cp": "U+2F9AF",
+   "char": "䕡",
+   "targets": [
+    "䕡"
+   ]
+  },
+  {
+   "cp": "U+2F9B0",
+   "char": "𦾱",
+   "targets": [
+    "𦾱"
+   ]
+  },
+  {
+   "cp": "U+2F9B1",
+   "char": "𧃒",
+   "targets": [
+    "𧃒"
+   ]
+  },
+  {
+   "cp": "U+2F9B2",
+   "char": "䕫",
+   "targets": [
+    "䕫"
+   ]
+  },
+  {
+   "cp": "U+2F9B3",
+   "char": "虐",
+   "targets": [
+    "虐"
+   ]
+  },
+  {
+   "cp": "U+2F9B4",
+   "char": "虜",
+   "targets": [
+    "虜"
+   ]
+  },
+  {
+   "cp": "U+2F9B5",
+   "char": "虧",
+   "targets": [
+    "虧"
+   ]
+  },
+  {
+   "cp": "U+2F9B6",
+   "char": "虩",
+   "targets": [
+    "虩"
+   ]
+  },
+  {
+   "cp": "U+2F9B7",
+   "char": "蚩",
+   "targets": [
+    "蚩"
+   ]
+  },
+  {
+   "cp": "U+2F9B8",
+   "char": "蚈",
+   "targets": [
+    "蚈"
+   ]
+  },
+  {
+   "cp": "U+2F9B9",
+   "char": "蜎",
+   "targets": [
+    "蜎"
+   ]
+  },
+  {
+   "cp": "U+2F9BA",
+   "char": "蛢",
+   "targets": [
+    "蛢"
+   ]
+  },
+  {
+   "cp": "U+2F9BB",
+   "char": "蝹",
+   "targets": [
+    "蝹"
+   ]
+  },
+  {
+   "cp": "U+2F9BC",
+   "char": "蜨",
+   "targets": [
+    "蜨"
+   ]
+  },
+  {
+   "cp": "U+2F9BD",
+   "char": "蝫",
+   "targets": [
+    "蝫"
+   ]
+  },
+  {
+   "cp": "U+2F9BE",
+   "char": "螆",
+   "targets": [
+    "螆"
+   ]
+  },
+  {
+   "cp": "U+2F9BF",
+   "char": "䗗",
+   "targets": [
+    "䗗"
+   ]
+  },
+  {
+   "cp": "U+2F9C0",
+   "char": "蟡",
+   "targets": [
+    "蟡"
+   ]
+  },
+  {
+   "cp": "U+2F9C1",
+   "char": "蠁",
+   "targets": [
+    "蠁"
+   ]
+  },
+  {
+   "cp": "U+2F9C2",
+   "char": "䗹",
+   "targets": [
+    "䗹"
+   ]
+  },
+  {
+   "cp": "U+2F9C3",
+   "char": "衠",
+   "targets": [
+    "衠"
+   ]
+  },
+  {
+   "cp": "U+2F9C4",
+   "char": "衣",
+   "targets": [
+    "衣"
+   ]
+  },
+  {
+   "cp": "U+2F9C5",
+   "char": "𧙧",
+   "targets": [
+    "𧙧"
+   ]
+  },
+  {
+   "cp": "U+2F9C6",
+   "char": "裗",
+   "targets": [
+    "裗"
+   ]
+  },
+  {
+   "cp": "U+2F9C7",
+   "char": "裞",
+   "targets": [
+    "裞"
+   ]
+  },
+  {
+   "cp": "U+2F9C8",
+   "char": "䘵",
+   "targets": [
+    "䘵"
+   ]
+  },
+  {
+   "cp": "U+2F9C9",
+   "char": "裺",
+   "targets": [
+    "裺"
+   ]
+  },
+  {
+   "cp": "U+2F9CA",
+   "char": "㒻",
+   "targets": [
+    "㒻"
+   ]
+  },
+  {
+   "cp": "U+2F9CB",
+   "char": "𧢮",
+   "targets": [
+    "𧢮"
+   ]
+  },
+  {
+   "cp": "U+2F9CC",
+   "char": "𧥦",
+   "targets": [
+    "𧥦"
+   ]
+  },
+  {
+   "cp": "U+2F9CD",
+   "char": "䚾",
+   "targets": [
+    "䚾"
+   ]
+  },
+  {
+   "cp": "U+2F9CE",
+   "char": "䛇",
+   "targets": [
+    "䛇"
+   ]
+  },
+  {
+   "cp": "U+2F9CF",
+   "char": "誠",
+   "targets": [
+    "誠"
+   ]
+  },
+  {
+   "cp": "U+2F9D0",
+   "char": "諭",
+   "targets": [
+    "諭"
+   ]
+  },
+  {
+   "cp": "U+2F9D1",
+   "char": "變",
+   "targets": [
+    "變"
+   ]
+  },
+  {
+   "cp": "U+2F9D2",
+   "char": "豕",
+   "targets": [
+    "豕"
+   ]
+  },
+  {
+   "cp": "U+2F9D3",
+   "char": "𧲨",
+   "targets": [
+    "𧲨"
+   ]
+  },
+  {
+   "cp": "U+2F9D4",
+   "char": "貫",
+   "targets": [
+    "貫"
+   ]
+  },
+  {
+   "cp": "U+2F9D5",
+   "char": "賁",
+   "targets": [
+    "賁"
+   ]
+  },
+  {
+   "cp": "U+2F9D6",
+   "char": "贛",
+   "targets": [
+    "贛"
+   ]
+  },
+  {
+   "cp": "U+2F9D7",
+   "char": "起",
+   "targets": [
+    "起"
+   ]
+  },
+  {
+   "cp": "U+2F9D8",
+   "char": "𧼯",
+   "targets": [
+    "𧼯"
+   ]
+  },
+  {
+   "cp": "U+2F9D9",
+   "char": "𠠄",
+   "targets": [
+    "𠠄"
+   ]
+  },
+  {
+   "cp": "U+2F9DA",
+   "char": "跋",
+   "targets": [
+    "跋"
+   ]
+  },
+  {
+   "cp": "U+2F9DB",
+   "char": "趼",
+   "targets": [
+    "趼"
+   ]
+  },
+  {
+   "cp": "U+2F9DC",
+   "char": "跰",
+   "targets": [
+    "跰"
+   ]
+  },
+  {
+   "cp": "U+2F9DD",
+   "char": "𠣞",
+   "targets": [
+    "𠣞"
+   ]
+  },
+  {
+   "cp": "U+2F9DE",
+   "char": "軔",
+   "targets": [
+    "軔"
+   ]
+  },
+  {
+   "cp": "U+2F9DF",
+   "char": "輸",
+   "targets": [
+    "輸"
+   ]
+  },
+  {
+   "cp": "U+2F9E0",
+   "char": "𨗒",
+   "targets": [
+    "𨗒"
+   ]
+  },
+  {
+   "cp": "U+2F9E1",
+   "char": "𨗭",
+   "targets": [
+    "𨗭"
+   ]
+  },
+  {
+   "cp": "U+2F9E2",
+   "char": "邔",
+   "targets": [
+    "邔"
+   ]
+  },
+  {
+   "cp": "U+2F9E3",
+   "char": "郱",
+   "targets": [
+    "郱"
+   ]
+  },
+  {
+   "cp": "U+2F9E4",
+   "char": "鄑",
+   "targets": [
+    "鄑"
+   ]
+  },
+  {
+   "cp": "U+2F9E5",
+   "char": "𨜮",
+   "targets": [
+    "𨜮"
+   ]
+  },
+  {
+   "cp": "U+2F9E6",
+   "char": "鄛",
+   "targets": [
+    "鄛"
+   ]
+  },
+  {
+   "cp": "U+2F9E7",
+   "char": "鈸",
+   "targets": [
+    "鈸"
+   ]
+  },
+  {
+   "cp": "U+2F9E8",
+   "char": "鋗",
+   "targets": [
+    "鋗"
+   ]
+  },
+  {
+   "cp": "U+2F9E9",
+   "char": "鋘",
+   "targets": [
+    "鋘"
+   ]
+  },
+  {
+   "cp": "U+2F9EA",
+   "char": "鉼",
+   "targets": [
+    "鉼"
+   ]
+  },
+  {
+   "cp": "U+2F9EB",
+   "char": "鏹",
+   "targets": [
+    "鏹"
+   ]
+  },
+  {
+   "cp": "U+2F9EC",
+   "char": "鐕",
+   "targets": [
+    "鐕"
+   ]
+  },
+  {
+   "cp": "U+2F9ED",
+   "char": "𨯺",
+   "targets": [
+    "𨯺"
+   ]
+  },
+  {
+   "cp": "U+2F9EE",
+   "char": "開",
+   "targets": [
+    "開"
+   ]
+  },
+  {
+   "cp": "U+2F9EF",
+   "char": "䦕",
+   "targets": [
+    "䦕"
+   ]
+  },
+  {
+   "cp": "U+2F9F0",
+   "char": "閷",
+   "targets": [
+    "閷"
+   ]
+  },
+  {
+   "cp": "U+2F9F1",
+   "char": "𨵷",
+   "targets": [
+    "𨵷"
+   ]
+  },
+  {
+   "cp": "U+2F9F2",
+   "char": "䧦",
+   "targets": [
+    "䧦"
+   ]
+  },
+  {
+   "cp": "U+2F9F3",
+   "char": "雃",
+   "targets": [
+    "雃"
+   ]
+  },
+  {
+   "cp": "U+2F9F4",
+   "char": "嶲",
+   "targets": [
+    "嶲"
+   ]
+  },
+  {
+   "cp": "U+2F9F5",
+   "char": "霣",
+   "targets": [
+    "霣"
+   ]
+  },
+  {
+   "cp": "U+2F9F6",
+   "char": "𩅅",
+   "targets": [
+    "𩅅"
+   ]
+  },
+  {
+   "cp": "U+2F9F7",
+   "char": "𩈚",
+   "targets": [
+    "𩈚"
+   ]
+  },
+  {
+   "cp": "U+2F9F8",
+   "char": "䩮",
+   "targets": [
+    "䩮"
+   ]
+  },
+  {
+   "cp": "U+2F9F9",
+   "char": "䩶",
+   "targets": [
+    "䩶"
+   ]
+  },
+  {
+   "cp": "U+2F9FA",
+   "char": "韠",
+   "targets": [
+    "韠"
+   ]
+  },
+  {
+   "cp": "U+2F9FB",
+   "char": "𩐊",
+   "targets": [
+    "𩐊"
+   ]
+  },
+  {
+   "cp": "U+2F9FC",
+   "char": "䪲",
+   "targets": [
+    "䪲"
+   ]
+  },
+  {
+   "cp": "U+2F9FD",
+   "char": "𩒖",
+   "targets": [
+    "𩒖"
+   ]
+  },
+  {
+   "cp": "U+2F9FE",
+   "char": "頋",
+   "targets": [
+    "頋"
+   ]
+  },
+  {
+   "cp": "U+2F9FF",
+   "char": "頋",
+   "targets": [
+    "頋"
+   ]
+  },
+  {
+   "cp": "U+2FA00",
+   "char": "頩",
+   "targets": [
+    "頩"
+   ]
+  },
+  {
+   "cp": "U+2FA01",
+   "char": "𩖶",
+   "targets": [
+    "𩖶"
+   ]
+  },
+  {
+   "cp": "U+2FA02",
+   "char": "飢",
+   "targets": [
+    "飢"
+   ]
+  },
+  {
+   "cp": "U+2FA03",
+   "char": "䬳",
+   "targets": [
+    "䬳"
+   ]
+  },
+  {
+   "cp": "U+2FA04",
+   "char": "餩",
+   "targets": [
+    "餩"
+   ]
+  },
+  {
+   "cp": "U+2FA05",
+   "char": "馧",
+   "targets": [
+    "馧"
+   ]
+  },
+  {
+   "cp": "U+2FA06",
+   "char": "駂",
+   "targets": [
+    "駂"
+   ]
+  },
+  {
+   "cp": "U+2FA07",
+   "char": "駾",
+   "targets": [
+    "駾"
+   ]
+  },
+  {
+   "cp": "U+2FA08",
+   "char": "䯎",
+   "targets": [
+    "䯎"
+   ]
+  },
+  {
+   "cp": "U+2FA09",
+   "char": "𩬰",
+   "targets": [
+    "𩬰"
+   ]
+  },
+  {
+   "cp": "U+2FA0A",
+   "char": "鬒",
+   "targets": [
+    "鬒"
+   ]
+  },
+  {
+   "cp": "U+2FA0B",
+   "char": "鱀",
+   "targets": [
+    "鱀"
+   ]
+  },
+  {
+   "cp": "U+2FA0C",
+   "char": "鳽",
+   "targets": [
+    "鳽"
+   ]
+  },
+  {
+   "cp": "U+2FA0D",
+   "char": "䳎",
+   "targets": [
+    "䳎"
+   ]
+  },
+  {
+   "cp": "U+2FA0E",
+   "char": "䳭",
+   "targets": [
+    "䳭"
+   ]
+  },
+  {
+   "cp": "U+2FA0F",
+   "char": "鵧",
+   "targets": [
+    "鵧"
+   ]
+  },
+  {
+   "cp": "U+2FA10",
+   "char": "𪃎",
+   "targets": [
+    "𪃎"
+   ]
+  },
+  {
+   "cp": "U+2FA11",
+   "char": "䳸",
+   "targets": [
+    "䳸"
+   ]
+  },
+  {
+   "cp": "U+2FA12",
+   "char": "𪄅",
+   "targets": [
+    "𪄅"
+   ]
+  },
+  {
+   "cp": "U+2FA13",
+   "char": "𪈎",
+   "targets": [
+    "𪈎"
+   ]
+  },
+  {
+   "cp": "U+2FA14",
+   "char": "𪊑",
+   "targets": [
+    "𪊑"
+   ]
+  },
+  {
+   "cp": "U+2FA15",
+   "char": "麻",
+   "targets": [
+    "麻"
+   ]
+  },
+  {
+   "cp": "U+2FA16",
+   "char": "䵖",
+   "targets": [
+    "䵖"
+   ]
+  },
+  {
+   "cp": "U+2FA17",
+   "char": "黹",
+   "targets": [
+    "黹"
+   ]
+  },
+  {
+   "cp": "U+2FA18",
+   "char": "黾",
+   "targets": [
+    "黾"
+   ]
+  },
+  {
+   "cp": "U+2FA19",
+   "char": "鼅",
+   "targets": [
+    "鼅"
+   ]
+  },
+  {
+   "cp": "U+2FA1A",
+   "char": "鼏",
+   "targets": [
+    "鼏"
+   ]
+  },
+  {
+   "cp": "U+2FA1B",
+   "char": "鼖",
+   "targets": [
+    "鼖"
+   ]
+  },
+  {
+   "cp": "U+2FA1C",
+   "char": "鼻",
+   "targets": [
+    "鼻"
+   ]
+  },
+  {
+   "cp": "U+2FA1D",
+   "char": "𪘀",
+   "targets": [
+    "𪘀"
+   ]
+  }
+ ]
+}

@@ -15,7 +15,7 @@
     {
       "id": "FUX-CHAR-001",
       "title": "簡體專用字",
-      "description": "首批規則。字串中有只見於簡體中文的字（F-min R1，ADR 0005 第 1 點）。字集資料（Unihan 版本、雜湊、排除理由）另行準備，本規則只定行為。",
+      "description": "首批規則。字串中有只見於簡體中文的字（F-min R1，ADR 0005 第 1 點）。字集在 data/charsets/fmin-r1.json（Unihan 18.0.0，由 tools/build_charsets.py 產生）。",
       "rationale": "這類字在臺灣的介面文字中沒有正確用法。ADR 0005 把字元層列為唯一可以是 error 的用語層；R1 在可散布語料 P5 上 2 次命中、0 誤報（分母小，只當內部參考）。對應的正體字只有一個時可以機械替換；有兩個以上時要由人選（ADR 0008）。",
       "message": "這個字只見於簡體中文，臺灣的介面文字不用。請改用對應的正體字。",
       "layer": "character",
@@ -27,13 +27,15 @@
       "detection": {
         "type": "charset",
         "params": {
-          "charset": "fmin-r1"
+          "charset": "fmin-r1",
+          "charset_file": "data/charsets/fmin-r1.json",
+          "unihan_version": "18.0.0"
         }
       },
       "needs_facts": [],
       "exceptions": [
         {
-          "description": "對應的正體字有兩個以上時（例如「复」可對應「復」或「複」），發現只給建議，不自動替換。"
+          "description": "對應的正體字有兩個以上時（例如「汇」可對應「匯」或「彙」），發現只給建議，不自動替換。"
         }
       ],
       "examples": [
@@ -41,13 +43,13 @@
           "kind": "positive",
           "expect": "flag",
           "severity": "error",
-          "text": "无法連線到伺服器"
+          "text": "無法连線到伺服器"
         },
         {
           "kind": "positive",
           "expect": "flag",
-          "text": "已复制到剪貼簿",
-          "note": "對應的正體字不只一個，修正類別為 suggest。"
+          "text": "已汇出報表",
+          "note": "「汇」在 Unihan 對應「匯」與「彙」兩個字，修正類別為 suggest。"
         },
         {
           "kind": "negative",
@@ -57,7 +59,7 @@
         {
           "kind": "negative",
           "expect": "pass",
-          "text": "已複製到剪貼簿"
+          "text": "已匯出報表"
         },
         {
           "kind": "boundary",
@@ -79,7 +81,7 @@
         {
           "kind": "positive",
           "expect": "flag",
-          "text": "网路連線中斷"
+          "text": "页面已關閉"
         },
         {
           "kind": "positive",
@@ -94,7 +96,7 @@
         {
           "kind": "negative",
           "expect": "pass",
-          "text": "網路連線中斷"
+          "text": "頁面已關閉"
         },
         {
           "kind": "negative",
@@ -105,7 +107,7 @@
       "sources": [
         {
           "id": "unihan",
-          "locator": "kTraditionalVariant、kSimplifiedVariant"
+          "locator": "Unihan 18.0.0：kTraditionalVariant、kGB0、kBigFive"
         }
       ],
       "fix_class": "safe_autofix",
@@ -114,7 +116,7 @@
     {
       "id": "FUX-CHAR-002",
       "title": "GB2312 有、Big5 沒有的字",
-      "description": "首批規則。字串中有 S2′ 字集的字：GB2312 收錄、Big5 沒有收錄，並排除凍結前列出的 3 個字（ADR 0005）。字集資料另行準備。",
+      "description": "首批規則。字串中有 S2′ 字集的字：GB2312 收錄、Big5 沒有收錄，並排除凍結前列出的 3 個字（ADR 0005）。字集在 data/charsets/fmin-s2-prime.json（Unihan 18.0.0）。",
       "rationale": "S2′ 在 P5 上 23 次命中、0 誤報，全是真漏字（ADR 0005，分母小，只當內部參考）。S2′ 與 R1 有重疊，同一個字會被兩條規則各報一次，所以兩條放進同一個 first_check_only 組，R1 在前（ADR 0013）。兩條都是 error，組內嚴重度不遞增。",
       "message": "這個字不在臺灣常用的 Big5 字集中，可能是簡體或非臺灣字形殘留。請確認並改用臺灣的寫法。",
       "layer": "character",
@@ -126,7 +128,9 @@
       "detection": {
         "type": "charset",
         "params": {
-          "charset": "fmin-s2-prime"
+          "charset": "fmin-s2-prime",
+          "charset_file": "data/charsets/fmin-s2-prime.json",
+          "unihan_version": "18.0.0"
         }
       },
       "needs_facts": [],
@@ -163,48 +167,48 @@
         {
           "kind": "positive",
           "expect": "flag",
-          "text": "我们已收到您的申請"
+          "text": "开啟通知"
         },
         {
           "kind": "positive",
           "expect": "flag",
-          "text": "请稍後再試"
+          "text": "点選以繼續"
         },
         {
           "kind": "positive",
           "expect": "flag",
-          "text": "密码已變更"
+          "text": "电子郵件已變更"
         },
         {
           "kind": "positive",
           "expect": "flag",
-          "text": "错誤代碼 500"
+          "text": "无法完成付款"
         },
         {
           "kind": "negative",
           "expect": "pass",
-          "text": "我們已收到您的申請"
+          "text": "開啟通知"
         },
         {
           "kind": "negative",
           "expect": "pass",
-          "text": "請稍後再試"
+          "text": "點選以繼續"
         },
         {
           "kind": "negative",
           "expect": "pass",
-          "text": "密碼已變更"
+          "text": "電子郵件已變更"
         },
         {
           "kind": "negative",
           "expect": "pass",
-          "text": "錯誤代碼 500"
+          "text": "無法完成付款"
         }
       ],
       "sources": [
         {
           "id": "unihan",
-          "locator": "kGB0、kBigFive"
+          "locator": "Unihan 18.0.0：kGB0、kBigFive、kTraditionalVariant"
         }
       ],
       "fix_class": "suggest",
@@ -213,7 +217,7 @@
     {
       "id": "FUX-CHAR-003",
       "title": "相容表意字與部首碼位",
-      "description": "首批規則。字串中有 F-min R3 的碼位：有標準分解的相容表意字（U+F900–FAFF、U+2F800–2FA1F），以及康熙部首（U+2F00–2FDF）與部首補充（U+2E80–2EFF）。",
+      "description": "首批規則。字串中有 F-min R3 的碼位：有標準分解的相容表意字（U+F900–FAFF、U+2F800–2FA1F），以及康熙部首（U+2F00–2FDF）與部首補充（U+2E80–2EFF）。碼位表在 data/charsets/fmin-r3.json（Unihan 18.0.0）。",
       "rationale": "這些碼位外觀與一般漢字相同，但搜尋、排序與輸入法比對都會失敗。相容表意字依 Unicode 標準分解對應到唯一的統一表意字，可以機械替換（ADR 0005 第 1 點、ADR 0008）。R3 在 P5 上沒有執行，在 E2 的 16 個專案中 0 次命中，誤報沒有被量到。",
       "message": "這個字用的是相容或部首碼位，外觀相同但搜尋與比對會失敗。請改用一般的漢字碼位。",
       "layer": "character",
@@ -225,7 +229,9 @@
       "detection": {
         "type": "charset",
         "params": {
-          "charset": "fmin-r3"
+          "charset": "fmin-r3",
+          "charset_file": "data/charsets/fmin-r3.json",
+          "unihan_version": "18.0.0"
         }
       },
       "needs_facts": [],
@@ -307,7 +313,7 @@
       "sources": [
         {
           "id": "unihan",
-          "locator": "kCompatibilityVariant"
+          "locator": "Unihan 18.0.0：kCompatibilityVariant"
         }
       ],
       "fix_class": "safe_autofix",

@@ -364,6 +364,7 @@ Phase 1 的補充決定、提案與期限見第 13 節。
 - 依擁有者決定，[G12 與 V11](../research/experiments/g12-extraction-census.md) 已做同模型盲重標，只量重測一致度。擁有者另同意可考慮跨模型重標。尚未執行，須先取得計畫修訂的核准、記錄日期並另寫 prereg，結果分開報告。D4 其餘限制不變。
 - 以上標籤均來自單一模型家族，沒有母語人工標註，數字只供內部參考。
 - Phase 2 首批規則（2026-12-17）：正式 rule ID 在進入預設分支前指派，已指派的 ID 永不重用；先核准 10 個產品角色，其餘 8 個待補；formal 另外五個開關維持 pending。見 [phase2-first-rules.md](phase2-first-rules.md) 第 6 節。
+- 字元層字集（2026-12-17，5 題都照建議，見[字元層字集](charsets-unihan.md)第 6 節）：(1) R1 中唯一對應字不在 Big5 的 70 字先只給建議、不自動修正，等臺灣字形覆寫表；(2) 部首碼位先只標記、不替換，`EquivalentUnifiedIdeograph.txt` 之後再加進來源；(3) S2′ 定義外的 193 字等 P5 量測記錄命中數再決定；(4) NOTICE 先手寫，收錄 OGDL 資料時改由程式產生；(5) `data/charsets/` 整份維持 Unicode-3.0（比較過拆檔與改標 CC0／MIT）。
 
 ### 待擁有者確認
 

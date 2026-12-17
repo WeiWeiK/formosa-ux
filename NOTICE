@@ -1,0 +1,19 @@
+Formosa UX
+Copyright 2026 LambertWayne Tech Ltd.
+
+各路徑的授權見 REUSE.toml 與 LICENSES/。本檔列出 repo 收錄的第三方資料及其聲明。
+
+1. Unicode Han Database (Unihan) 18.0.0
+
+   收錄位置：data/charsets/fmin-r1.json、data/charsets/fmin-s2-prime.json、
+   data/charsets/fmin-r3.json。由 tools/build_charsets.py 從
+   https://www.unicode.org/Public/18.0.0/ucd/Unihan.zip
+   （SHA-256 4c93ea9c1f636451729a840978f1667a53886af37ba854fdcce109721c63d43e）產生。
+   原始的 Unihan.zip 不在 repo 中。
+
+   授權：Unicode License v3（SPDX：Unicode-3.0）。全文與著作權聲明見
+   LICENSES/Unicode-3.0.txt，複製自 https://www.unicode.org/license.txt。
+
+   Copyright © 1991-2026 Unicode, Inc.
+   Unicode 與 Unicode 標誌是 Unicode, Inc. 在美國及其他國家的註冊商標。
+   Formosa UX 與 Unicode, Inc. 沒有關聯，也沒有得到 Unicode, Inc. 的背書。

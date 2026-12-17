@@ -2,7 +2,7 @@
 # 只列已經存在的路徑。之後新增的檔案，依 ADR 0012 標示授權
 # （檔頭的 SPDX 標籤，或在本檔加 [[annotations]]）。
 # 授權全文放在 LICENSES/<SPDX id>.txt，只放 repo 中有檔案使用的授權：
-# REUSE 3.3 不允許放沒有任何檔案使用的授權全文。現在有 CC-BY-4.0 與 MIT；
+# REUSE 3.3 不允許放沒有任何檔案使用的授權全文。現在有 CC-BY-4.0、MIT 與 Unicode-3.0；
 # 第一個 CC0-1.0 的檔案加入時，同一個變更裡放入該授權全文。
 # 同一個檔案符合多個 [[annotations]] 時，只用本檔最後一個符合的。
 # 根目錄的 LICENSE 與 REUSE.toml 不在 REUSE 的檢查範圍內：REUSE 3.3 的
@@ -15,7 +15,7 @@ version = 1
 # 文件會引用第三方檔案檔頭的 SPDX 標籤（例如 docs/research/sources.json），
 # 用預設的 closest 時，reuse 會把這些引文當成文件本身的授權資訊。
 [[annotations]]
-path = ["docs/**", "README.md", "AGENTS.md"]
+path = ["docs/**", "README.md", "AGENTS.md", "NOTICE"]
 precedence = "override"
 SPDX-FileCopyrightText = "2026 LambertWayne Tech Ltd."
 SPDX-License-Identifier = "CC-BY-4.0"
@@ -45,6 +45,14 @@ SPDX-License-Identifier = "CC-BY-4.0"
 path = ["data/rules/**"]
 SPDX-FileCopyrightText = "2026 LambertWayne Tech Ltd."
 SPDX-License-Identifier = "CC-BY-4.0"
+
+# 由 Unihan 產生的字集：Unicode-3.0（第三方衍生的資料保留原授權，ADR 0012）。
+# 字集內容是 Unicode, Inc. 的資料；欄位結構與說明文字一併以 Unicode-3.0 釋出，
+# 不另標 CC BY 4.0，免得同一個檔案有兩種授權。聲明見 NOTICE。
+[[annotations]]
+path = ["data/charsets/**"]
+SPDX-FileCopyrightText = ["1991-2026 Unicode, Inc.", "2026 LambertWayne Tech Ltd."]
+SPDX-License-Identifier = "Unicode-3.0"
 
 # 程式碼：MIT。每個檔案也有檔頭的 SPDX 標籤；precedence 用預設的 closest，
 # 所以以檔頭為準，這一條補上沒有檔頭的檔案。
