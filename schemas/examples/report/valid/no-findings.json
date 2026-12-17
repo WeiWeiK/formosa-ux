@@ -1,0 +1,42 @@
+{
+  "schemaVersion": "0.1.0",
+  "tool": {"name": "formosa-ux", "version": "0.0.1"},
+  "ruleData": {
+    "version": "0.1.0",
+    "sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+  },
+  "profile": {
+    "id": "formal",
+    "extends": null,
+    "switches": {
+      "address": {"status": "decided", "value": "您"},
+      "please": {"status": "decided", "value": "prefer"},
+      "colon": {"status": "decided", "value": "fullwidth"},
+      "exclamation": {"status": "pending", "value": null},
+      "zhi": {"status": "pending", "value": null},
+      "confirm_title_question": {"status": "pending", "value": null},
+      "cjk_latin_space": {"status": "pending", "value": null},
+      "generic_cta": {"status": "pending", "value": null}
+    }
+  },
+  "columnKind": "unicodeCodePoints",
+  "input": {
+    "files": 3,
+    "strings": {"T1": 120, "T2": 14, "T3": 9, "direct": 0},
+    "excluded": {"files": 2, "strings": 31}
+  },
+  "findings": [],
+  "stats": {
+    "findings": 0,
+    "bySeverity": {"error": 0, "warning": 0, "info": 0},
+    "byLayer": {"character": 0, "lexical": 0, "role": 0, "missing_info": 0, "profile": 0},
+    "byFixClass": {
+      "safe_autofix": 0,
+      "suggest": 0,
+      "semantic_review": 0,
+      "human_confirm": 0,
+      "do_not_modify": 0
+    }
+  },
+  "exit": {"code": 0, "status": "no_blocking_findings", "failOn": "error", "errors": []}
+}

@@ -1,0 +1,15 @@
+{
+  "schema_version": "0.1.0",
+  "id": "example-app",
+  "name": "示意專案",
+  "description": "示意用的專案 profile：沿用 formal，只把稱謂改成「你」。",
+  "extends": "formal",
+  "switches": {
+    "address": {
+      "status": "decided",
+      "value": "你",
+      "decided_on": "2026-12-17",
+      "basis": "示意：這個產品的介面文字一向用「你」。"
+    }
+  }
+}

@@ -1,0 +1,84 @@
+{
+  "cases": {
+    "control-character-in-key.json": {
+      "reason": "key 含換行與 workflow command 字樣（AC-14）。",
+      "keyword": "pattern",
+      "instancePath": "/findings/0/key"
+    },
+    "error-from-key-role.json": {
+      "reason": "error 級發現的角色來源是 key（ADR 0006 第 2 點）。",
+      "keyword": "enum",
+      "instancePath": "/findings/0/roleSource"
+    },
+    "exit-code-status-mismatch.json": {
+      "reason": "結束碼 0 必須對應 no_blocking_findings（AC-04）。",
+      "keyword": "const",
+      "instancePath": "/exit/status"
+    },
+    "missing-fingerprint.json": {
+      "reason": "所有欄位都必填；沒有值時要寫 null。",
+      "keyword": "required",
+      "instancePath": "/findings/0/fingerprint"
+    },
+    "missing-info-without-facts.json": {
+      "reason": "缺少資訊層的發現要列出依據的情境事實（ADR 0006 第 3 點）。",
+      "keyword": "type",
+      "instancePath": "/findings/0/facts"
+    },
+    "pass-with-blocking-finding.json": {
+      "reason": "failOn 為 warning 時，有 warning 就不能是 no_blocking_findings（AC-04）。",
+      "keyword": "const",
+      "instancePath": "/findings/0/severity"
+    },
+    "path-with-dot-dot-segment.json": {
+      "reason": "路徑不得含 .. 路徑段（AC-14）。",
+      "keyword": "not",
+      "instancePath": "/findings/0/path"
+    },
+    "pending-switch-with-value.json": {
+      "reason": "未決定（pending）的開關不能有值。",
+      "keyword": "type",
+      "instancePath": "/profile/switches/exclamation/value"
+    },
+    "profile-finding-without-switch.json": {
+      "reason": "profile 層的發現要寫出依據的開關。",
+      "keyword": "type",
+      "instancePath": "/findings/0/profileSwitch"
+    },
+    "rule-id-without-prefix.json": {
+      "reason": "規則 ID 不符合 FUX-<規則族>-<三位數>。",
+      "keyword": "pattern",
+      "instancePath": "/findings/0/ruleId"
+    },
+    "safe-autofix-on-role-layer.json": {
+      "reason": "role 層的發現標成 safe_autofix（ADR 0008 第 2 點）。",
+      "keyword": "enum",
+      "instancePath": "/findings/0/layer"
+    },
+    "switch-value-outside-enum.json": {
+      "reason": "colon 開關只有 fullwidth 與 halfwidth 兩個值。",
+      "keyword": "enum",
+      "instancePath": "/profile/switches/colon/value"
+    },
+    "t3-finding-as-error.json": {
+      "reason": "T3 的發現只當建議，最高到 warning（ADR 0007 第 3 點）。",
+      "keyword": "enum",
+      "instancePath": "/findings/0/severity"
+    },
+    "t3-finding-with-suggest.json": {
+      "reason": "T3 的發現不得自動修改（ADR 0008 第 2 點）。",
+      "keyword": "const",
+      "instancePath": "/findings/0/fixClass"
+    },
+    "unverified-claim-above-info.json": {
+      "reason": "需要的事實沒有宣告時，只能回報 info（ADR 0006 第 3 點）。",
+      "keyword": "const",
+      "instancePath": "/findings/0/severity"
+    },
+    "utf16-column-kind.json": {
+      "reason": "v0 只有一種位置單位：unicodeCodePoints（AC-13）。",
+      "keyword": "const",
+      "instancePath": "/columnKind"
+    }
+  }
+}

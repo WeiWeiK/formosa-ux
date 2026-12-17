@@ -1,0 +1,39 @@
+{
+  "cases": {
+    "base-profile-missing-switch.json": {
+      "reason": "基礎 profile 要列出全部 8 個開關。",
+      "keyword": "required",
+      "instancePath": "/switches/zhi"
+    },
+    "decided-without-date.json": {
+      "reason": "已決定的開關要寫決定日期。",
+      "keyword": "required",
+      "instancePath": "/switches/address/decided_on"
+    },
+    "override-left-pending.json": {
+      "reason": "專案 profile 只能列出已決定的覆寫。",
+      "keyword": "const",
+      "instancePath": "/switches/exclamation/status"
+    },
+    "pending-with-value.json": {
+      "reason": "未決定（pending）的開關不能有值。",
+      "keyword": "properties",
+      "instancePath": "/switches/exclamation/value"
+    },
+    "pending-without-decide-in.json": {
+      "reason": "未決定的開關要寫預定決定的階段。",
+      "keyword": "required",
+      "instancePath": "/switches/zhi/decide_in"
+    },
+    "unknown-switch.json": {
+      "reason": "開關只有 8 個；刪節號不在其中。",
+      "keyword": "additionalProperties",
+      "instancePath": "/switches/ellipsis"
+    },
+    "value-outside-enum.json": {
+      "reason": "colon 只有 fullwidth 與 halfwidth。",
+      "keyword": "enum",
+      "instancePath": "/switches/colon/value"
+    }
+  }
+}

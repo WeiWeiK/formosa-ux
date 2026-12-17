@@ -1,0 +1,65 @@
+{
+  "schemaVersion": "0.1.0",
+  "tool": {"name": "formosa-ux", "version": "0.0.1"},
+  "ruleData": {
+    "version": "0.1.0",
+    "sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+  },
+  "profile": {
+    "id": "formal",
+    "extends": null,
+    "switches": {
+      "address": {"status": "decided", "value": "您"},
+      "please": {"status": "decided", "value": "prefer"},
+      "colon": {"status": "decided", "value": "fullwidth"},
+      "exclamation": {"status": "pending", "value": null},
+      "zhi": {"status": "pending", "value": null},
+      "confirm_title_question": {"status": "pending", "value": null},
+      "cjk_latin_space": {"status": "pending", "value": null},
+      "generic_cta": {"status": "pending", "value": null}
+    }
+  },
+  "columnKind": "unicodeCodePoints",
+  "input": {
+    "files": 1,
+    "strings": {"T1": 40, "T2": 0, "T3": 0, "direct": 0},
+    "excluded": {"files": 0, "strings": 0}
+  },
+  "findings": [
+    {
+      "ruleId": "FUX-DEMO-001",
+      "severity": "warning",
+      "layer": "role",
+      "path": "locales/zh-TW/sync.json",
+      "line": 3,
+      "column": 13,
+      "endLine": 3,
+      "endColumn": 17,
+      "key": "sync.failed",
+      "locale": "zh-TW",
+      "tier": "T3",
+      "message": "錯誤訊息沒有說明原因或下一步。",
+      "suggestion": null,
+      "fixClass": "suggest",
+      "needsHumanReview": true,
+      "fingerprint": null,
+      "role": "error",
+      "roleSource": "key",
+      "profileSwitch": null,
+      "facts": null
+    }
+  ],
+  "stats": {
+    "findings": 1,
+    "bySeverity": {"error": 0, "warning": 1, "info": 0},
+    "byLayer": {"character": 0, "lexical": 0, "role": 1, "missing_info": 0, "profile": 0},
+    "byFixClass": {
+      "safe_autofix": 0,
+      "suggest": 1,
+      "semantic_review": 0,
+      "human_confirm": 0,
+      "do_not_modify": 0
+    }
+  },
+  "exit": {"code": 1, "status": "blocking_findings", "failOn": "warning", "errors": []}
+}

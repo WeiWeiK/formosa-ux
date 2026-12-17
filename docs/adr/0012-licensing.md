@@ -142,6 +142,21 @@ C13 沒有分析下列四種情形，這次也沒有決定。第一個這類檔�
 3. 由規則資料產生的匯出檔（Vale、Weblate、Crowdin）：同上。
 4. 同時出現在書面規範與評估語料中的例句：同一句話放在兩處，就會落在 CC BY 4.0 與 CC0 1.0 兩種授權下。
 
+（2026-12-17 補記）邊界情形 1（JSON Schema 檔）仍未決定。Phase 1 加入第一批 schema 檔，暫時這樣處理：
+
+- 新檔案是 `schemas/report.schema.json`、`schemas/rules.schema.json`、`schemas/profile.schema.json`，說明見 [../planning/schemas-v0.md](../planning/schemas-v0.md)。
+- `REUSE.toml` 暫時把 `schemas/*.schema.json` 標為 MIT。這是 Phase 1 協調者的建議，不是決定；合併到 main 之前，由擁有者確認或改定。之後加入的 schema 檔（例如情境事實的 `schemas/context-facts.schema.json`）由同一條標示涵蓋，一樣是暫定。
+- 「影響與長期維護」寫遇到邊界情形要「先決定、補記在本 ADR，再入庫」。這次擁有者還沒有決定；依擁有者 2026-12-17 對 Phase 1 的指示（不自行決定，先暫標建議的授權，合併前由擁有者確認），檔案先帶著暫定的標示放在 Phase 1 的工作分支，等擁有者決定後才合併到 main。
+- 建議 MIT 的理由：
+  - schema 是可執行的介面契約，由驗證工具與程式碼產生器讀取。ADR 0004 把規則資料加 JSON Schema 當成與實作語言無關的契約。
+  - 下游常把 schema 複製進自己的程式碼。
+  - CC 與 FSF 都建議軟體不要用 CC 授權（見「採用理由」第 1 點）。
+  - 有創作性的內容（規則文字、用語、範例）放在資料檔，維持 CC BY 4.0。
+- 所以 schema 不列舉規則 ID（只用 `pattern` 規定格式），也不放例句；驗證工具 `tools/validate_schemas.py` 拒絕 `examples` 關鍵字。邊界情形 2 與 4 這次沒有觸發。範例檔 `schemas/examples/**` 標 CC BY 4.0。
+- 擁有者若改選 CC BY 4.0，只要改 `REUSE.toml` 中 `schemas/*.schema.json` 那一條。目前沒有外部貢獻者，改授權不需要其他人同意。`LICENSES/MIT.txt` 照樣保留，`tools/` 的程式碼使用它。
+- `LICENSES/MIT.txt` 在同一個變更中加入，使用它的是三個 schema 檔（暫定）與 `tools/validate_schemas.py`。「現有路徑的標示」中「2026-12-17 只有 `CC-BY-4.0.txt`」與「影響與長期維護」中「現在只有 CC-BY-4.0」，寫的都是這次變更之前的狀態。
+- 邊界情形 2、3、4 與貢獻者條款，仍未決定。
+
 ### 其他沒有決定或要沿用的細節
 
 - 貢獻者條款：這次沒有決定。第一輪曾提議貢獻者簽 DCO，第二輪的授權查核沒有分析這一點。
@@ -173,6 +188,7 @@ C13 的證據：
 | 現有路徑的標示 | 已決定，見「現有路徑的標示」 | — |
 | 未來路徑 | 依「未來路徑的預定對照」 | 新增檔案時的標示 |
 | 四種邊界情形 | 未決定：第一個這類檔案入庫時決定，補記在本 ADR | 這些檔案的授權標示 |
+| 邊界情形 1：JSON Schema 檔 | （2026-12-17 補記）未決定。暫標 MIT，合併到 main 之前由擁有者確認或改定；見「還沒有決定的邊界情形」的補記 | `REUSE.toml` 中 `schemas/*.schema.json` 的標示 |
 | 貢獻者條款 | 未決定 | 接受外部 PR 的流程 |
 | 商標查詢（D7） | 未決定：發布任何套件之前完成 | 套件名稱（ADR 0004） |
 
