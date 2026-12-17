@@ -40,6 +40,12 @@ path = ["data/profiles/**"]
 SPDX-FileCopyrightText = "2026 LambertWayne Tech Ltd."
 SPDX-License-Identifier = "CC-BY-4.0"
 
+# 規則資料（含首批草稿）：CC BY 4.0（規則與用語資料，ADR 0012）。
+[[annotations]]
+path = ["data/rules/**"]
+SPDX-FileCopyrightText = "2026 LambertWayne Tech Ltd."
+SPDX-License-Identifier = "CC-BY-4.0"
+
 # 程式碼：MIT。每個檔案也有檔頭的 SPDX 標籤；precedence 用預設的 closest，
 # 所以以檔頭為準，這一條補上沒有檔頭的檔案。
 [[annotations]]

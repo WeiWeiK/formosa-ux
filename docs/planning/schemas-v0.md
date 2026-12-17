@@ -30,7 +30,7 @@
 | [schemas/profile.schema.json](../../schemas/profile.schema.json) | profile | MIT |
 | [schemas/context-facts.schema.json](../../schemas/context-facts.schema.json) | 情境事實宣告（第 14 節，2026-12-17 加入） | MIT |
 | `schemas/examples/report/` | 合格範例 4 個、不合格範例 16 個、`expected-failures.json` | CC BY 4.0 |
-| `schemas/examples/rules/` | 合格範例 3 個、不合格範例 20 個、`expected-failures.json` | CC BY 4.0 |
+| `schemas/examples/rules/` | 合格範例 5 個、不合格範例 26 個、`expected-failures.json` | CC BY 4.0 |
 | `schemas/examples/profile/` | 合格範例 2 個、不合格範例 7 個、`expected-failures.json` | CC BY 4.0 |
 | `schemas/examples/context-facts/` | 合格範例 2 個、不合格範例 14 個、`expected-failures.json` | CC BY 4.0 |
 | [data/profiles/formal.json](../../data/profiles/formal.json) | 出廠預設 profile `formal` | CC BY 4.0 |
@@ -179,10 +179,10 @@ JSON Schema 用 `if`／`then` 檢查下列條件。
 | `layer` 是 `lexical`、`role`、`missing_info` 或 `profile` 的 `error` 規則，要有 `evidence`：`opportunities` ≥ 299、`false_positives` 為 0、`undecidable` 為 0、`in_sample` 為 false、`plan_sha256` 有值 | ADR 0005 第 1、4 點；ADR 0011 第 3 點；評估計畫第 7 節 (a) | `error-without-evidence.json`、`error-below-299-opportunities.json`、`error-with-false-positive.json`、`error-with-undecidable-units.json`、`error-with-in-sample-evidence.json`、`error-without-plan-hash.json` |
 | 讀角色的 `error` 規則：`min_role_source` 只能是 `declared` 或 `framework`，`when_role_unknown` 只能是 `skip` 或 `downgrade` | ADR 0006 第 2 點 | `error-accepts-key-role.json`、`error-runs-on-unknown-role.json` |
 | `roles` 為 null 時，`when_role_unknown` 與 `min_role_source` 也是 null；`role` 層的規則一定有 `roles` | ADR 0006 | `role-layer-without-roles.json` |
-| `safe_autofix` 只限 `character` 與 `profile` 層，profile 層只限 `colon` 與 `cjk_latin_space` | ADR 0008 第 2 點 | `safe-autofix-on-role-layer.json`、`safe-autofix-on-please-switch.json` |
+| `safe_autofix` 只限 `character` 與 `profile` 層，profile 層只限 `colon` 與 `cjk_latin_space` | ADR 0008 第 2 點 | `safe-autofix-on-role-layer.json`、`safe-autofix-on-please-switch.json`、`safe-autofix-on-lexical-layer.json` |
 | `missing_info` 層的規則至少需要一個事實，`fix_class` 是 `human_confirm` | ADR 0006 第 3 點；ADR 0008 第 2 點 | `missing-info-without-facts.json`、`missing-info-with-suggest.json` |
 | 寫了 `when_facts_missing` 就要有 `needs_facts`；`report_unverified` 只用於 `missing_info` 層 | ADR 0006 第 3 點 | `unverified-outside-missing-info.json` |
-| `profile` 層的規則一定有 `profile`，而且 `detection.type` 是 `profile`；其他層兩者都不能用。`profile.values` 的值要在該開關的列舉內 | ADR 0010 第 1 點 | `profile-value-outside-enum.json` |
+| `profile` 層的規則一定有 `profile`，而且 `detection.type` 是 `profile`；其他層兩者都不能用。`profile.values` 的值要在該開關的列舉內 | ADR 0010 第 1 點 | `profile-value-outside-enum.json`、`address-without-omit-value.json` |
 | `positive` 範例的 `expect` 是 `flag`，`negative` 是 `pass`；至少一個 `flag`、一個 `pass`；寫了預期的 `severity`，`expect` 就是 `flag` | ADR 0002 第 4 點 | `positive-example-expects-pass.json`、`no-pass-example.json`、`pass-example-with-severity.json` |
 
 另外兩個不合格範例檢查格式：規則 ID 用小寫（`rule-id-lowercase.json`），以及 mvp.md 草案的 `autofix` 欄位（`draft-autofix-field.json`，未定義的欄位一律不合格）。

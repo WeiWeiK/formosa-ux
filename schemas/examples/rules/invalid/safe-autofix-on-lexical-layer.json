@@ -1,0 +1,106 @@
+{
+  "schema_version": "0.2.0",
+  "rule_data_version": "0.1.0",
+  "rules": [
+    {
+      "id": "FUX-DEMO-016",
+      "title": "以 Big5 字寫出的簡化字形詞",
+      "description": "首批草稿，暫編 ID。字串中出現用「么」「后」「于」代替「麼」「後」「於」的固定詞，例如「什么」「之后」「由于」。這些字本身在 Big5 內，字元層抓不到。",
+      "rationale": "G5 指出漏抓的主因之一是用 Big5 合法字寫出的簡體寫法（roadmap Phase 2 第 4 項）。這三個字在臺灣都有自己的合法用法（王后、老么、姓于），所以不在字元層，而是以詞比對，附臺灣詞界保護（ADR 0005 第 2 點）。詞彙層最高到 warning；沒有英文原文可以判斷時，只當建議審閱。",
+      "message": "這個詞可能是簡體寫法殘留（「么」「后」「于」代替「麼」「後」「於」）。沒有英文原文可對照，請人工確認。",
+      "layer": "lexical",
+      "category": "variant_term",
+      "severity": "warning",
+      "roles": null,
+      "when_role_unknown": null,
+      "min_role_source": null,
+      "detection": {
+        "type": "term",
+        "params": {
+          "terms": {
+            "什么": "什麼",
+            "怎么": "怎麼",
+            "那么": "那麼",
+            "這么": "這麼",
+            "多么": "多麼",
+            "之后": "之後",
+            "以后": "以後",
+            "然后": "然後",
+            "后來": "後來",
+            "由于": "由於",
+            "位于": "位於",
+            "等于": "等於"
+          },
+          "protect": [
+            "皇后",
+            "王后",
+            "太后",
+            "母后",
+            "后土",
+            "后羿"
+          ]
+        }
+      },
+      "needs_facts": [],
+      "exceptions": [
+        {
+          "description": "命中落在臺灣詞界保護清單的較長詞內時不報（例如「皇后」）。保護清單目前只用自編詞，樂詞網臺灣欄的地位待擁有者決定（O1）。"
+        }
+      ],
+      "examples": [
+        {
+          "kind": "positive",
+          "expect": "flag",
+          "severity": "warning",
+          "text": "為什么無法登入？"
+        },
+        {
+          "kind": "positive",
+          "expect": "flag",
+          "text": "儲存之后即可關閉視窗"
+        },
+        {
+          "kind": "positive",
+          "expect": "flag",
+          "text": "由于網路不穩，上傳已暫停"
+        },
+        {
+          "kind": "negative",
+          "expect": "pass",
+          "text": "為什麼無法登入？"
+        },
+        {
+          "kind": "negative",
+          "expect": "pass",
+          "text": "儲存之後即可關閉視窗"
+        },
+        {
+          "kind": "boundary",
+          "expect": "pass",
+          "text": "皇后來訪的消息",
+          "note": "「后來」橫跨「皇后」與「來訪」，臺灣詞界保護使它不報。"
+        },
+        {
+          "kind": "boundary",
+          "expect": "pass",
+          "text": "家中老么",
+          "note": "單獨的「么」不在詞表內。"
+        },
+        {
+          "kind": "boundary",
+          "expect": "flag",
+          "text": "本案由于先生負責",
+          "note": "「于」是姓氏，規則分不出，仍會標記；這是詞彙層只到 warning 的原因。"
+        }
+      ],
+      "sources": [
+        {
+          "id": "unihan",
+          "locator": "kSimplifiedVariant（麼、後、於）"
+        }
+      ],
+      "fix_class": "safe_autofix",
+      "since": "0.1.0"
+    }
+  ]
+}

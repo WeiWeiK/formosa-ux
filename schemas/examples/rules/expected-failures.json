@@ -1,5 +1,10 @@
 {
   "cases": {
+    "address-without-omit-value.json": {
+      "reason": "address 開關的三個值（你、您、omit）都要列出行為（ADR 0010；schemas-v0.md 第 5.2 節）。",
+      "keyword": "required",
+      "instancePath": "/rules/0/profile/values/omit"
+    },
     "draft-autofix-field.json": {
       "reason": "v0 以 fix_class 取代 mvp.md 6.1 草稿的 autofix 欄位。",
       "keyword": "additionalProperties",
@@ -104,6 +109,11 @@
       "reason": "規則 ID 的規則族要大寫。",
       "keyword": "pattern",
       "instancePath": "/rules/0/id"
+    },
+    "safe-autofix-on-lexical-layer.json": {
+      "reason": "safe_autofix 只限字元層與排版開關；詞彙層最多到 suggest（ADR 0008 第 2 點、ADR 0005）。",
+      "keyword": "enum",
+      "instancePath": "/rules/0/layer"
     },
     "safe-autofix-on-please-switch.json": {
       "reason": "「請」不是排版開關，不能 safe_autofix（ADR 0008）。",
