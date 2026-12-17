@@ -1,22 +1,22 @@
-# Schema v0：報告、規則資料與 profile
+# Schema v0：報告、規則資料、profile 與情境事實
 
 - 版本：Schema 0.1.0，2026-12-17 撰寫。
-- 狀態：提案。三個 schema 檔的授權暫標 MIT，合併到 main 之前由擁有者確認或改定（第 11 節）。
+- 狀態：提案。四個 schema 檔的授權暫標 MIT，合併到 main 之前由擁有者確認或改定（第 11 節）。
 - 依據：ADR 0002–0012（對照見第 6.1 節）；[mvp.md](mvp.md) 第 5 節的驗收條件與第 6 節的資料模型草圖；[roadmap.md](roadmap.md) 第 4 節第 7 項；[decisions-needed.md](decisions-needed.md) 的 D1–D4。
 - 相關文件：[內部評估計畫](internal-eval-plan.md)、[開源治理](governance.md)、[編譯核心的閘門](compiled-core-gate.md)、[ADR 索引](../adr/README.md)。
 
-> 引用說明：`verify/…`、`dossiers/…`、`clones/…` 是 Phase 0 工作筆記（未公開），不在本 repo。「Phase 1 工作筆記（未公開）」後面接的是 Phase 1 工作筆記內的路徑。本文件沒有量測數字。範例檔中的規則（`FUX-DEMO-*`）、量測紀錄、雜湊與工具名稱都是示意：數字是虛構的，不是量測結果，也不是品質宣稱（D3）。
+> 引用說明：`verify/…`、`dossiers/…`、`clones/…` 是 Phase 0 工作筆記（未公開），不在本 repo。「Phase 1 工作筆記（未公開）」後面接的是 Phase 1 工作筆記內的路徑。CF1 的標籤來自單一模型家族，結果只供內部參考。範例檔中的規則（`FUX-DEMO-*`）、量測紀錄、雜湊與工具名稱都是示意：數字是虛構的，不是量測結果，也不是品質宣稱（D3）。
 
 ## 1. 用途
 
-- 定出三份與實作語言無關的契約（ADR 0002 第 1 點、ADR 0004）：
+- 定出四份與實作語言無關的契約（ADR 0002 第 1 點、ADR 0004）：
   - 報告：CLI 輸出的 JSON 報告（ADR 0009 第 1 點）。
   - 規則資料：規則的正本（ADR 0002）。
   - profile：風格 profile 與它的開關（ADR 0010）。
+  - 情境事實：專案的宣告與掃描器的建議（ADR 0006，第 14 節）。規則的 `needs_facts` 與報告的 `facts` 只規定事實名稱的格式。
 - 附上出廠預設 profile `formal` 的資料檔，只寫擁有者已決定的三個開關（D2）。
 - 附上只用 Python 標準函式庫的驗證工具（ADR 0004），以及合格與不合格的範例。範例也是 schema 的測試。
 - 不在 v0 的內容：
-  - 情境事實的 schema：由另一份 Phase 1 工作加入，檔名是 `schemas/context-facts.schema.json`。本文件的 `needs_facts` 與報告的 `facts` 只規定事實名稱的格式。
   - 用語（mvp.md 第 6.3 節）與字集（第 6.2 節）的資料格式，以及 `detection.params` 各類型的參數：Phase 2 寫規則資料時定。
   - 擷取出的字串（第 6.6 節）、baseline（第 6.8 節）、專案設定（覆寫用語、嚴重度、例外與掃描範圍）。
   - CI 原生格式（GitHub annotation、GitLab Code Quality、SARIF 2.1.0）：照 ADR 0009 的順序，mvp.md 提議放在 Phase 4（O2）。
@@ -81,7 +81,7 @@
 | `role` | 字串或 null | 觸發時用的 UI 角色；規則不讀角色時為 null。角色清單之後再定，這裡只規定格式。 |
 | `roleSource` | `declared`、`framework`、`key`、`heuristic` 或 null | 角色來源等級（ADR 0006 第 1 點）。 |
 | `profileSwitch` | `{switch, value}` 或 null | profile 層的發現所依據的開關與值；其他層為 null。`value` 限該開關的值（第 5.2 節）。 |
-| `facts` | 物件或 null | 發現所依據的情境事實，事實名稱對值。值為 null 表示沒有宣告。v0 只回顯字串、數字與布林；結構化的事實（例如 mvp.md 第 6.5 節的 `on_screen`、`glossary`）不放進來，因為它們可能很長，也可能含被掃描的文字（例如同畫面的其他文字）。這種事實怎麼在報告中標示，等 `schemas/context-facts.schema.json` 定了再決定。 |
+| `facts` | 物件或 null | 發現所依據的情境事實，事實名稱對值。值為 null 表示沒有宣告。v0 只回顯字串、數字與布林；結構化的事實（例如 mvp.md 第 6.5 節的 `on_screen`、`glossary`）不放進來，因為它們可能很長，也可能含被掃描的文字（例如同畫面的其他文字）。第 14.3 節的事實表尚未納入這類結構化欄位。 |
 
 ### 3.3 發現的不變條件
 
@@ -419,8 +419,8 @@ ADR 0002 的緩解做法是 Phase 1 先用 S1 的 39 條規則與 ADR 0006 的�
 
 ## 9. 版本
 
-- 每個檔案帶 schema 版本：報告的 `schemaVersion`，規則資料與 profile 的 `schema_version`。每一版 schema 只接受自己的版本（`const`）；引擎遇到不認得的版本，以結束碼 2 結束。
-- 0.x 期間，三個 schema 共用一個版本號，一起改。現在是 `0.1.0`。
+- 每個檔案帶 schema 版本：報告的 `schemaVersion`，規則資料、profile 與情境事實的 `schema_version`。每一版 schema 只接受自己的版本（`const`）；引擎遇到不認得的版本，以結束碼 2 結束。
+- 0.x 期間，四個 schema 共用一個版本號，一起改。現在是 `0.1.0`。
 - 第一次公開發布之前（[governance.md](governance.md) 的 TR2 或 TR3），欄位可以調整，不保證相容（ADR 0002「未來遷移成本」）。調整時升版本號，範例與驗證工具一起改。
 - 第一次發布起，報告欄位只增不改（AC-03；ADR 0009 第 1 點）：
   - 新增欄位或列舉值：升次版本號。讀取報告的程式遇到不認得的列舉值，要當成未知，不當成錯誤。
@@ -471,17 +471,17 @@ ADR 0004 規定只用標準函式庫，所以不用 `jsonschema` 套件，自己
 - `--self-test` 有 4 組、共 108 個案例：關鍵字 27 個、嚴格 JSON 18 個、`pattern` 子集 38 個、schema 子集 25 個。
 - 在 Python 3.11、3.12 與 3.14 上執行過。3.11 與 3.12 用 Docker 的 `python:3.11-slim`、`python:3.12-slim`，`--network none`，repo 以唯讀掛載。
 - 在 repo 的副本上故意弄壞檔案，驗證工具都以結束碼 1 抓到：用了 `format` 的 schema、沒有對應 schema 的範例資料夾、manifest 的位置寫錯、manifest 列了但不存在的檔案、重複的 key、沒列進 manifest 的不合格範例、`.DS_Store`、`id` 與檔名不同、延伸兩層的 profile。
-- 另用 `jsonschema` 4.19.2 的 `Draft202012Validator` 交叉核對。這個套件不是 repo 的相依套件，只在工作筆記中使用（Phase 1 工作筆記（未公開）`p4-schemas/crosscheck.py`）。結果：三個 schema 都通過 2020-12 的 metaschema；合格範例都通過；不合格範例都不通過；`formal.json` 通過。回報的差異只出現在四種情形：`required`、`additionalProperties` 與 `propertyNames`，`jsonschema` 回報上一層物件（`propertyNames` 回報名稱子 schema 中失敗的關鍵字）；`false` 子 schema，`jsonschema` 回報上一層而且沒有關鍵字。本工具都回報屬性自己的位置，以及套用條件的那個關鍵字。
+- 另用 `jsonschema` 4.19.2 的 `Draft202012Validator` 交叉核對。這個套件不是 repo 的相依套件，只在工作筆記中使用（Phase 1 工作筆記（未公開）`p4-schemas/crosscheck.py`、`p2-context-facts/verify/xcheck_jsonschema.py`）。結果：四個 schema 都通過 2020-12 的 metaschema；合格範例都通過；不合格範例都不通過；`formal.json` 通過。回報的差異只出現在四種情形：`required`、`additionalProperties` 與 `propertyNames`，`jsonschema` 回報上一層物件（`propertyNames` 回報名稱子 schema 中失敗的關鍵字）；`false` 子 schema，`jsonschema` 回報上一層而且沒有關鍵字。本工具都回報屬性自己的位置，以及套用條件的那個關鍵字。
 
 ### 10.4 加入新的 schema
 
-- 放入 `schemas/NAME.schema.json`，以及 `schemas/examples/NAME/` 下的 `valid/`、`invalid/` 與 `expected-failures.json`。驗證工具會自動找到它。另一份 Phase 1 工作要加的 `schemas/context-facts.schema.json` 照這個方式。
+- 放入 `schemas/NAME.schema.json`，以及 `schemas/examples/NAME/` 下的 `valid/`、`invalid/` 與 `expected-failures.json`。驗證工具會自動找到它。
 - schema 要在第 10.2 節的子集內。要用子集以外的關鍵字，先改驗證工具並補自我測試。
 - `REUSE.toml` 已涵蓋 `schemas/*.schema.json`（MIT，暫定）與 `schemas/examples/**`（CC BY 4.0），新檔案不用另外標示。
 
 ## 11. 授權
 
-- 三個 schema 檔暫標 MIT。JSON Schema 檔是 ADR 0012 的邊界情形 1，還沒有決定；MIT 是 Phase 1 協調者的建議，合併到 main 之前由擁有者確認或改定。理由與改法見 [ADR 0012](../adr/0012-licensing.md)「還沒有決定的邊界情形」的 2026-12-17 補記。
+- 四個 schema 檔暫標 MIT。JSON Schema 檔是 ADR 0012 的邊界情形 1，還沒有決定；MIT 是 Phase 1 協調者的建議，合併到 main 之前由擁有者確認或改定。理由與改法見 [ADR 0012](../adr/0012-licensing.md)「還沒有決定的邊界情形」的 2026-12-17 補記。
 - 為了讓授權的選擇不影響內容，schema 檔：
   - 不列舉規則 ID，只用 `pattern`，不觸發邊界情形 2；
   - 不放例句，驗證工具拒絕 `examples` 關鍵字，不觸發邊界情形 4；
@@ -532,7 +532,7 @@ ADR 0004 規定只用標準函式庫，所以不用 `jsonschema` 套件，自己
 
 ## 14. 情境事實宣告
 
-本節在 2026-12-17 由情境事實試行 CF1 的工作加入（[評估計畫](internal-eval-plan.md)第 8.2 節）。第 1 節「不在 v0 的內容」、第 3.2 節的 `facts` 與第 10.4 節所說之後加入的 `schemas/context-facts.schema.json`，就是本節的 schema。它與另外三個 schema 共用版本號 `0.1.0`（第 9 節）；授權照第 11 節，schema 暫標 MIT，範例是 CC BY 4.0，`REUSE.toml` 原有的兩條已經涵蓋。
+本節說明 `schemas/context-facts.schema.json`（[評估計畫](internal-eval-plan.md)第 8.2 節）。版本與授權見第 9、11 節。
 
 ### 14.1 用途
 
@@ -623,8 +623,8 @@ ADR 0004 規定只用標準函式庫，所以不用 `jsonschema` 套件，自己
 
 ### 14.7 與 CF1 的關係，以及待擁有者決定的事
 
-- CF1 用這個 schema 的事實名稱與值。事實名稱與 schema 欄位的對應、各事實適用的角色與字串、金標指南與掃描器，都在掃描器碰到試行 repo 之前寫進 prereg 並記雜湊（Phase 1 工作筆記（未公開）`p2-context-facts/prereg.md`；評估計畫第 8.2 節）。掃描器的輸出就是本 schema 的檔案，事實與對應都是 derived。
-- 結果寫在 `docs/research/experiments/cf1-context-facts-trial.md`（之後加入）。
+- CF1 用這個 schema 的事實名稱與值。事實名稱與 schema 欄位的對應、各事實適用的角色與字串、金標指南與掃描器，都在掃描器碰到試行 repo 之前寫進 prereg 並記雜湊（Phase 1 工作筆記（未公開）`p2-context-facts/prereg.md`；評估計畫第 8.2 節）。掃描器輸出的事實與對應都是 `derived`。
+- [CF1](../research/experiments/cf1-context-facts-trial.md) 的輸出有 4/5 份通過驗證。另一份的 `operations` 是空物件，不符合至少一個操作的要求。試行依預先登錄保留原輸出計分，詳見 CF1 第 9 節 C3。
 
 下列事項與第 13 節的表一起由擁有者決定：
 
@@ -632,4 +632,4 @@ ADR 0004 規定只用標準函式庫，所以不用 `jsonschema` 套件，自己
 |---|---|---|---|
 | 1 | 事實表 v0 的 8 個事實是否足夠；第 14.3 節不放的候選何時加入 | 照 v0；依 CF1 的結果與第一批缺少資訊層規則的需要再加，加的時候升次版本號 | Phase 2 寫規則資料之前 |
 | 2 | 宣告檔的檔名、位置與載入方式 | 做 CLI 與專案設定時定 | Phase 3 |
-| 3 | 引擎怎麼呈現 derived 的建議（報告的新欄位，或另一份清單） | 做引擎時定；在那之前報告只放 declared 的值 | Phase 3 |
+| 3 | 引擎怎麼呈現 derived 的建議（報告的新欄位，或另一份清單） | 做引擎時定；一併決定沒有操作時是否省略輸出。在那之前報告只放 declared 的值 | Phase 3 |

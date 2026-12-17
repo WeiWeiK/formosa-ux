@@ -1,7 +1,7 @@
 # 風險清單
 
 - 狀態：Phase 0 版本。2026-12-17 依擁有者的決定（D1、D2、D3、D4、D6、O4，以及 O3 的 Phase 0 部分）更新受影響各列的「處理」欄。R40 已處理，可能性由中改為低；其他各列的可能性、影響與證據沒有改。
-- 證據日期：2026-12-16。決定日期：2026-12-17。
+- 證據日期：Phase 0 為 2026-12-16，Phase 1 補記為 2026-12-17。
 - 相關文件：[假設清單](assumptions.md)、[MVP 範圍](../planning/mvp.md)、[分階段計畫](../planning/roadmap.md)、[擁有者的決定與待決事項](../planning/decisions-needed.md)、[ADR 索引](../adr/README.md)。
 
 > 引用說明：文中的 `verify/…`、`experiments/…`、`gaps/…`、`dossiers/…`，以及專案需求文件 REQUIREMENTS，都是 Phase 0 工作筆記（未公開），不在本 repo。REQUIREMENTS 各節的摘要見 [requirements-summary.md](../planning/requirements-summary.md)。方括號內是 95% 信賴區間。
@@ -36,7 +36,7 @@
 | R11 | 把有爭議的慣例寫死成對錯 | 高 | 高 | 你／您在各產品分裂；原則 #15 CONTESTED；真實語料 100 個旗標中 70 個來自「之」或「！」；UIMC 在 clean 題上 error 級的 17 題中，16 題是確認框問句標題（`verify/style-locale-content.md`、`gaps/g16-principles.md`、`experiments/e1-eval.md` §11、`verify/critic.md` Q1） | profile 開關。D2（2026-12-17）：預設 profile 是 `formal`（「您」、祈使句前多半加「請」、全形 UI 冒號），專案可以換；「你」或省略主詞的一側也保留為 profile。文件不稱 `formal` 為臺灣標準，也不說它是 Formosa 認定的對錯。具名預設會讓另一邊的產品出現大量警告（ADR 0010 方案 B 的代價） |
 | R12 | 稱謂規則把複合詞當代名詞 | 中 | 低 | round 1 曾把「迷你」算成代名詞「你」，把完全不用「你」的 Firefox 與 VS Code 誤判成少量混用（`verify/style-locale-content.md`） | 複合詞例外；用真實語系檔做迴歸測試 |
 | R13 | 訊息寫「簡體用語」，誤導香港使用者與貢獻者 | 中 | 低 | 「網絡」這類詞在香港繁體中文是常態用法（`verify/style-locale-content.md`） | 訊息寫「非臺灣用語」 |
-| R14 | 情境事實沒有來源，缺資訊規則做不起來，而這正是主要差異化之一 | 高 | 高 | D_ctx 召回 10/53 = 0.189 [0.094, 0.320]；key 推斷角色時缺資訊規則只有 3/30 有用；held-out 的事實格式與原型 schema 對不上；沒有證據顯示團隊願意填（`experiments/e1-eval.md`；`verify/critic.md` G3） | Phase 1 試行；沒有事實就不執行（ADR 0006；O2） |
+| R14 | 情境事實沒有來源，缺資訊規則做不起來，而這正是主要差異化之一 | 高 | 高 | D_ctx 召回 10/53 = 0.189 [0.094, 0.320]；key 推斷角色時缺資訊規則只有 3/30 有用；held-out 的事實格式與原型 schema 對不上；沒有證據顯示團隊願意填（`experiments/e1-eval.md`；`verify/critic.md` G3） | 2026-12-17 [CF1](experiments/cf1-context-facts-trial.md) 建議延後。沒有宣告事實就不執行（ADR 0006；O2） |
 | R15 | require 檢查認不出換句話說，在正確文字上報 error | 高 | 中 | E1-R1 的 3 則 clean 誤報全部來自這類檢查，其中 2 則是 error（`e1h-confirm-04`、`e1h-confirm-27`）；情境規則的發現只有 9/18 = 0.500 [0.260, 0.740] 理由正確（`experiments/e1-eval.md` §5、§9） | 擴充標記詞、容忍改寫；做不到就降為 warning 或 info |
 | R16 | 傷害最大的「錯誤宣稱系統能力」，確定性規則抓不到 | 中 | 高 | 19 則中有 9 則要理解意思才判得出來（`experiments/e1-eval.md` §13） | 情境事實；人工審查。語意審查層不在路線上（D4 選 (c)，G7 不做） |
 | R17 | 政府相關規則的依據不足，或會隨官方釋例改變 | 中 | 中 | PDIS 設計系統尚未完成，只有 3 條按鈕文字原則；行政院《文書處理相關釋例》（2026-11-02 更新）的個案可能與只依附錄寫的數字規則衝突；「畫／劃」要看詞性，只有部分能確定性檢查（`verify/style-locale-content.md`） | 追蹤來源；要看詞性的只做提示 |
@@ -49,8 +49,8 @@
 | ID | 風險 | 可能性 | 影響 | 證據 | 處理 |
 |---|---|---|---|---|---|
 | R21 | 只掃語系檔，大多數 repo 的文字看不到 | 高 | 高 | 33 個 repo 中，只做 T1 能涵蓋（拿到 ≥ 80% 的候選字串）5/33 = 15.2% [5.1, 31.9]，T1＋T2 能涵蓋 8/33 = 24.2% [11.1, 42.3]；有 ≥ 20 個硬編碼候選字串的 30/33 = 90.9% [75.7, 98.1]（`gaps/g12-census.md`） | MVP 含 T3（只回報）；報告列出涵蓋範圍（ADR 0007） |
-| R22 | T3 啟發式報出太多非 UI 字串 | 高 | 中 | T3 是 UI 或內容的比例 43/60 = 71.7% [58.6, 82.5]，只算 UI 是 31/60；資料檔 0/14 是 UI（`gaps/g12-census.md`） | 只回報；資料檔預設不掃 |
-| R23 | G12 的樣本不代表真實母體 | 中 | 中 | GitHub 關鍵字搜尋、不是隨機抽樣；有資料的 repo 星數中位數 7；每層 3 個等量分配；單一標註者，κ 0.988 是同一 session 重標；英文為主的商業產品可能被低估（`gaps/g12-census.md`） | 要另一位人類標註者；比照 D3 先不排（推論，擁有者沒有另外決定），G12 的數字只當內部參考；另抽商業產品（Phase 1） |
+| R22 | T3 啟發式報出太多非 UI 字串 | 高 | 中 | T3 是 UI 或內容的比例 43/60 = 71.7% [58.6, 82.5]，只算 UI 是 31/60；資料檔 0/14 是 UI（`gaps/g12-census.md`） | 2026-12-17 [同模型重標](experiments/g12-extraction-census.md)資料檔為 2/14 [0.018, 0.428]（探索性）。仍只回報，資料檔預設不掃 |
+| R23 | G12 的樣本不代表真實母體 | 中 | 中 | GitHub 關鍵字搜尋、不是隨機抽樣；有資料的 repo 星數中位數 7；每層 3 個等量分配；單一標註者，κ 0.988 是同一 session 重標；英文為主的商業產品可能被低估（`gaps/g12-census.md`） | 2026-12-17 [G12 第 11 節](experiments/g12-extraction-census.md)同模型重標，EXCL 非 UI 從 28/30 [0.779, 0.992] 降至 23/30 [0.577, 0.901]，不穩。單一模型家族，僅供內部參考。未另抽商業產品 |
 | R24 | 位移單位不一致，報出的位置錯 | 高 | 中 | tree-sitter 的欄位是 UTF-8 位元組，當成字元欄時每個漢字多算 2 欄；各工具共有四種以上的單位（`verify/engines-extraction.md` V5） | 統一換算；含漢字與 BMP 以外字元的測試 |
 | R25 | 自動修正破壞 ICU、placeholder、markup 或跳脫 | 中 | 高 | Vale 修正在 JSON 仍合法時破壞 ICU（V3）；formatjs verify 漏掉被刪的分支（V8）；PO 換行、`\u` 跳脫、字元參照會讓位元組層級的定位漏抓，joplin.po 有 2.5% 的漢字 msgstr 在兩個漢字之間換行（V13） | 預設只回報；解碼、位移對照、重新編碼後再替換；獨立的結構比對器（ADR 0008） |
 | R26 | 測試路徑的命名慣例沒有被涵蓋 | 中 | 中 | round 1 的測試路徑規則漏掉 `*.check.ts`、`scripts/check-*`、`*seed*`，這些檔案有 7,604 個字面值，占「模糊」組的 27.5%（`verify/engines-extraction.md`）；G12 的 `scripts/` 樣本 4 筆中 2 筆是 UI | 可設定的排除；scripts 與 seed 標低信心，不丟棄 |

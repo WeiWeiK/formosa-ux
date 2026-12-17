@@ -1,7 +1,7 @@
 # 擁有者的決定與待決事項
 
 - 狀態：D1、D2、D3、D4、D6、O4 已決定（2026-12-17）。O3 的推送允許清單已依 Phase 0 的實際做法定案。D5、D7、D8、D9 待決定；O1、O2 一部分已隨 ADR 定案，其餘待決定。
-- 證據日期：2026-12-16。決定日期：2026-12-17。
+- 證據日期：Phase 0 為 2026-12-16，Phase 1 為 2026-12-17。決定日期：2026-12-17。
 - 相關文件：[MVP 範圍](mvp.md)、[分階段計畫](roadmap.md)、[ADR 索引](../adr/README.md)、[授權分析](../research/licensing.md)、[風險清單](../research/risks.md)、[進度](../PROGRESS.md)。
 
 > 引用說明：文中的 `verify/…`、`experiments/…`、`gaps/…`、`dossiers/…`，以及專案需求文件 REQUIREMENTS，都是 Phase 0 工作筆記（未公開），不在本 repo。REQUIREMENTS 各節的摘要見 [requirements-summary.md](requirements-summary.md)。方括號內是 95% 信賴區間。
@@ -16,6 +16,8 @@
 - 「擁有者決定」是擁有者 2026-12-17 在 Phase 0 追蹤項目上的回覆。ADR 列了幾個方案、擁有者沒有逐一指定的地方，接受的是該 ADR 自己的建議（見 O4）。
 - 12 份 ADR 都在 2026-12-17 改為 Accepted。之後要改變已接受的決策，依 [ADR 索引](../adr/README.md)「新增、修改與取代」寫新的 ADR 取代舊的。
 - 待決定的項目，決定後記在本文件與 [PROGRESS.md](../PROGRESS.md)。如果決定會改變已接受的 ADR，同樣寫新的 ADR。
+
+Phase 1 的補充決定、提案與期限見第 13 節。合併前須先確認 JSON Schema 檔的授權。
 
 ## 2. 總表
 
@@ -59,13 +61,16 @@
 - 書面規範、規則與用語資料：CC BY 4.0。
 - 評估語料：只在 100% 原創時用 CC0 1.0，不能含第三方字串，也不能含樂詞網內容。
 - 第三方資料保留原授權。OGDL-Taiwan-1.0、Unicode-3.0、Apache-2.0 的全文，等真的收錄這類資料時才加進 `LICENSES/`。
-- 用 REUSE 3.3 管理：[`LICENSES/`](../../LICENSES/) 與 [`REUSE.toml`](../../REUSE.toml)。`LICENSES/` 只放有檔案使用的授權全文（REUSE 3.3 的規定），現在只有 CC BY 4.0；MIT 與 CC0 1.0 的全文，等第一個這類檔案加入時再放。
+- 用 REUSE 3.3 管理：[`LICENSES/`](../../LICENSES/) 與 [`REUSE.toml`](../../REUSE.toml)。`LICENSES/` 只放有檔案使用的授權全文（REUSE 3.3 的規定），目前有 CC BY 4.0 與 MIT。第一份 CC0 原創語料加入時才放 CC0 1.0 全文。
 
 **現在 `REUSE.toml` 的對應**
 
 | 路徑 | 授權 |
 |---|---|
 | `docs/**`、`README.md`、`AGENTS.md` | CC-BY-4.0 |
+| `tools/**` | MIT |
+| `schemas/*.schema.json` | MIT（暫定） |
+| `schemas/examples/**`、`data/profiles/**` | CC-BY-4.0 |
 | `LICENSE` | 不另外標示。它就是 MIT 全文；REUSE 3.3 不檢查根目錄的 `LICENSE`。若 `reuse lint` 對它報錯，改標為 MIT |
 
 - 每個標示的著作權行都是「2026 LambertWayne Tech Ltd.」，與根目錄的 `LICENSE` 相同。
@@ -74,8 +79,8 @@
 
 **還沒決定的細節**
 
-- 下列邊界情形，等第一個這類檔案加入時再決定，結果記在 ADR 0012：
-  - JSON Schema 檔；
+- 以下邊界情形的決定記在 ADR 0012。除已加入的 JSON Schema 外，其餘在首次加入時決定。
+  - JSON Schema 檔暫標 MIT，合併前須確認（第 13 節）；
   - 規則 ID 清單；
   - 由規則資料產生的匯出檔（Vale、Weblate、Crowdin）；
   - 同時出現在書面規範與評估語料中的例句。
@@ -133,7 +138,7 @@
 - 「正式」是一種慣例。文件不稱它為「臺灣標準」，也不把它寫成 Formosa 對正確寫法的主張。
 - 專案可以換 profile。用「你」或省略主詞的一側，仍保留為 profile。
 - 另外五個開關的預設值現在不選：「！」、「之」、確認框標題用問句、中英之間空格、「繼續／開始使用」這類泛用按鈕。Phase 2 寫 profile 資料時，附證據提出。
-- 之後要做、現在不做：重標 held-out 中依 profile 而定的 40 題與受影響的正確題，再用模型標籤重算 E1 與 UIMC 的比較。結果只供內部使用（D3）。其中中英間距的 18 題與 UIMC 標記的 16 題問句標題，要等 Phase 2 提出對應開關的預設值（ADR 0010）。
+- 2026-12-17 已依 `formal` 重標並重算 E1 與 UIMC 的比較。兩份標籤均有偏離，處理方式見第 13 節。待定開關在 Phase 2 決定後另寫 prereg 重算。
 
 **原本擋住**：什麼算 clean；所有誤報率；profile 題與受影響 clean 題的重標；Phase 2 的 profile 資料；UIMC 比較的解讀。決定之後，預設 profile 下的稱謂、「請」、冒號三項有了判斷依據。其他五項要等 Phase 2；UIMC 比較的差距主要來自確認框問句標題，這個開關也在其中。
 
@@ -171,7 +176,7 @@
 - 不做公開的品質宣稱。README、發布說明與套件 metadata 都不把精確率、召回率或誤報率當成產品品質宣稱。
 - Phase 0 的數字，以及日後只用單一模型家族標籤得到的數字，都只當內部參考。這些數字出現在摘要裡時，要標明是內部參考。
 - 上面「工作內容」的兩件事都不規劃：500 則以上由母語人士撰寫的 held-out，以及由母語人士重標既有材料。上面「母語標註會改變什麼」列的確認也就不會做。
-- Phase 1 的評估計畫改成內部開發集的計畫，用在迴歸測試與規則開發。母語 benchmark 移到之後、沒有排程的項目；有預算時才重新開啟。
+- Phase 1 的[內部開發集計畫](internal-eval-plan.md)已凍結，用在迴歸測試與規則開發。母語 benchmark 移到之後、沒有排程的項目；有預算時才重新開啟。
 - 已公開的研究數字保留。它們是附帶限制說明的量測，但不改寫成產品宣稱。
 
 **原本擋住**：公開品質宣稱；ADR 0011；Phase 5 的公開 benchmark；E1、E2 判定的確認；D2 決定後的重標。決定之後：ADR 0011 連同本項的後果一起接受；Phase 5 的公開 benchmark 沒有排程；D2 之後的重標改用模型標籤，只供內部使用。
@@ -257,7 +262,7 @@
 這次沒有決定的：
 
 - 第一個發布通路（PyPI、npm、單一執行檔或只放原始碼），以及 ADR 0004 的發布原則與套件名稱：仍是提案，跟 D7 一起決定。
-- 閘門的具體數字：由擁有者在 Phase 1 確認（ADR 0004）。
+- [編譯核心閘門](compiled-core-gate.md)的門檻已提出，待擁有者確認（ADR 0004）。
 
 參考引擎要用標準函式庫以外的套件（例如擷取用的 parser）時，依 ADR 0004 另開 ADR，記錄授權與離線取得方式。
 
@@ -334,7 +339,7 @@
 
 - 差異化說法：照 [ADR 0001](../adr/0001-positioning-and-scope.md)。其中第 5 項（由母語人士標註、授權開放的評估）要有母語標註；D3 選了 (c)，這一項現在不成立。
 - 先做引擎：照 [ADR 0009](../adr/0009-integration-order-and-ci-gate.md)。先做 CLI 與 JSON 報告；skill 排在 AGENTS.md 片段與 CI 格式之後，只當建議性的整合。
-- 尚未決定：缺資訊規則進不進 MVP。[ADR 0006](../adr/0006-context-and-role-model.md) 只定了做法：情境事實已宣告才執行，先做 Phase 1 的情境事實試行。進不進 MVP，看試行結果，再由擁有者決定。
+- 尚未決定：缺資訊規則進不進 MVP。[ADR 0006](../adr/0006-context-and-role-model.md) 只定了做法：情境事實已宣告才執行，推出的事實只當建議。[CF1](../research/experiments/cf1-context-facts-trial.md) 的 `destructive`、`reversible`、`cascade` 都要人工宣告。建議延後到 MVP 之後。試行只用單一模型家族的標籤，結果只供內部參考。
 - 尚未決定：CI 原生格式放在 MVP 還是 Phase 4。ADR 0009 只定了順序；[mvp.md](mvp.md) 第 4.2 節提議放在 Phase 4。
 
 ### O3 推送允許清單與線上測試 repo（`verify/critic.md` §9 第 11 項）
@@ -350,3 +355,24 @@
 
 - ADR 列了幾個方案、擁有者沒有逐一指定的地方，接受的是該 ADR 自己的建議。
 - 之後要改，依 [ADR 索引](../adr/README.md)：寫新的 ADR 取代舊的。
+
+## 13. Phase 1 補記（2026-12-17）
+
+### 已決定
+
+- 擁有者同意開始 Phase 1。[E1 第 11 節](../research/experiments/e1-ui-role-rules.md)的兩次標註都依工作指示讀回自己的輸出，觸發 prereg 第 4.2 節的作廢規則。擁有者事後決定保留兩份標籤，結果只供內部參考。偏離記在[凍結紀錄](internal-eval-plan-freeze.md)第 3 節。
+- 依擁有者決定，[G12 與 V11](../research/experiments/g12-extraction-census.md) 已做同模型盲重標，只量重測一致度。擁有者另同意可考慮跨模型重標。尚未執行，須先取得計畫修訂的核准、記錄日期並另寫 prereg，結果分開報告。D4 其餘限制不變。
+- 以上標籤均來自單一模型家族，沒有母語人工標註，數字只供內部參考。
+
+### 待擁有者確認
+
+| 時點 | 問題與建議 |
+|---|---|
+| 合併前 | JSON Schema 檔沿用暫標的 MIT，還是改用 CC BY 4.0？建議採 MIT，方便連同驗證工具散布。決定後補記在 [ADR 0012](../adr/0012-licensing.md)，同步更新 REUSE 標示。 |
+| Phase 1 | O2 建議缺資訊規則延後，CI 原生格式放 Phase 4。是否另找團隊試填事實須先獲准對外聯絡。CF1 的技術棧重疊依 prereg 保留，若要另抽樣須重新登錄。再次試行前，建議把未顯示字串的判準寫入指南（CF1 第 9 節 G4）。 |
+| Phase 1 | [編譯核心閘門](compiled-core-gate.md)的 G-1 到 G-17 是否採用？是否進行 G15 訪談或問卷？未取得直接回饋時，建議安裝阻力列為無法判定。 |
+| Phase 2 寫資料前 | O1 的樂詞網臺灣欄地位、正式規則 ID 是否從進入預設分支起不重用、error 證據門檻、事實表範圍與 ADR 0002 的試寫結果，見 [Schema v0](schemas-v0.md) 第 13、14.7 節。 |
+| Phase 3 前與實作時 | AC-08 是否容許未經佐證的系統行為宣稱只報 info？T3 是否最高到 warning？另見 Schema v0 的 `--changed`、推出值呈現、無操作時的輸出等問題。 |
+| 接受外部貢獻前 | 建議 DCO 1.1 加 CC0 原創聲明。請決定另寫 ADR 或補記在 ADR 0012，並確認開放時機與聯絡人。[治理清單](governance.md)第 5 節另列安全回報、版本號、名稱與相容政策的時點。 |
+
+D5、D7、D8、D9 與 O3 的線上測試 repo 仍依第 2 節處理。

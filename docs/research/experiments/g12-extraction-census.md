@@ -356,7 +356,7 @@ round 1 的擷取計畫建立在 10 個 JS／TS 方便樣本上，得出「只�
 | 項目 | 內容 |
 |---|---|
 | 量測日期 | 2026-12-17（UTC） |
-| 依據 | 擁有者 2026-12-17 的決定；[內部評估計畫](../../planning/internal-eval-plan.md)第 8.3 節（版本 1，SHA-256 `daa4652a…`，沒有修訂） |
+| 依據 | 擁有者 2026-12-17 的決定；[內部評估計畫](../../planning/internal-eval-plan.md)第 8.3 節（版本 1，SHA-256 `daa4652a…`，量測時尚無修訂） |
 | 預先登錄 | Phase 1 工作筆記（未公開）`p7-g12-repass/prereg.md`（SHA-256 `ea7c95d7…`）。它與指南、盲測表、評分程式、定義檔等共 31 個檔案的雜湊，記在 `p7-g12-repass/prereg.sha256`（`0b0cc3ae…`），凍結於 2026-12-17T05:19:59Z，早於標註與計分 |
 | 判定 | G12：R5 沒有翻轉，仍是「建議」；EXCL 組的 P(UI∪CONTENT) 與 P(NONUI) 標「不穩」，其餘 7 個比例沒有翻轉。V11：寬鬆與嚴格精確度都沒有翻轉，P2（寬鬆）仍是 CORRECTED；次要檢查中，以嚴格精確度算的 P2 由 CORRECTED 翻成 CONFIRMED，標「不穩」（次要） |
 | 證據 | Phase 1 工作筆記（未公開）：`p7-g12-repass/out/score_repass.txt`、`p7-g12-repass/run_log.md`、`p7-g12-repass/deviations.md`、`p7-g12-repass/grep_review.txt` |
@@ -492,7 +492,7 @@ prereg 事先記下的 D1 到 D9 照舊，例如：Phase 0 的第二次標註只
 
 | 項目 | 位置與雜湊 |
 |---|---|
-| 計畫 | [internal-eval-plan.md](../../planning/internal-eval-plan.md) 版本 1，SHA-256 `daa4652afbafa12041bbd335be5beeb0a21daae39d72c523aa9924be16dcc8b8`，2026-12-17T04:42:39Z 凍結，沒有修訂；凍結紀錄見 [internal-eval-plan-freeze.md](../../planning/internal-eval-plan-freeze.md) |
+| 計畫 | [internal-eval-plan.md](../../planning/internal-eval-plan.md) 版本 1，SHA-256 `daa4652afbafa12041bbd335be5beeb0a21daae39d72c523aa9924be16dcc8b8`，2026-12-17T04:42:39Z 凍結，量測時尚無修訂；凍結紀錄見 [internal-eval-plan-freeze.md](../../planning/internal-eval-plan-freeze.md) |
 | prereg | `p7-g12-repass/prereg.md`（`ea7c95d7…`）；凍結清單 `p7-g12-repass/prereg.sha256`（`0b0cc3ae…`） |
 | 指南與盲測表 | `p7-g12-repass/blind/`：G12 指南 v1 `26317b34…`、表 `06dd271d…`；V11 指南 v1 `f03888bc…`、表 `0b3cd7fd…`；完整雜湊見 `p7-g12-repass/prereg.md` 3.1 |
 | 標籤 | `p7-g12-repass/labels/g12_repass.tsv`（`82c0f0bc…`）、`p7-g12-repass/labels/v11_repass.tsv`（`2a125ab0…`） |

@@ -1,8 +1,8 @@
 # 研究文件索引
 
-狀態：Phase 0 研究完成，尚未有可用程式。證據日期：2026-12-16。2026-12-17 依擁有者的決定更新。
+狀態：Phase 0 研究與 Phase 1 試行已完成。證據日期分別為 2026-12-16、2026-12-17。
 
-這個資料夾放 Phase 0（研究與現況分析）的產出。架構方向寫在 ADR，2026-12-17 已全部 Accepted；擁有者的決定與仍待決的事項見 [decisions-needed.md](../planning/decisions-needed.md)。
+這個資料夾放 Phase 0 的研究與 Phase 1 的實驗紀錄。架構方向寫在 ADR，2026-12-17 已全部 Accepted；擁有者的決定與仍待決的事項見 [decisions-needed.md](../planning/decisions-needed.md)。
 
 `docs/` 下的文件（包括本資料夾）以 CC BY 4.0 授權，標示在 `REUSE.toml`；文件中附出處的簡短引文仍屬原權利人，依原權利人的條件使用。
 
@@ -17,6 +17,14 @@
 | 功能缺口分析 | [gap-analysis.md](gap-analysis.md) | 既有工具的介面層計分、站得住的差異化、Formosa 原型自己的缺口 |
 | 潛在風險 | [risks.md](risks.md) | 風險登錄 |
 | 尚未確認的假設 | [assumptions.md](assumptions.md) | 假設登錄：已驗證、被推翻、未驗證，附證據 |
+
+## Phase 1 試行與重標
+
+標籤都來自同一模型家族，沒有母語人工標註，數字只供內部參考。
+
+- [E1 第 11 節](experiments/e1-ui-role-rules.md)記錄 `formal` 重算、標註偏離與擁有者保留兩份標籤的決定。
+- [CF1](experiments/cf1-context-facts-trial.md) 檢查能否從程式碼推出情境事實，建議缺資訊規則延後。
+- [G12 第 11 節](experiments/g12-extraction-census.md)記錄 G12 與 V11 的同模型盲重標。EXCL 的非 UI 比例不穩。
 
 ## 其他相關文件
 
@@ -46,7 +54,7 @@
   - REPORTED：只有作者、廠商或二手的說法，沒有獨立重現。
   - UNKNOWN：無法取得或無法確認（例如要登入、頁面回 403、要瀏覽器才能查）。
 - **查核判定**（round 2）：CONFIRMED（重現成立）、CORRECTED（大意成立，但數字或細節要改）、REFUTED（不成立）、UNVERIFIABLE（拿不到一手資料）。
-- **比例。** 一律寫出分母，例如 68/141 = 0.482。方括號是 exact Clopper-Pearson 95% 信賴區間；單尾的上界會另外註明。
+- **比例。** 一律寫出分母，例如 68/141 = 0.482。除非另有說明，方括號是 exact Clopper-Pearson 95% 信賴區間；單尾的上界會另外註明。
 - **預先登錄。** 實驗與補查在量測前寫下門檻與判讀規則，並記錄 sha256。事後加做的分析標「事後」，不改變判定。
 - **輪次優先。** 同一件事有多輪結果時，以較晚的一輪為準：round 3 > round 2 > round 1。被更正的 round-1 數字不再使用；目前採用的值列在 [phase-0-report.md](phase-0-report.md) 2.4 節。
 - **標註者。** 目前所有標籤都出自同一個模型家族（Claude；部分測試題的措辭由 codex 產生，再由 Claude 審過）。文中的 κ 是同一家族的重測一致性，不是標註者之間的一致性。沒有任何臺灣母語人士參與標註。
@@ -56,7 +64,9 @@
 
 ## 工作筆記（未公開）
 
-本資料夾引用的證據來自 Phase 0 工作筆記（未公開），以檔名引用，例如 `verify/licences.md`、`gaps/g11-competitors.md`。檔案清單見 [phase-0-report.md](phase-0-report.md) 附錄。
+Phase 1 的三項實驗另有未公開的預先登錄、標籤、掃描與計分紀錄，檔名見各實驗的重現段落。
+
+Phase 0 的證據來自 Phase 0 工作筆記（未公開），以檔名引用，例如 `verify/licences.md`、`gaps/g11-competitors.md`。檔案清單見 [phase-0-report.md](phase-0-report.md) 附錄。
 
 工作筆記包括：9 份 round-1 研究 dossier 與 469 筆來源登錄、round-2 查核報告與實驗紀錄、round-3 補查報告、360 題 held-out、自寫腳本，以及釘選版本的第三方 repo 與網頁副本。
 
