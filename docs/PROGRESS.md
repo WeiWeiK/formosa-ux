@@ -2,7 +2,7 @@
 
 - 最後更新：2026-12-17
 - 目前狀態：Phase 1 設計與試行已完成，[路線圖](planning/roadmap.md)第 4 節的 5/5 項閘門條件已達成。已有開發用的 Schema 驗證工具，還沒有產品文字檢查器。
-- 下一步：請擁有者決定 O1、O2 與其他提案，見[待決事項](planning/decisions-needed.md)第 13 節。Phase 2 第 1 步進行中：首批原型與 `first_check_only` 提案（Schema 0.2.0，[ADR 0013](adr/0013-first-check-only-and-rule-suppression.md) Proposed）待擁有者審查。
+- 下一步：請擁有者決定 O1、O2 與其他提案，見[待決事項](planning/decisions-needed.md)第 13 節。Phase 2 第 1 步進行中：首批原型與 `first_check_only` 提案（Schema 0.2.0，[ADR 0013](adr/0013-first-check-only-and-rule-suppression.md) 2026-12-17 Accepted）待合併。
 
 > 引用說明：文中的 `verify/…`、`experiments/…`、`gaps/…`、`dossiers/…`、`spikes/…`，以及專案需求文件 REQUIREMENTS，都是 Phase 0 工作筆記（未公開），不在本 repo。REQUIREMENTS 各節的摘要見 [requirements-summary.md](planning/requirements-summary.md)。方括號內是 95% 信賴區間。
 
@@ -186,4 +186,4 @@ Phase 0 做了三輪研究，再做一次綜合，把結論寫進本 repo 的 `d
 - 2026-12-17：記錄擁有者的決定（D1、D2、D3、D4、D6、O4，以及 O3 的 Phase 0 部分）。12 份 ADR 改為 Accepted；新增 `LICENSES/` 與 `REUSE.toml`；README、AGENTS.md、規劃文件（含 [decisions-needed.md](planning/decisions-needed.md)）與研究文件跟著更新。
 - 2026-12-17：整合 Phase 1。核對凍結計畫與 CF1，記錄 E1 的事後例外及 G12 重標的限制，更新閘門、待決事項與文件地圖。
 - 2026-12-17：擁有者確認 JSON Schema 檔採 MIT。已補記 [ADR 0012](adr/0012-licensing.md)，更新授權對照與待決事項。Schema 範例與 profile 資料仍採 CC BY 4.0。
-- 2026-12-17：Phase 2 第 1 步。四個 Schema 升為 0.2.0，規則資料加選填的 `first_check_only`；新增 ADR 0013（Proposed）與原創範例（`FUX-DEMO-*`，含標籤冒號原型）。沒有量測，沒有引擎。
+- 2026-12-17：Phase 2 第 1 步。四個 Schema 升為 0.2.0，規則資料加選填的 `first_check_only`；新增 ADR 0013（同日由擁有者改為 Accepted）與原創範例（`FUX-DEMO-*`，含標籤冒號原型）。沒有量測，沒有引擎。

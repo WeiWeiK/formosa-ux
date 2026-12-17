@@ -1,6 +1,6 @@
 # Schema v0：報告、規則資料、profile 與情境事實
 
-- 版本：Schema 0.2.0（0.1.0 於 2026-12-17 撰寫；0.2.0 加入規則資料的 `first_check_only`，提案見 [ADR 0013](../adr/0013-first-check-only-and-rule-suppression.md)）。
+- 版本：Schema 0.2.0（0.1.0 於 2026-12-17 撰寫；0.2.0 加入規則資料的 `first_check_only`，見 [ADR 0013](../adr/0013-first-check-only-and-rule-suppression.md)）。
 - 狀態：提案。擁有者已確認四份 JSON Schema 檔採 MIT（第 11 節）。
 - 依據：ADR 0002–0012（對照見第 6.1 節）；[mvp.md](mvp.md) 第 5 節的驗收條件與第 6 節的資料模型草圖；[roadmap.md](roadmap.md) 第 4 節第 7 項；[decisions-needed.md](decisions-needed.md) 的 D1–D4。
 - 相關文件：[內部評估計畫](internal-eval-plan.md)、[開源治理](governance.md)、[編譯核心的閘門](compiled-core-gate.md)、[ADR 索引](../adr/README.md)。
@@ -218,18 +218,20 @@ ADR 0002 的緩解做法是 Phase 1 先用 S1 的 39 條規則與 ADR 0006 的�
 - S1 的其他欄位都有對應：`can_autofix` 改成 `fix_class`；`when_role_unknown` 的 `apply` 對應 `run`；`needs_context` 中規則執行前必須有的事實放 `needs_facts`，只用來擴大搜尋範圍的（例如同畫面的其他文字）放 `params`。
 - 依事實決定要不要執行：9 條用 `when`，2 條用 `unless`。事實要有才執行的，寫進 `needs_facts`；事實沒有宣告才回報的，用 `when_facts_missing`（上表）；依事實的值判斷的（等於某值、為真），以及「其中一個成立就執行」的條件（3 條），v0 放在 `detection.params`，schema 檢查不到其中的事實名稱。`needs_facts` 的意思是「全部都要宣告」，所以「其中一個成立」的條件，事實不列進 `needs_facts`；引擎把沒有宣告的事實當成條件不成立。
 - v0 寫不出來的行為：
-  - `first_check_only`（3 條）：S1 遇到不通過的檢查項就停，只回報那一項。拆成獨立規則後，同一個字串可能多出幾筆發現。Phase 2 提案用頂層的 `first_check_only` 表達（第 4.7 節）。
+  - `first_check_only`（3 條）：S1 遇到不通過的檢查項就停，只回報那一項。拆成獨立規則後，同一個字串可能多出幾筆發現。Phase 2 用頂層的 `first_check_only` 表達（第 4.7 節）。
   - 層：PUNC-001、PUNC-002 與 CONS-001 不屬於特定角色，v0 暫放 `role` 層，`roles` 寫 `all` 或 `ui`（S1 的寫法）。PUNC-001 在 S1 可以自動修正；v0 的 `safe_autofix` 只限字元層與兩個排版開關，所以它最多到 `suggest`，直到標點寬度做成開關（第 13 節第 4 項）。
 - 嚴重度：S1 有 3 條在字元層以外用 error（CONF-002，以及 CONF-003、EMPTY-001 的部分檢查項）。它們沒有第 4.4 節的量測，在 v0 最高到 warning。這是 ADR 0005 與評估計畫的規定，不是格式放不進去。
 - 結論：ADR 0002 的這個重新檢討條件沒有觸發。S1 的 `detection.type` 有 7 種值：6 種偵測方式都在 v0 的 `detection.type` 中，`checks` 拆開後也放得進去。放不進去的規則只有刪節號開關，原因是它不在 ADR 0010 的 8 個開關內；這是開關範圍的問題，加一個開關就放得進去。`first_check_only` 是規則之間的行為，與事實條件的寫法一起留到 Phase 2（上面兩項）。這個讀法請擁有者確認（第 13 節）。
 
-### 4.7 `first_check_only`（提案，ADR 0013）
+### 4.7 `first_check_only`（ADR 0013，2026-12-17 Accepted）
 
 - 選填。陣列，每一項是一組規則 ID：至少兩條、組內不重複，依優先順序排列。
-- 對同一個字串，組內第一條有發現的規則保留它的全部發現；組內排在後面的規則在這個字串上的發現不輸出。沒有執行的規則（開關 pending 或 `none`、角色 `skip`、事實未宣告而 `skip`）不算有發現。
+- 對同一個字串，組內第一條有發現的規則保留它的全部發現；組內排在後面的規則在這個字串上的發現不輸出。沒有執行的規則（開關 pending 或 `none`、角色 `skip`、事實未宣告而 `skip`）不算有發現；`report_unverified` 的 info 發現照常輸出，但也不算有發現，不抑制後面的規則。
 - 作用範圍是一個字串，不跨字串、不跨檔案；抑制在 profile 合併、角色與事實判斷之後做。省略時各規則獨立，與 0.1.0 相同。
-- 載入端檢查：組內 ID 存在於 `rules`；同一條規則不出現在兩個組（第 12 節）。
-- 會改變既有結果的情況、嚴重度順序等待決事項，見 ADR 0013。
+- Schema 檢查：陣列、每組至少兩個 ID、組內不重複、ID 格式。
+- 載入端檢查（要讀其他規則，JSON Schema 表達不了）：組內 ID 存在於 `rules`；同一條規則不出現在兩個組；組內後面規則的 `severity` 不得高於前面的，違反時拒絕載入（第 12 節）。
+- 報告不記錄被抑制的發現，報告格式不變。量測以抑制後的輸出為準，prereg 寫明當時的規則組。
+- 會改變既有結果的情況見 ADR 0013。
 - 範例：合格 `first-check-only.json`；不合格 `first-check-boolean.json`、`first-check-singleton.json`、`first-check-duplicate.json`、`first-check-bad-id.json`。
 
 ## 5. profile
@@ -509,7 +511,7 @@ ADR 0004 規定只用標準函式庫，所以不用 `jsonschema` 套件，自己
   - `path` 經過符號連結解析後仍在 repo 內；讀取報告的程式照第 8 節解析 `path`。
 - 規則資料：
   - 規則 ID 不重複。
-  - `first_check_only` 的 ID 存在於 `rules`，同一條規則不出現在兩個組（第 4.7 節）。
+  - `first_check_only` 的 ID 存在於 `rules`，同一條規則不出現在兩個組，組內後面規則的 `severity` 不高於前面的（第 4.7 節）。
   - `ci95` 與依 `false_positives`、`opportunities` 算出的 Clopper–Pearson 區間相符；單尾上界另外重算（評估計畫第 10 節）。
   - `positives`、`true_positives` 都有值時，`true_positives` 加 `false_positives` 不超過 `positives`。
   - `measured_on`、`decided_on` 是真的日期。schema 的 `pattern` 擋得掉 13 月或 32 日，擋不掉 2 月 30 日這類日期。
@@ -535,7 +537,7 @@ ADR 0004 規定只用標準函式庫，所以不用 `jsonschema` 套件，自己
 | 8 | rule ID 從什麼時候起不重用（governance.md 第 5 節第 7 項） | 照 governance.md 的建議 | Phase 2 寫規則資料之前 |
 | 9 | 指紋的計算方式（mvp.md 第 6.8 節） | 做 baseline 時決定；v0 先允許 null | 做 baseline 時 |
 | 10 | `evidence` 要不要加入 ADR 0011 第 10 點的其他欄位（語料的授權類別、規則版本、模型 ID） | v0 先放在研究文件，由 `corpus_id` 對到 | 第一條規則升為 error 之前 |
-| 11 | 用 S1 的 39 條規則試寫的結果，是否觸發 ADR 0002「試寫時有放不進去的類型」這個重新檢討條件（第 4.6 節） | 沒有觸發：放不進去的只有刪節號開關，原因是開關範圍；`first_check_only` 與事實條件留到 Phase 2。Phase 2 提案：`first_check_only` 以選填欄位放進 0.2.0，不重審 ADR 0002（ADR 0013） | Phase 2 寫規則資料之前 |
+| 11 | 用 S1 的 39 條規則試寫的結果，是否觸發 ADR 0002「試寫時有放不進去的類型」這個重新檢討條件（第 4.6 節） | 沒有觸發：放不進去的只有刪節號開關，原因是開關範圍；`first_check_only` 與事實條件留到 Phase 2。2026-12-17 決定：`first_check_only` 以選填欄位放進 0.2.0，不重審 ADR 0002（ADR 0013） | Phase 2 寫規則資料之前 |
 
 ## 14. 情境事實宣告
 

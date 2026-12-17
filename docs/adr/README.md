@@ -37,7 +37,7 @@
 | [0010](0010-style-profiles-and-default.md) | 風格 profile 與預設值 | Accepted（2026-12-17） | D2：方案 B，具名預設 `formal`（正式） | 其他五個開關的預設值（Phase 2 附證據提出） |
 | [0011](0011-evaluation-and-benchmark-governance.md) | 評估與 benchmark 治理 | Accepted（2026-12-17） | 照提案（O4），方案 C，依 D3、D4 修改 | codex 題目（D5）；內部影子語料（D9） |
 | [0012](0012-licensing.md) | 授權方案；名稱與商標 | Accepted（2026-12-17） | D1：方案 C，JSON Schema 檔採 MIT | 其餘三種授權邊界情形（第一個這類檔案入庫時決定）；貢獻者條款；發布前的商標查詢（D7） |
-| [0013](0013-first-check-only-and-rule-suppression.md) | first_check_only 與跨規則抑制 | Proposed（2026-12-17） | — | Q1–Q6（見 ADR） |
+| [0013](0013-first-check-only-and-rule-suppression.md) | first_check_only 與跨規則抑制 | Accepted（2026-12-17） | 方案 B；Q1–Q6 照建議 | 無 |
 
 2026-12-17 之前，0004（D6）、0010（D2）、0011（D3、D4、D5、D9）、0012（D1、D7）標為 Proposed — needs owner decision，因為它們的主要決定就是 D1–D9 之一；其他 ADR 是 Proposed。上表最後一欄是接受之後仍待決定的事項，它們不改變各 ADR 的 Accepted 狀態。D、O 編號見 [decisions-needed.md](../planning/decisions-needed.md)。
 

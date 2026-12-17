@@ -84,7 +84,7 @@
    - 教育部標點符號手冊是 CC BY-NC-ND 2.5 TW，只能寫章節名稱與連結。WCAG 只引用成功準則編號（`verify/licences.md`）。
    - 可用 n-gram 重疊檢查確認沒有照抄（round 1 假設，未測）。
 2. 結構化規則：每條規則都有 ID、理由、來源、正例、反例、邊界案例、測試（[mvp.md](mvp.md) 第 6.1 節）。
-   - 2026-12-17：第 1 步以原創範例試寫，S1 的 `first_check_only` 以選填欄位提案（Schema 0.2.0，[ADR 0013](../adr/0013-first-check-only-and-rule-suppression.md) Proposed）。
+   - 2026-12-17：第 1 步以原創範例試寫，S1 的 `first_check_only` 以選填欄位提案（Schema 0.2.0，[ADR 0013](../adr/0013-first-check-only-and-rule-suppression.md) Accepted）。
 3. 字元層：R1、S2′、R3，附 Unihan 版本、雜湊與排除理由（ADR 0005）。
 4. 詞彙層：
    - 只出 warning／info。先做有英文原文的詞義規則與臺灣詞界保護。
