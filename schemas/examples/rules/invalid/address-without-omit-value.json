@@ -1,0 +1,171 @@
+{
+  "schema_version": "0.2.0",
+  "rule_data_version": "0.1.0",
+  "rules": [
+    {
+      "id": "FUX-DEMO-017",
+      "title": "使用者稱謂",
+      "description": "首批草稿，暫編 ID。依 profile 的 address 開關檢查稱呼使用者的代名詞。formal 的值是「您」（ADR 0010，D2）。",
+      "rationale": "你／您在產品之間分成兩邊，G16 #15 列為 CONTESTED，所以做成開關，不寫死在共同核心（ADR 0010）。換代名詞可能連帶要調整句子，不屬於排版修正，所以只給建議（ADR 0008）。ADR 0010 的護欄要求排除「迷你」這類複合詞。",
+      "message": "稱謂與 profile 的設定不同。",
+      "layer": "profile",
+      "category": "address",
+      "severity": "warning",
+      "roles": null,
+      "when_role_unknown": null,
+      "min_role_source": null,
+      "detection": {
+        "type": "profile",
+        "params": {
+          "exclude_compounds": [
+            "迷你"
+          ]
+        }
+      },
+      "needs_facts": [],
+      "exceptions": [
+        {
+          "description": "「迷你」這類含「你」字的複合詞不報（ADR 0010 護欄）。"
+        },
+        {
+          "description": "使用者產生的內容與程式碼不檢查。"
+        }
+      ],
+      "examples": [
+        {
+          "kind": "positive",
+          "expect": "flag",
+          "severity": "warning",
+          "text": "你的訂單已送出",
+          "profile": {
+            "address": "您"
+          }
+        },
+        {
+          "kind": "positive",
+          "expect": "flag",
+          "text": "您的訂單已送出",
+          "profile": {
+            "address": "你"
+          }
+        },
+        {
+          "kind": "negative",
+          "expect": "pass",
+          "text": "您的訂單已送出",
+          "profile": {
+            "address": "您"
+          }
+        },
+        {
+          "kind": "negative",
+          "expect": "pass",
+          "text": "你的訂單已送出",
+          "profile": {
+            "address": "你"
+          }
+        },
+        {
+          "kind": "boundary",
+          "expect": "pass",
+          "text": "迷你播放器",
+          "profile": {
+            "address": "您"
+          },
+          "note": "複合詞中的「你」不是代名詞。"
+        },
+        {
+          "kind": "boundary",
+          "expect": "pass",
+          "text": "訂單已送出",
+          "profile": {
+            "address": "您"
+          },
+          "note": "沒有代名詞不視為問題，本規則不要求一定要有稱謂。"
+        },
+        {
+          "kind": "boundary",
+          "expect": "flag",
+          "text": "您的訂單已送出",
+          "profile": {
+            "address": "omit"
+          },
+          "note": "omit 表示省略主詞，明寫的代名詞都會標記。"
+        },
+        {
+          "kind": "boundary",
+          "expect": "pass",
+          "text": "你的訂單已送出",
+          "note": "沒有設定 address 時，規則不執行。"
+        }
+      ],
+      "sources": [
+        {
+          "id": "microsoft-zh-tw-styleguide"
+        },
+        {
+          "id": "chromium-zh-tw-xtb"
+        }
+      ],
+      "fix_class": "suggest",
+      "profile": {
+        "switch": "address",
+        "values": {
+          "您": {
+            "action": "check",
+            "message": "依專案設定，稱呼使用者請用「您」。",
+            "params": {
+              "flag": [
+                "你"
+              ]
+            },
+            "sources": [
+              {
+                "id": "microsoft-zh-tw-styleguide"
+              },
+              {
+                "id": "firefox-l10n-zh-tw"
+              },
+              {
+                "id": "vscode-loc-zh-hant"
+              },
+              {
+                "id": "gnome-zh-tw-po"
+              },
+              {
+                "id": "corpus-mastodon"
+              },
+              {
+                "id": "corpus-element"
+              }
+            ]
+          },
+          "你": {
+            "action": "check",
+            "message": "依專案設定，稱呼使用者請用「你」。",
+            "params": {
+              "flag": [
+                "您"
+              ]
+            },
+            "sources": [
+              {
+                "id": "chromium-zh-tw-xtb"
+              },
+              {
+                "id": "aosp-zh-rtw-strings"
+              },
+              {
+                "id": "corpus-wordpress"
+              },
+              {
+                "id": "corpus-signal"
+              }
+            ]
+          }
+        }
+      },
+      "since": "0.1.0"
+    }
+  ]
+}

@@ -1,0 +1,1266 @@
+{
+  "schema_version": "0.2.0",
+  "rule_data_version": "0.1.0",
+  "first_check_only": [
+    [
+      "FUX-CHAR-001",
+      "FUX-CHAR-002"
+    ],
+    [
+      "FUX-PROF-003",
+      "FUX-PROF-004"
+    ]
+  ],
+  "rules": [
+    {
+      "id": "FUX-CHAR-001",
+      "title": "簡體專用字",
+      "description": "首批規則。字串中有只見於簡體中文的字（F-min R1，ADR 0005 第 1 點）。字集資料（Unihan 版本、雜湊、排除理由）另行準備，本規則只定行為。",
+      "rationale": "這類字在臺灣的介面文字中沒有正確用法。ADR 0005 把字元層列為唯一可以是 error 的用語層；R1 在可散布語料 P5 上 2 次命中、0 誤報（分母小，只當內部參考）。對應的正體字只有一個時可以機械替換；有兩個以上時要由人選（ADR 0008）。",
+      "message": "這個字只見於簡體中文，臺灣的介面文字不用。請改用對應的正體字。",
+      "layer": "character",
+      "category": "charset",
+      "severity": "error",
+      "roles": null,
+      "when_role_unknown": null,
+      "min_role_source": null,
+      "detection": {
+        "type": "charset",
+        "params": {
+          "charset": "fmin-r1"
+        }
+      },
+      "needs_facts": [],
+      "exceptions": [
+        {
+          "description": "對應的正體字有兩個以上時（例如「复」可對應「復」或「複」），發現只給建議，不自動替換。"
+        }
+      ],
+      "examples": [
+        {
+          "kind": "positive",
+          "expect": "flag",
+          "severity": "error",
+          "text": "无法連線到伺服器"
+        },
+        {
+          "kind": "positive",
+          "expect": "flag",
+          "text": "已复制到剪貼簿",
+          "note": "對應的正體字不只一個，修正類別為 suggest。"
+        },
+        {
+          "kind": "negative",
+          "expect": "pass",
+          "text": "無法連線到伺服器"
+        },
+        {
+          "kind": "negative",
+          "expect": "pass",
+          "text": "已複製到剪貼簿"
+        },
+        {
+          "kind": "boundary",
+          "expect": "pass",
+          "text": "干擾訊號過強",
+          "note": "「干」在臺灣的正體中文中本來就有用法，不在 R1 內。"
+        },
+        {
+          "kind": "boundary",
+          "expect": "pass",
+          "text": "里程數已更新",
+          "note": "「里」是正體字，不在 R1 內。"
+        },
+        {
+          "kind": "positive",
+          "expect": "flag",
+          "text": "设定已儲存"
+        },
+        {
+          "kind": "positive",
+          "expect": "flag",
+          "text": "网路連線中斷"
+        },
+        {
+          "kind": "positive",
+          "expect": "flag",
+          "text": "发送驗證碼"
+        },
+        {
+          "kind": "negative",
+          "expect": "pass",
+          "text": "設定已儲存"
+        },
+        {
+          "kind": "negative",
+          "expect": "pass",
+          "text": "網路連線中斷"
+        },
+        {
+          "kind": "negative",
+          "expect": "pass",
+          "text": "發送驗證碼"
+        }
+      ],
+      "sources": [
+        {
+          "id": "unihan",
+          "locator": "kTraditionalVariant、kSimplifiedVariant"
+        }
+      ],
+      "fix_class": "safe_autofix",
+      "since": "0.1.0"
+    },
+    {
+      "id": "FUX-CHAR-002",
+      "title": "GB2312 有、Big5 沒有的字",
+      "description": "首批規則。字串中有 S2′ 字集的字：GB2312 收錄、Big5 沒有收錄，並排除凍結前列出的 3 個字（ADR 0005）。字集資料另行準備。",
+      "rationale": "S2′ 在 P5 上 23 次命中、0 誤報，全是真漏字（ADR 0005，分母小，只當內部參考）。S2′ 與 R1 有重疊，同一個字會被兩條規則各報一次，所以兩條放進同一個 first_check_only 組，R1 在前（ADR 0013）。兩條都是 error，組內嚴重度不遞增。",
+      "message": "這個字不在臺灣常用的 Big5 字集中，可能是簡體或非臺灣字形殘留。請確認並改用臺灣的寫法。",
+      "layer": "character",
+      "category": "charset",
+      "severity": "error",
+      "roles": null,
+      "when_role_unknown": null,
+      "min_role_source": null,
+      "detection": {
+        "type": "charset",
+        "params": {
+          "charset": "fmin-s2-prime"
+        }
+      },
+      "needs_facts": [],
+      "exceptions": [
+        {
+          "description": "凍結時以三條準則排除的 3 個字不報（ADR 0005：坂、祢、咤）。"
+        }
+      ],
+      "examples": [
+        {
+          "kind": "positive",
+          "expect": "flag",
+          "severity": "error",
+          "text": "这個設定只對您生效",
+          "note": "同一個字也在 R1 內；依 first_check_only，實際只輸出 FUX-CHAR-001 的發現。"
+        },
+        {
+          "kind": "negative",
+          "expect": "pass",
+          "text": "這個設定只對您生效"
+        },
+        {
+          "kind": "boundary",
+          "expect": "pass",
+          "text": "坂道路線",
+          "note": "「坂」在 S2 內，凍結時已排除，S2′ 不報。"
+        },
+        {
+          "kind": "boundary",
+          "expect": "pass",
+          "text": "大阪門市",
+          "note": "「阪」在 Big5 內，不屬於 S2′。"
+        },
+        {
+          "kind": "positive",
+          "expect": "flag",
+          "text": "我们已收到您的申請"
+        },
+        {
+          "kind": "positive",
+          "expect": "flag",
+          "text": "请稍後再試"
+        },
+        {
+          "kind": "positive",
+          "expect": "flag",
+          "text": "密码已變更"
+        },
+        {
+          "kind": "positive",
+          "expect": "flag",
+          "text": "错誤代碼 500"
+        },
+        {
+          "kind": "negative",
+          "expect": "pass",
+          "text": "我們已收到您的申請"
+        },
+        {
+          "kind": "negative",
+          "expect": "pass",
+          "text": "請稍後再試"
+        },
+        {
+          "kind": "negative",
+          "expect": "pass",
+          "text": "密碼已變更"
+        },
+        {
+          "kind": "negative",
+          "expect": "pass",
+          "text": "錯誤代碼 500"
+        }
+      ],
+      "sources": [
+        {
+          "id": "unihan",
+          "locator": "kGB0、kBigFive"
+        }
+      ],
+      "fix_class": "suggest",
+      "since": "0.1.0"
+    },
+    {
+      "id": "FUX-CHAR-003",
+      "title": "相容表意字與部首碼位",
+      "description": "首批規則。字串中有 F-min R3 的碼位：有標準分解的相容表意字（U+F900–FAFF、U+2F800–2FA1F），以及康熙部首（U+2F00–2FDF）與部首補充（U+2E80–2EFF）。",
+      "rationale": "這些碼位外觀與一般漢字相同，但搜尋、排序與輸入法比對都會失敗。相容表意字依 Unicode 標準分解對應到唯一的統一表意字，可以機械替換（ADR 0005 第 1 點、ADR 0008）。R3 在 P5 上沒有執行，在 E2 的 16 個專案中 0 次命中，誤報沒有被量到。",
+      "message": "這個字用的是相容或部首碼位，外觀相同但搜尋與比對會失敗。請改用一般的漢字碼位。",
+      "layer": "character",
+      "category": "codepoint",
+      "severity": "error",
+      "roles": null,
+      "when_role_unknown": null,
+      "min_role_source": null,
+      "detection": {
+        "type": "charset",
+        "params": {
+          "charset": "fmin-r3"
+        }
+      },
+      "needs_facts": [],
+      "exceptions": [
+        {
+          "description": "相容區塊中沒有標準分解的 12 個統一表意字（例如 U+FA11）不報。"
+        },
+        {
+          "description": "介紹部首的頁面刻意顯示部首時，由專案以例外排除；規則本身無法分辨。"
+        }
+      ],
+      "examples": [
+        {
+          "kind": "positive",
+          "expect": "flag",
+          "severity": "error",
+          "text": "欄位名稱",
+          "note": "U+F91D 是相容表意字，標準分解為 U+6B04。"
+        },
+        {
+          "kind": "positive",
+          "expect": "flag",
+          "text": "⼈數上限",
+          "note": "U+2F08 是康熙部首，不是一般的漢字碼位。"
+        },
+        {
+          "kind": "negative",
+          "expect": "pass",
+          "text": "欄位名稱"
+        },
+        {
+          "kind": "negative",
+          "expect": "pass",
+          "text": "人數上限"
+        },
+        {
+          "kind": "boundary",
+          "expect": "pass",
+          "text": "﨑本分店",
+          "note": "U+FA11 在相容區塊內，但它是統一表意字，沒有標準分解。"
+        },
+        {
+          "kind": "boundary",
+          "expect": "flag",
+          "text": "部首：⺮",
+          "note": "部首介紹頁的合法用途，規則仍會標記；由專案加例外。"
+        },
+        {
+          "kind": "positive",
+          "expect": "flag",
+          "text": "豈園入口"
+        },
+        {
+          "kind": "positive",
+          "expect": "flag",
+          "text": "不要重複送出"
+        },
+        {
+          "kind": "positive",
+          "expect": "flag",
+          "text": "⽔費帳單"
+        },
+        {
+          "kind": "negative",
+          "expect": "pass",
+          "text": "豈園入口"
+        },
+        {
+          "kind": "negative",
+          "expect": "pass",
+          "text": "不要重複送出"
+        },
+        {
+          "kind": "negative",
+          "expect": "pass",
+          "text": "水費帳單"
+        }
+      ],
+      "sources": [
+        {
+          "id": "unihan",
+          "locator": "kCompatibilityVariant"
+        }
+      ],
+      "fix_class": "safe_autofix",
+      "since": "0.1.0"
+    },
+    {
+      "id": "FUX-LEX-001",
+      "title": "以 Big5 字寫出的簡化字形詞",
+      "description": "首批規則。字串中出現用「么」「后」「于」代替「麼」「後」「於」的固定詞，例如「什么」「之后」「由于」。這些字本身在 Big5 內，字元層抓不到。",
+      "rationale": "G5 指出漏抓的主因之一是用 Big5 合法字寫出的簡體寫法（roadmap Phase 2 第 4 項）。這三個字在臺灣都有自己的合法用法（王后、老么、姓于），所以不在字元層，而是以詞比對，附臺灣詞界保護（ADR 0005 第 2 點）。詞彙層最高到 warning；沒有英文原文可以判斷時，只當建議審閱。",
+      "message": "這個詞可能是簡體寫法殘留（「么」「后」「于」代替「麼」「後」「於」）。沒有英文原文可對照，請人工確認。",
+      "layer": "lexical",
+      "category": "variant_term",
+      "severity": "warning",
+      "roles": null,
+      "when_role_unknown": null,
+      "min_role_source": null,
+      "detection": {
+        "type": "term",
+        "params": {
+          "terms": {
+            "什么": "什麼",
+            "怎么": "怎麼",
+            "那么": "那麼",
+            "這么": "這麼",
+            "多么": "多麼",
+            "之后": "之後",
+            "以后": "以後",
+            "然后": "然後",
+            "后來": "後來",
+            "由于": "由於",
+            "位于": "位於",
+            "等于": "等於"
+          },
+          "protect": [
+            "皇后",
+            "王后",
+            "太后",
+            "母后",
+            "后土",
+            "后羿"
+          ]
+        }
+      },
+      "needs_facts": [],
+      "exceptions": [
+        {
+          "description": "命中落在臺灣詞界保護清單的較長詞內時不報（例如「皇后」）。保護清單目前只用自編詞，樂詞網臺灣欄的地位待擁有者決定（O1）。"
+        }
+      ],
+      "examples": [
+        {
+          "kind": "positive",
+          "expect": "flag",
+          "severity": "warning",
+          "text": "為什么無法登入？"
+        },
+        {
+          "kind": "positive",
+          "expect": "flag",
+          "text": "儲存之后即可關閉視窗"
+        },
+        {
+          "kind": "positive",
+          "expect": "flag",
+          "text": "由于網路不穩，上傳已暫停"
+        },
+        {
+          "kind": "negative",
+          "expect": "pass",
+          "text": "為什麼無法登入？"
+        },
+        {
+          "kind": "negative",
+          "expect": "pass",
+          "text": "儲存之後即可關閉視窗"
+        },
+        {
+          "kind": "boundary",
+          "expect": "pass",
+          "text": "皇后來訪的消息",
+          "note": "「后來」橫跨「皇后」與「來訪」，臺灣詞界保護使它不報。"
+        },
+        {
+          "kind": "boundary",
+          "expect": "pass",
+          "text": "家中老么",
+          "note": "單獨的「么」不在詞表內。"
+        },
+        {
+          "kind": "boundary",
+          "expect": "flag",
+          "text": "本案由于先生負責",
+          "note": "「于」是姓氏，規則分不出，仍會標記；這是詞彙層只到 warning 的原因。"
+        },
+        {
+          "kind": "positive",
+          "expect": "flag",
+          "text": "怎么修改密碼？"
+        },
+        {
+          "kind": "positive",
+          "expect": "flag",
+          "text": "付款完成以后會寄送收據"
+        },
+        {
+          "kind": "negative",
+          "expect": "pass",
+          "text": "怎麼修改密碼？"
+        },
+        {
+          "kind": "negative",
+          "expect": "pass",
+          "text": "付款完成以後會寄送收據"
+        },
+        {
+          "kind": "negative",
+          "expect": "pass",
+          "text": "門市位於二樓"
+        }
+      ],
+      "sources": [
+        {
+          "id": "unihan",
+          "locator": "kSimplifiedVariant（麼、後、於）"
+        }
+      ],
+      "fix_class": "suggest",
+      "since": "0.1.0"
+    },
+    {
+      "id": "FUX-PROF-001",
+      "title": "使用者稱謂",
+      "description": "首批規則。依 profile 的 address 開關檢查稱呼使用者的代名詞。formal 的值是「您」（ADR 0010，D2）。",
+      "rationale": "你／您在產品之間分成兩邊，G16 #15 列為 CONTESTED，所以做成開關，不寫死在共同核心（ADR 0010）。換代名詞可能連帶要調整句子，不屬於排版修正，所以只給建議（ADR 0008）。ADR 0010 的護欄要求排除「迷你」這類複合詞。",
+      "message": "稱謂與 profile 的設定不同。",
+      "layer": "profile",
+      "category": "address",
+      "severity": "warning",
+      "roles": null,
+      "when_role_unknown": null,
+      "min_role_source": null,
+      "detection": {
+        "type": "profile",
+        "params": {
+          "exclude_compounds": [
+            "迷你"
+          ]
+        }
+      },
+      "needs_facts": [],
+      "exceptions": [
+        {
+          "description": "「迷你」這類含「你」字的複合詞不報（ADR 0010 護欄）。"
+        },
+        {
+          "description": "使用者產生的內容與程式碼不檢查。"
+        }
+      ],
+      "examples": [
+        {
+          "kind": "positive",
+          "expect": "flag",
+          "severity": "warning",
+          "text": "你的訂單已送出",
+          "profile": {
+            "address": "您"
+          }
+        },
+        {
+          "kind": "positive",
+          "expect": "flag",
+          "text": "您的訂單已送出",
+          "profile": {
+            "address": "你"
+          }
+        },
+        {
+          "kind": "negative",
+          "expect": "pass",
+          "text": "您的訂單已送出",
+          "profile": {
+            "address": "您"
+          }
+        },
+        {
+          "kind": "negative",
+          "expect": "pass",
+          "text": "你的訂單已送出",
+          "profile": {
+            "address": "你"
+          }
+        },
+        {
+          "kind": "boundary",
+          "expect": "pass",
+          "text": "迷你播放器",
+          "profile": {
+            "address": "您"
+          },
+          "note": "複合詞中的「你」不是代名詞。"
+        },
+        {
+          "kind": "boundary",
+          "expect": "pass",
+          "text": "訂單已送出",
+          "profile": {
+            "address": "您"
+          },
+          "note": "沒有代名詞不視為問題，本規則不要求一定要有稱謂。"
+        },
+        {
+          "kind": "boundary",
+          "expect": "flag",
+          "text": "您的訂單已送出",
+          "profile": {
+            "address": "omit"
+          },
+          "note": "omit 表示省略主詞，明寫的代名詞都會標記。"
+        },
+        {
+          "kind": "boundary",
+          "expect": "pass",
+          "text": "你的訂單已送出",
+          "note": "沒有設定 address 時，規則不執行。"
+        },
+        {
+          "kind": "positive",
+          "expect": "flag",
+          "text": "請確認你的電子郵件地址",
+          "profile": {
+            "address": "您"
+          }
+        },
+        {
+          "kind": "positive",
+          "expect": "flag",
+          "text": "你可以隨時取消訂閱",
+          "profile": {
+            "address": "您"
+          }
+        },
+        {
+          "kind": "positive",
+          "expect": "flag",
+          "text": "歡迎回來，你好",
+          "profile": {
+            "address": "您"
+          }
+        },
+        {
+          "kind": "negative",
+          "expect": "pass",
+          "text": "請確認您的電子郵件地址",
+          "profile": {
+            "address": "您"
+          }
+        },
+        {
+          "kind": "negative",
+          "expect": "pass",
+          "text": "您可以隨時取消訂閱",
+          "profile": {
+            "address": "您"
+          }
+        },
+        {
+          "kind": "negative",
+          "expect": "pass",
+          "text": "可以隨時取消訂閱",
+          "profile": {
+            "address": "omit"
+          }
+        }
+      ],
+      "sources": [
+        {
+          "id": "microsoft-zh-tw-styleguide"
+        },
+        {
+          "id": "chromium-zh-tw-xtb"
+        }
+      ],
+      "fix_class": "suggest",
+      "profile": {
+        "switch": "address",
+        "values": {
+          "您": {
+            "action": "check",
+            "message": "依專案設定，稱呼使用者請用「您」。",
+            "params": {
+              "flag": [
+                "你"
+              ]
+            },
+            "sources": [
+              {
+                "id": "microsoft-zh-tw-styleguide"
+              },
+              {
+                "id": "firefox-l10n-zh-tw"
+              },
+              {
+                "id": "vscode-loc-zh-hant"
+              },
+              {
+                "id": "gnome-zh-tw-po"
+              },
+              {
+                "id": "corpus-mastodon"
+              },
+              {
+                "id": "corpus-element"
+              }
+            ]
+          },
+          "你": {
+            "action": "check",
+            "message": "依專案設定，稱呼使用者請用「你」。",
+            "params": {
+              "flag": [
+                "您"
+              ]
+            },
+            "sources": [
+              {
+                "id": "chromium-zh-tw-xtb"
+              },
+              {
+                "id": "aosp-zh-rtw-strings"
+              },
+              {
+                "id": "corpus-wordpress"
+              },
+              {
+                "id": "corpus-signal"
+              }
+            ]
+          },
+          "omit": {
+            "action": "check",
+            "message": "依專案設定，請省略稱呼使用者的代名詞。",
+            "params": {
+              "flag": [
+                "你",
+                "您"
+              ]
+            },
+            "sources": [
+              {
+                "id": "gnome-hig-writing"
+              }
+            ]
+          }
+        }
+      },
+      "since": "0.1.0"
+    },
+    {
+      "id": "FUX-PROF-002",
+      "title": "指示句前的「請」",
+      "description": "首批規則。依 profile 的 please 開關，檢查已宣告為錯誤訊息或欄位驗證訊息的字串中，以指示動詞開頭的句子前面有沒有「請」。formal 的值是 prefer（ADR 0010，D2）。",
+      "rationale": "formal 定的是「祈使句前多半加『請』」，不是每一句都加；依據是 Microsoft 指南與擁有者的偏好，沒有產品量測（ADR 0010）。所以本規則只看兩種已宣告的訊息角色，只認固定的動詞開頭，嚴重度為 info。按鈕與選單文字不加「請」，不在適用角色內。",
+      "message": "指示句前是否加「請」與 profile 的設定不同。",
+      "layer": "profile",
+      "category": "politeness",
+      "severity": "info",
+      "roles": [
+        "error_message",
+        "inline_validation"
+      ],
+      "when_role_unknown": "skip",
+      "min_role_source": "declared",
+      "detection": {
+        "type": "profile",
+        "params": {
+          "target": "sentence_start",
+          "verbs": [
+            "輸入",
+            "選擇",
+            "檢查",
+            "確認",
+            "稍後再試",
+            "重新整理",
+            "聯絡"
+          ]
+        }
+      },
+      "needs_facts": [],
+      "exceptions": [
+        {
+          "description": "只看句首（字串開頭或句號、問號之後）；句中的動詞不檢查。"
+        }
+      ],
+      "examples": [
+        {
+          "kind": "positive",
+          "expect": "flag",
+          "severity": "info",
+          "text": "輸入有效的電子郵件地址。",
+          "role": "inline_validation",
+          "profile": {
+            "please": "prefer"
+          }
+        },
+        {
+          "kind": "positive",
+          "expect": "flag",
+          "text": "無法儲存變更。稍後再試。",
+          "role": "error_message",
+          "profile": {
+            "please": "prefer"
+          }
+        },
+        {
+          "kind": "positive",
+          "expect": "flag",
+          "text": "請輸入有效的電子郵件地址。",
+          "role": "inline_validation",
+          "profile": {
+            "please": "avoid"
+          }
+        },
+        {
+          "kind": "negative",
+          "expect": "pass",
+          "text": "請輸入有效的電子郵件地址。",
+          "role": "inline_validation",
+          "profile": {
+            "please": "prefer"
+          }
+        },
+        {
+          "kind": "negative",
+          "expect": "pass",
+          "text": "無法儲存變更。請稍後再試。",
+          "role": "error_message",
+          "profile": {
+            "please": "prefer"
+          }
+        },
+        {
+          "kind": "boundary",
+          "expect": "pass",
+          "text": "輸入",
+          "role": "button",
+          "profile": {
+            "please": "prefer"
+          },
+          "note": "按鈕不在適用角色內。"
+        },
+        {
+          "kind": "boundary",
+          "expect": "pass",
+          "text": "輸入有效的電子郵件地址。",
+          "role": null,
+          "profile": {
+            "please": "prefer"
+          },
+          "note": "角色未知時略過。"
+        },
+        {
+          "kind": "boundary",
+          "expect": "pass",
+          "text": "輸入有效的電子郵件地址。",
+          "role": "inline_validation",
+          "role_source": "key",
+          "profile": {
+            "please": "prefer"
+          },
+          "note": "由 key 推得的角色低於 declared，略過。"
+        },
+        {
+          "kind": "boundary",
+          "expect": "pass",
+          "text": "密碼長度不足，需要 8 個字元以上。",
+          "role": "inline_validation",
+          "profile": {
+            "please": "prefer"
+          },
+          "note": "句首不是指示動詞，不檢查。"
+        },
+        {
+          "kind": "positive",
+          "expect": "flag",
+          "text": "選擇至少一個項目。",
+          "role": "inline_validation",
+          "profile": {
+            "please": "prefer"
+          }
+        },
+        {
+          "kind": "positive",
+          "expect": "flag",
+          "text": "檢查網路連線後再試一次。",
+          "role": "error_message",
+          "profile": {
+            "please": "prefer"
+          }
+        },
+        {
+          "kind": "negative",
+          "expect": "pass",
+          "text": "請選擇至少一個項目。",
+          "role": "inline_validation",
+          "profile": {
+            "please": "prefer"
+          }
+        },
+        {
+          "kind": "negative",
+          "expect": "pass",
+          "text": "請檢查網路連線後再試一次。",
+          "role": "error_message",
+          "profile": {
+            "please": "prefer"
+          }
+        },
+        {
+          "kind": "negative",
+          "expect": "pass",
+          "text": "輸入有效的電子郵件地址。",
+          "role": "inline_validation",
+          "profile": {
+            "please": "avoid"
+          }
+        }
+      ],
+      "sources": [
+        {
+          "id": "microsoft-zh-tw-styleguide"
+        }
+      ],
+      "fix_class": "suggest",
+      "profile": {
+        "switch": "please",
+        "values": {
+          "prefer": {
+            "action": "check",
+            "message": "依專案設定，指示句前請加「請」。",
+            "params": {
+              "flag": "missing_please"
+            },
+            "sources": [
+              {
+                "id": "microsoft-zh-tw-styleguide"
+              }
+            ]
+          },
+          "avoid": {
+            "action": "check",
+            "message": "依專案設定，指示句前不加「請」。",
+            "params": {
+              "flag": "leading_please"
+            }
+          }
+        }
+      },
+      "since": "0.1.0"
+    },
+    {
+      "id": "FUX-PROF-003",
+      "title": "標籤末尾的冒號",
+      "description": "首批規則。只檢查已宣告為表單標籤或說明的字串末尾的冒號，包括緊接在數字後的冒號。formal 的值是 fullwidth（ADR 0010，D2）。",
+      "rationale": "UI 冒號寬度依 colon 開關。標籤末尾的冒號就算前面是數字，也是分隔符號；一般冒號規則（FUX-PROF-004）只看中文字後的冒號，抓不到這種情形。同一個字串兩條都命中時，依 first_check_only 只保留本規則（ADR 0013）。兩條都是 warning。",
+      "message": "標籤冒號寬度與設定不符。",
+      "layer": "profile",
+      "category": "punctuation",
+      "severity": "warning",
+      "roles": [
+        "form_label_help"
+      ],
+      "when_role_unknown": "skip",
+      "min_role_source": "declared",
+      "detection": {
+        "type": "profile",
+        "params": {
+          "target": "label_colon"
+        }
+      },
+      "needs_facts": [],
+      "exceptions": [],
+      "examples": [
+        {
+          "kind": "positive",
+          "expect": "flag",
+          "severity": "warning",
+          "text": "收件地址:",
+          "role": "form_label_help",
+          "profile": {
+            "colon": "fullwidth"
+          }
+        },
+        {
+          "kind": "positive",
+          "expect": "flag",
+          "text": "附件 2:",
+          "role": "form_label_help",
+          "profile": {
+            "colon": "fullwidth"
+          },
+          "note": "數字後的結尾冒號仍是標籤分隔符號。"
+        },
+        {
+          "kind": "positive",
+          "expect": "flag",
+          "text": "收件地址：",
+          "role": "form_label_help",
+          "profile": {
+            "colon": "halfwidth"
+          }
+        },
+        {
+          "kind": "negative",
+          "expect": "pass",
+          "text": "收件地址：",
+          "role": "form_label_help",
+          "profile": {
+            "colon": "fullwidth"
+          }
+        },
+        {
+          "kind": "negative",
+          "expect": "pass",
+          "text": "收件地址:",
+          "role": "form_label_help",
+          "profile": {
+            "colon": "halfwidth"
+          }
+        },
+        {
+          "kind": "boundary",
+          "expect": "pass",
+          "text": "收件地址",
+          "role": "form_label_help",
+          "profile": {
+            "colon": "fullwidth"
+          },
+          "note": "標籤可以不加冒號。"
+        },
+        {
+          "kind": "boundary",
+          "expect": "pass",
+          "text": "收件地址:",
+          "role": null,
+          "profile": {
+            "colon": "fullwidth"
+          },
+          "note": "角色未知時略過；一般冒號規則仍會檢查。"
+        },
+        {
+          "kind": "boundary",
+          "expect": "pass",
+          "text": "附件 2:",
+          "role": "button",
+          "profile": {
+            "colon": "fullwidth"
+          },
+          "note": "按鈕不在適用角色內。"
+        },
+        {
+          "kind": "positive",
+          "expect": "flag",
+          "text": "電話號碼:",
+          "role": "form_label_help",
+          "profile": {
+            "colon": "fullwidth"
+          }
+        },
+        {
+          "kind": "positive",
+          "expect": "flag",
+          "text": "備註:",
+          "role": "form_label_help",
+          "profile": {
+            "colon": "fullwidth"
+          }
+        },
+        {
+          "kind": "negative",
+          "expect": "pass",
+          "text": "電話號碼：",
+          "role": "form_label_help",
+          "profile": {
+            "colon": "fullwidth"
+          }
+        },
+        {
+          "kind": "negative",
+          "expect": "pass",
+          "text": "備註：",
+          "role": "form_label_help",
+          "profile": {
+            "colon": "fullwidth"
+          }
+        },
+        {
+          "kind": "negative",
+          "expect": "pass",
+          "text": "附件 2:",
+          "role": "form_label_help",
+          "profile": {
+            "colon": "halfwidth"
+          }
+        }
+      ],
+      "sources": [
+        {
+          "id": "aosp-zh-rtw-strings"
+        },
+        {
+          "id": "microsoft-zh-tw-styleguide",
+          "locator": "p31"
+        }
+      ],
+      "fix_class": "suggest",
+      "profile": {
+        "switch": "colon",
+        "values": {
+          "fullwidth": {
+            "action": "check",
+            "message": "請使用全形冒號「：」。",
+            "params": {
+              "flag": "halfwidth_colon"
+            },
+            "sources": [
+              {
+                "id": "gnome-zh-tw-po"
+              },
+              {
+                "id": "corpus-mastodon"
+              },
+              {
+                "id": "aosp-zh-rtw-strings"
+              }
+            ]
+          },
+          "halfwidth": {
+            "action": "check",
+            "message": "請使用半形冒號「:」。",
+            "params": {
+              "flag": "fullwidth_colon"
+            },
+            "sources": [
+              {
+                "id": "microsoft-zh-tw-styleguide",
+                "locator": "p31"
+              },
+              {
+                "id": "vscode-loc-zh-hant"
+              }
+            ]
+          }
+        }
+      },
+      "since": "0.1.0"
+    },
+    {
+      "id": "FUX-PROF-004",
+      "title": "中文語境的冒號寬度",
+      "description": "首批規則。不分角色，檢查緊接在中文字後的冒號寬度。formal 的值是 fullwidth（ADR 0010，D2）。",
+      "rationale": "13 個量測產品中 11 個以全形為主；Microsoft 指南的 UI 冒號用半形，這是 formal 與該指南不同的地方（ADR 0010）。只看中文字後的冒號，避開時間、網址與版本號。換寬度是機械性的排版修正（ADR 0008）。",
+      "message": "冒號寬度與 profile 的設定不同。",
+      "layer": "profile",
+      "category": "punctuation",
+      "severity": "warning",
+      "roles": null,
+      "when_role_unknown": null,
+      "min_role_source": null,
+      "detection": {
+        "type": "profile",
+        "params": {
+          "target": "colon_after_han"
+        }
+      },
+      "needs_facts": [],
+      "exceptions": [
+        {
+          "description": "時間（14:30）、網址、比例與冒號前不是中文字的情形不報。"
+        }
+      ],
+      "examples": [
+        {
+          "kind": "positive",
+          "expect": "flag",
+          "severity": "warning",
+          "text": "付款方式:信用卡",
+          "profile": {
+            "colon": "fullwidth"
+          }
+        },
+        {
+          "kind": "positive",
+          "expect": "flag",
+          "text": "付款方式：信用卡",
+          "profile": {
+            "colon": "halfwidth"
+          }
+        },
+        {
+          "kind": "negative",
+          "expect": "pass",
+          "text": "付款方式：信用卡",
+          "profile": {
+            "colon": "fullwidth"
+          }
+        },
+        {
+          "kind": "negative",
+          "expect": "pass",
+          "text": "付款方式:信用卡",
+          "profile": {
+            "colon": "halfwidth"
+          }
+        },
+        {
+          "kind": "boundary",
+          "expect": "pass",
+          "text": "會議時間 14:30",
+          "profile": {
+            "colon": "fullwidth"
+          },
+          "note": "時間中的冒號不報。"
+        },
+        {
+          "kind": "boundary",
+          "expect": "pass",
+          "text": "詳情見 https://example.com/help",
+          "profile": {
+            "colon": "fullwidth"
+          },
+          "note": "網址中的冒號不報。"
+        },
+        {
+          "kind": "boundary",
+          "expect": "pass",
+          "text": "附件 2:",
+          "profile": {
+            "colon": "fullwidth"
+          },
+          "note": "冒號前是數字，本規則不報；角色宣告為標籤時由 FUX-PROF-003 處理。"
+        },
+        {
+          "kind": "boundary",
+          "expect": "pass",
+          "text": "付款方式:信用卡",
+          "note": "沒有設定 colon 時，規則不執行。"
+        },
+        {
+          "kind": "positive",
+          "expect": "flag",
+          "text": "訂單編號:A1024",
+          "profile": {
+            "colon": "fullwidth"
+          }
+        },
+        {
+          "kind": "positive",
+          "expect": "flag",
+          "text": "狀態:已出貨",
+          "profile": {
+            "colon": "fullwidth"
+          }
+        },
+        {
+          "kind": "positive",
+          "expect": "flag",
+          "text": "備註:無",
+          "profile": {
+            "colon": "fullwidth"
+          }
+        },
+        {
+          "kind": "negative",
+          "expect": "pass",
+          "text": "訂單編號：A1024",
+          "profile": {
+            "colon": "fullwidth"
+          }
+        },
+        {
+          "kind": "negative",
+          "expect": "pass",
+          "text": "狀態：已出貨",
+          "profile": {
+            "colon": "fullwidth"
+          }
+        },
+        {
+          "kind": "negative",
+          "expect": "pass",
+          "text": "備註：無",
+          "profile": {
+            "colon": "fullwidth"
+          }
+        }
+      ],
+      "sources": [
+        {
+          "id": "corpus-mastodon"
+        },
+        {
+          "id": "microsoft-zh-tw-styleguide",
+          "locator": "p31"
+        }
+      ],
+      "fix_class": "safe_autofix",
+      "profile": {
+        "switch": "colon",
+        "values": {
+          "fullwidth": {
+            "action": "check",
+            "message": "中文語境中的冒號請用全形。",
+            "params": {
+              "flag": "halfwidth_colon"
+            },
+            "sources": [
+              {
+                "id": "gnome-zh-tw-po"
+              },
+              {
+                "id": "corpus-mastodon"
+              },
+              {
+                "id": "corpus-element"
+              },
+              {
+                "id": "chromium-zh-tw-xtb"
+              },
+              {
+                "id": "aosp-zh-rtw-strings"
+              }
+            ]
+          },
+          "halfwidth": {
+            "action": "check",
+            "message": "UI 冒號請用半形。",
+            "params": {
+              "flag": "fullwidth_colon"
+            },
+            "sources": [
+              {
+                "id": "microsoft-zh-tw-styleguide",
+                "locator": "p31"
+              },
+              {
+                "id": "vscode-loc-zh-hant"
+              }
+            ]
+          }
+        }
+      },
+      "since": "0.1.0"
+    }
+  ]
+}

@@ -85,6 +85,7 @@
    - 可用 n-gram 重疊檢查確認沒有照抄（round 1 假設，未測）。
 2. 結構化規則：每條規則都有 ID、理由、來源、正例、反例、邊界案例、測試（[mvp.md](mvp.md) 第 6.1 節）。
    - 2026-12-17：第 1 步以原創範例試寫，S1 的 `first_check_only` 以選填欄位提案（Schema 0.2.0，[ADR 0013](../adr/0013-first-check-only-and-rule-suppression.md) Accepted）。
+   - 2026-12-17：第 2 步寫出[首批規則](phase2-first-rules.md) 8 條，指派正式 ID（已指派的 ID 永不重用）；先核准 10/18 個產品角色，其餘待補。
 3. 字元層：R1、S2′、R3，附 Unihan 版本、雜湊與排除理由（ADR 0005）。
 4. 詞彙層：
    - 只出 warning／info。先做有英文原文的詞義規則與臺灣詞界保護。
