@@ -1,16 +1,16 @@
 # MVP 範圍提案
 
-- 狀態：提案（Proposed）。其中幾項要等擁有者決定，見 [decisions-needed.md](decisions-needed.md)。
-- 證據日期：2026-12-16。
+- 狀態：提案（Proposed）。2026-12-17 依擁有者的決定（D1、D2、D3、D4、D6、O4）更新，見 [decisions-needed.md](decisions-needed.md)。仍待決的事項在文中註明，例如 O2。
+- 證據日期：2026-12-16。決定日期：2026-12-17。
 - 相關文件：[分階段計畫](roadmap.md)、[ADR 索引](../adr/README.md)、[Phase 0 研究報告](../research/phase-0-report.md)、[實驗紀錄](../research/experiments/README.md)、[風險清單](../research/risks.md)、[假設清單](../research/assumptions.md)。
 
-> 引用說明：文中的 `verify/…`、`experiments/…`、`gaps/…`、`dossiers/…`、`spikes/…`，以及專案需求文件 REQUIREMENTS，都是 Phase 0 工作筆記（未公開），不在本 repo。REQUIREMENTS 各節的摘要見 [requirements-summary.md](requirements-summary.md)。方括號內是 95% 信賴區間，計算方式依各實驗報告，多數是 Clopper-Pearson 精確區間。「ADR 0005」這類編號見 [ADR 索引](../adr/README.md)。
+> 引用說明：文中的 `verify/…`、`experiments/…`、`gaps/…`、`dossiers/…`、`spikes/…`，以及專案需求文件 REQUIREMENTS，都是 Phase 0 工作筆記（未公開），不在本 repo。REQUIREMENTS 各節的摘要見 [requirements-summary.md](requirements-summary.md)。方括號內是 95% 信賴區間，計算方式依各實驗報告，多數是 Clopper-Pearson 精確區間。「ADR 0005」這類編號見 [ADR 索引](../adr/README.md)。文中的量測數字都只當內部參考（D3），不是產品的品質宣稱。
 
 ## 1. 這份文件的用途
 
 - REQUIREMENTS §二十 要求 Phase 0 結束時提出 MVP 範圍與分階段計畫。本文件寫 MVP 的範圍、不做的事、驗收條件與資料模型草圖。
 - MVP 對應 REQUIREMENTS §十七 的 Phase 3「最小可執行核心」。Phase 1、2 是它的前置工作，見 [roadmap.md](roadmap.md)。
-- 這是提案，不是決定。ADR 0001–0012 目前都是 Proposed。擁有者接受之前，範圍都可以改。
+- 這是提案，不是決定。ADR 0001–0012 已在 2026-12-17 全部 Accepted（O4）。本文件的範圍邊界（O2）只有一部分隨 ADR 0001、0009 接受；缺資訊規則是否進 MVP、CI 原生格式放在哪個階段仍待決，Phase 1 結束前都可以改。Phase 1 還沒開始，等擁有者說開始。
 
 ## 2. 目標
 
@@ -22,7 +22,7 @@ MVP 要證明三件事：
 2. 會擋 CI 的 error 級發現，在可散布的臺灣文字上幾乎沒有誤報（ADR 0005）。
 3. 不用 AI 的團隊與 AI agent，都能用同一個 CLI 與同一份 JSON 報告接入（ADR 0009）。
 
-MVP 不證明召回夠高。Phase 0 的召回與精確度數字，標籤都來自同一個模型家族（Claude，加上由 Claude 審核的 codex 字句），κ 是同家族的重測一致度，不是不同標註者之間的一致度。見第 7 節。
+MVP 不證明召回夠高。Phase 0 的召回與精確度數字，標籤都來自同一個模型家族（Claude，加上由 Claude 審核的 codex 字句），κ 是同家族的重測一致度，不是不同標註者之間的一致度。D3 選 (c)，不出母語標註的預算，所以這些數字，以及日後只有同一模型家族標籤的數字，都只當內部參考，不當對外的品質宣稱。見第 7 節。
 
 ## 3. 目標使用者（假設，未驗證）
 
@@ -38,12 +38,12 @@ MVP 不證明召回夠高。Phase 0 的召回與精確度數字，標籤都來�
 | 項目 | MVP 內容 | 主要證據 | ADR |
 |---|---|---|---|
 | 規則資料 | 規則、字集、用語、profile 都存成 YAML 或 JSON，用 JSON Schema 驗證。規則 ID 穩定，格式如原型的 `FUX-EMO-003`。 | 原型 S1 有 39 條規則（35 條缺陷規則，加 4 個預設關閉的 `FUX-PROF-*` 開關），規則 1,119 行 YAML，引擎 832 行（`spikes/e1-rules/README.md`、`experiments/e1-eval.md` §14）。比對本身不難：60 行的比對器、Vale、textlint 在同一份基準上都找到 6,034 筆（`verify/engines-extraction.md` V12）。 | 0002、0003 |
-| 參考引擎 | 協調者建議用 Python 標準函式庫寫；語言由擁有者決定（D6）。 | 原型只用標準函式庫，不連網、沒有亂數，同一輸入的輸出逐位元組相同（`spikes/e1-rules/README.md`）。 | 0004 |
+| 參考引擎 | Python 標準函式庫，沒有第三方相依（D6，2026-12-17 決定）。規則資料與 JSON Schema 是與語言無關的介面；Phase 3 之後依量測的閘門（安裝摩擦、速度、擷取需求）決定是否加編譯核心。 | 原型只用標準函式庫，不連網、沒有亂數，同一輸入的輸出逐位元組相同（`spikes/e1-rules/README.md`）。 | 0004 |
 | 字元層用語（error） | F-min R1（1,903 個只見於簡體的 Unihan 字）、S2′（281 個 GB2312 有而 Big5 沒有的字，已排除「坂」「祢」「咤」）、R3（相容表意字與部首）。 | R1 與 S2′ 在可散布語料 P5（55,868 個去重字串）上命中 25 次（R1 2、S2′ 23），全是真漏字，誤報 0。以字串計，每萬字串誤報的單尾 95% 上界約 0.54（`gaps/g5-lexical-middle.md` §6、§9）。R3 沒有在 P5 上執行；在 E2 的 16 個專案語料中 0 次命中（`experiments/e2-lexical.md`），所以「0 誤報」對 R3 沒有資訊量。 | 0005 |
 | 詞彙層用語（warning／info） | 只出 warning 或 info，不擋 CI。有英文原文可判斷詞義、而且有「臺灣詞界保護」時才出 warning。多義詞（例如「項目」「文件」「程序」「登錄」「數據」「對象」）是 info，預設不顯示。 | G5 詞表 v1 的 195 詞，沒有一個達到「≥ 299 個正確用法機會且 0 誤報」。warning＋error 旗標的誤報占比 63.5% [57.0, 69.3]（加權 157.4/248）；以 dev 校正、在 test 上量，仍有 42.1% [26.3, 59.2]（16/38）（`gaps/g5-lexical-middle.md`）。F-min 的 R2（7 個 A 類詞）也是詞，不放 error：A 類在 round 1 乾淨層的 13 個專案中，正確用法機會只有 8 個（全是「視頻」跨詞界的情形），0/8 的單尾上界是 31.2%（`verify/integration-evaluation.md` D2）。 | 0005 |
-| 語氣與文字規則 | 先放在 held-out 上量過精確度的規則族：情緒（含不必要的道歉、客套、感嘆）、公文腔、行銷。冗詞等其他規則族，要先在 P5 與新 held-out 上量過。 | 情緒、公文腔、行銷三類規則在 held-out 上標記 53 則，全是缺陷：53/53 = 1.000 [0.933, 1.000]。D_tone 召回 58/88 = 0.659 [0.550, 0.757]（`experiments/e1-eval.md` §1、§5、§7）。依 held-out 類別計的類別對齊精確率較低（例如不必要敬語類 14/42 = 0.333 [0.196, 0.495]），主要因為 held-out 的類別劃分比引擎細（`experiments/e1-eval.md` §7）。 | 0001 |
+| 語氣與文字規則 | 先放在 held-out 上量過精確度的規則族：情緒（含不必要的道歉、客套、感嘆）、公文腔、行銷。冗詞等其他規則族，要先在 P5 與內部開發集上量過（D3 選 (c) 之後，母語的新 held-out 不在計畫內）。 | 情緒、公文腔、行銷三類規則在 held-out 上標記 53 則，全是缺陷：53/53 = 1.000 [0.933, 1.000]。D_tone 召回 58/88 = 0.659 [0.550, 0.757]（`experiments/e1-eval.md` §1、§5、§7）。依 held-out 類別計的類別對齊精確率較低（例如不必要敬語類 14/42 = 0.333 [0.196, 0.495]），主要因為 held-out 的類別劃分比引擎細（`experiments/e1-eval.md` §7）。 | 0001 |
 | 角色 | 角色來源分四級：宣告的中繼資料 > 框架或元件屬性 > key 名稱 > 啟發式。只由 key 推斷的角色，不得觸發 error。 | key 推斷角色的精確度 0.91 [0.83, 0.96]（嚴格判定 0.83）（`verify/engines-extraction.md` V11）。但缺資訊規則套在 key 推斷的角色上，30 則只有 3 則有用：0.100 [0.021, 0.265]（`experiments/e1-eval.md` §11）。兩個數字的意義不同（`verify/critic.md` G13）。 | 0006 |
-| Profile 開關 | 有爭議的慣例做成開關：你／您／省略稱謂、「請」、冒號全形或半形、「！」、「之」、確認框標題能否用問句、中英之間空格、「繼續／開始使用」。預設值由擁有者決定（D2）。 | 原則 #15（以第二人稱稱呼使用者）被 GNOME 反對，判為 CONTESTED（`gaps/g16-principles.md`）。「你／您」在各產品之間分裂（`verify/style-locale-content.md`）。真實語料抽樣的 100 個旗標中，70 個只由「之」或「！」標出（`experiments/e1-eval.md` §11）。 | 0010 |
+| Profile 開關 | 有爭議的慣例做成開關：你／您／省略稱謂、「請」、冒號全形或半形、「！」、「之」、確認框標題能否用問句、中英之間空格、「繼續／開始使用」。預設 profile 是 `formal`（顯示名稱「正式」，D2，2026-12-17）：稱謂用「您」，祈使句前多半加「請」，UI 冒號用全形。其他五個開關的預設值在 Phase 2 依證據提出。專案可以換 profile，「你」或省略主詞的一側也有 profile。`formal` 不是臺灣標準，也不代表 Formosa 認定的對錯。 | 原則 #15（以第二人稱稱呼使用者）被 GNOME 反對，判為 CONTESTED（`gaps/g16-principles.md`）。「你／您」在各產品之間分裂（`verify/style-locale-content.md`）。真實語料抽樣的 100 個旗標中，70 個只由「之」或「！」標出（`experiments/e1-eval.md` §11）。`formal` 這組設定的證據見 ADR 0010：Firefox、VS Code、GNOME、Mastodon、Element 以「您」為主；Microsoft 的繁中風格指南用「您」、祈使動詞前多數情況加「請」，但 UI 冒號用半形；13 個量測產品中 11 個以全形冒號為主。 | 0010 |
 | 擷取 | T1 語系檔 parser，依序：JSON（巢狀，含瀏覽器擴充的 messages 檔）、Rails YAML、Android `strings.xml`、Laravel `lang/` PHP、`.xcstrings`／`.strings`。接著是 T2 範本文字節點。T3 通用字面值啟發式只回報。另接受 JSONL 直接輸入（字串、角色、情境），原型就是這樣用。 | 33 個 repo（11 層：10 種技術棧，加政府與公民科技）中，有語系檔（≥ 20 個 zh-TW 值）的 13/33 = 39.4% [22.9, 57.9]，有硬編碼（≥ 20 個候選字串）的 30/33 = 90.9% [75.7, 98.1]。只做 T1 能涵蓋的 repo 是 5/33 = 15.2% [5.1, 31.9]，T1＋T2 是 8/33 = 24.2% [11.1, 42.3]（拿到該 repo ≥ 80% 的 zh-TW 候選字串才算涵蓋）。依預先登錄的判讀規則，MVP 也需要 T3，而且只回報（`gaps/g12-census.md`）。 | 0007 |
 | 路徑與內容排除 | 預設排除測試與 fixture 路徑。scripts 與 seed 標為低信心，不丟棄。註解略過。資料檔預設不掃。 | 12/33 = 36.4% [20.4, 54.9] 的 repo 有 ≥ 10% 的非註解漢字字面值落在測試、scripts、seed 等路徑。測試路徑抽到 21 筆，全部不是 UI；`scripts/` 抽到 4 筆，2 筆是 UI。程式碼與範本中的漢字有 31.0%（35,736/115,141；repo 叢集 bootstrap 95% 區間 15.2–35.8%）在註解裡。資料檔 0/14 是 UI（`gaps/g12-census.md`）。 | 0007 |
 | 位移 | 所有位置換算成同一種明示的單位。 | 各工具的單位不同：tree-sitter 用 UTF-8 位元組（欄位也是）、swc 用 UTF-8 位元組加 1、Babel／oxc／textlint 用 UTF-16、ast-grep 的欄位用 code point、Vale 用 rune（`verify/engines-extraction.md` V5）。 | 0007 |
@@ -57,12 +57,12 @@ MVP 不證明召回夠高。Phase 0 的召回與精確度數字，標籤都來�
 | 項目 | 條件 | 證據 |
 |---|---|---|
 | 缺資訊規則（依情境事實） | Phase 1 設計情境事實 schema 並試行。試行顯示事實拿得到、而且擁有者決定納入（O2），才進 MVP；否則延後。不論如何，沒有宣告事實時不執行。 | D_ctx 召回只有 10/53 = 0.189 [0.094, 0.320]；把事實換成引擎看得懂的欄位後（E1-R4）是 14/53 = 0.264 [0.153, 0.403]。情境規則的發現只有 9/18 = 0.500 [0.260, 0.740] 理由正確。E1-R1 的 3 則 clean 誤報全部來自情境規則，其中 2 則是 error（`e1h-confirm-04`、`e1h-confirm-27`），原因是 require 檢查的標記詞表太窄，認不出換句話說（`experiments/e1-eval.md` §5、§8、§13）。目前沒有事實的資料來源（`verify/critic.md` G3）。 |
-| CI 原生格式與 skill | 整合順序是 CLI、AGENTS.md 片段、CI 格式（GitHub annotation、GitLab Code Quality、SARIF 2.1.0）、skill。本提案把 CI 格式與 skill 放在 Phase 4。要提前放進 MVP，由擁有者決定（O2）。 | 「先做 skill 還是先做引擎」列在 `verify/critic.md` §9 第 8 項。skill 與 AGENTS.md 對生成品質的效果沒有測過（G6）。 |
+| CI 原生格式與 skill | 整合順序是 CLI、AGENTS.md 片段、CI 格式（GitHub annotation、GitLab Code Quality、SARIF 2.1.0）、skill（ADR 0009，2026-12-17 照提案接受）。本提案把 CI 格式與 skill 放在 Phase 4。要提前放進 MVP，由擁有者決定（O2）。 | 「先做 skill 還是先做引擎」列在 `verify/critic.md` §9 第 8 項。skill 與 AGENTS.md 對生成品質的效果沒有測過（G6）；D4 選 (c)，G6 不做，所以 skill 只當建議性的整合。 |
 
 ### 4.3 MVP 不做的事（Non-goals）
 
 - 不是 humanizer、簡繁轉換器、翻譯工具、prompt 集合或設計系統（ADR 0001）。
-- 核心不用 LLM。語意審查層不在 MVP：Phase 0 沒有測（`verify/critic.md` G7），而且要先取得擁有者同意（D4）。
+- 核心不用 LLM。語意審查層不在 MVP，也不在路線上：Phase 0 沒有測（`verify/critic.md` G7），D4 選 (c)，G7 不做。要重新考慮，需擁有者另外明確同意。
 - 不做整句改寫（ADR 0008）。
 - 詞彙層不出 error（ADR 0005）。
 - 不用斷詞當精確度過濾。ICU 斷詞至少藏掉 26 個真錯誤：「文檔」被切成「文／檔」（13 個）、「默認為」被切成「默／認為」（9 個），以及包在較長詞內的「文件夾」（4 個）。jieba 加大詞典在較長的詞內藏掉約 140 個（`verify/integration-evaluation.md` D4）。
@@ -75,7 +75,7 @@ MVP 不證明召回夠高。Phase 0 的召回與精確度數字，標籤都來�
 - 不做產業 profile（金融、醫療、電商等）：Phase 0 沒有研究（`verify/critic.md` G19）。
 - 不宣稱是「第一個 zh-TW UI 角色檢查器」：KoukeNeko/ui-microcopy 在 2026-09-30 建立，已經做依角色的檢查（沒有授權檔）。也不宣稱是官方標準或業界標準（REQUIREMENTS §十六）。
 - 不宣稱語言品質檢查等於法規遵循或專業審核（REQUIREMENTS §十）。
-- 在有母語標註的新 held-out 結果之前，不發布召回或精確度的品質宣稱（ADR 0011）。
+- 不發布召回、精確度或誤報率的品質宣稱（D3 選 (c)；ADR 0011）：README、版本說明與套件中繼資料都不寫。母語標註的新 held-out 不在計畫內，在它有結果之前都是這樣。
 
 ## 5. 驗收條件
 
@@ -101,15 +101,15 @@ MVP 不證明召回夠高。Phase 0 的召回與精確度數字，標籤都來�
 | AC-14 | 報告不回顯長的不可信字串；需要回顯時截斷並跳脫。 | 含控制字元與 workflow command 字樣的 fixture。 | `verify/integration-evaluation.md` A5。 |
 | AC-15 | 預設排除與低信心標記如第 4.1 節，專案可以改設定。 | fixture repo。 | `gaps/g12-census.md`。 |
 | AC-16 | 效能：2 CPU、4 GiB 的無網路容器內，對實際讀取文字量 ≤ 26.3 MB 的 repo，端到端牆鐘時間 ≤ 60 秒，記憶體峰值 ≤ 1 GiB。 | 固定版本的 repo 各跑 3 次取中位數。 | Phase 0 的普查腳本（以正規式為主）在 3 個 repo 上最多用了 5.09 秒（26.3 MB 的 repo）與 423 MiB（另一個 8.9 MB 的 repo）。60 秒與 1 GiB 是執行這項實驗的 agent 自訂的門檻，Phase 1 要重新確認。量測時跳過了大於 1 MB 的單一檔案（`gaps/g12-census.md` §3.8）。 |
-| AC-17 | repo 內沒有 copyleft 或自訂授權語料的字串，沒有授權不明的規則或詞表。若採授權方案 C，`reuse lint` 通過。 | CI 檢查。 | `verify/licences.md` C12、C13。 |
+| AC-17 | repo 內沒有 copyleft 或自訂授權語料的字串，沒有授權不明的規則或詞表。`reuse lint` 通過（授權方案 C 已採用，D1）。 | `reuse lint` 現在在本機執行；有 CI 之後放進 CI。 | `verify/licences.md` C12、C13。 |
 
-### 5.2 依擁有者決定的條件
+### 5.2 受擁有者決定影響的條件
 
 | ID | 條件 | 依據 |
 |---|---|---|
-| AC-18 | （D3 通過後）在母語內容設計師撰寫並標註的新 held-out 上，達到預先登錄的門檻。起點可以沿用 E1 的門檻：非詞彙缺陷召回 ≥ 0.50、clean 誤報率 ≤ 0.05、profile 題上 0 個 error 級發現。新 held-out 封存，每次發行只量一次。 | `experiments/e1-eval.md` §0.5、§14。 |
-| AC-19 | （D3 通過後）每個報出召回的類別至少有 104 個正例，才能報 ±10pp（p = 0.5 的最壞情況）。 | `verify/integration-evaluation.md` C2。 |
-| AC-20 | （D2 決定後）profile 開關在依該 profile 撰寫的 clean 文字上 0 次觸發。原型在 clean 題上是 0/160 [0.000, 0.023]。 | `experiments/e1-eval.md` §8。 |
+| AC-18 | 不在計畫內（D3 選 (c)，2026-12-17）。原本的條件：在母語內容設計師撰寫並標註的新 held-out 上，達到預先登錄的門檻，起點沿用 E1 的門檻（非詞彙缺陷召回 ≥ 0.50、clean 誤報率 ≤ 0.05、profile 題上 0 個 error 級發現），新 held-out 封存，每次發行只量一次。有預算時與母語 benchmark 一起重新打開（[roadmap.md](roadmap.md) 第 11 節）。內部開發集是寫規則時用的資料，在上面量到的數字會偏高（原型在開發集召回 30/30，到 held-out 是 0.482，見第 7 節），不能代替這一條。 | `experiments/e1-eval.md` §0.5、§14。 |
+| AC-19 | 不在計畫內（D3 選 (c)），理由同 AC-18。原本的條件：每個報出召回的類別至少有 104 個正例，才能報 ±10pp（p = 0.5 的最壞情況）。內部開發集報召回時仍照這個樣本數規劃，結果只當內部參考。 | `verify/integration-evaluation.md` C2。 |
+| AC-20 | profile 開關在依所選 profile 撰寫的 clean 文字上 0 次觸發。預設 profile 是 `formal`（D2，2026-12-17）。原型在 clean 題上是 0/160 [0.000, 0.023]，但那些題目依 E1 held-out 的參考風格（「你」或省略、全形冒號）撰寫，不是 `formal`。標籤沒有母語標註，結果只當內部參考（D3）。 | `experiments/e1-eval.md` §8。 |
 
 ## 6. 資料模型草圖
 
@@ -132,7 +132,7 @@ MVP 不證明召回夠高。Phase 0 的召回與精確度數字，標籤都來�
 | `examples` | 正例、反例、邊界案例，全部原創。 | §六 |
 | `sources` | 依據的原則與來源 ID，對應 [sources.md](../research/sources.md)。 | §六 |
 | `autofix` | 草案。`none`、`safe`（只限字元層與排版開關）、`suggest`。 | 原型的 `can_autofix`；ADR 0008 |
-| `needs_review` | 草案。是否需要語意或人工審查。 | §六 |
+| `needs_review` | 草案。是否需要語意或人工審查。路線上沒有語意審查層（D4），所以目前指人工審查。 | §六 |
 | `profile` | 只用於 profile 開關：所屬維度與各個值。 | ADR 0010 |
 | `since`、`deprecated` | 版本資訊。 | §六 |
 | `evidence` | 草案。量測摘要：語料版本、機會數、誤報數、區間、日期。 | ADR 0011 |
@@ -163,9 +163,9 @@ MVP 不證明召回夠高。Phase 0 的召回與精確度數字，標籤都來�
 
 | 欄位 | 說明 |
 |---|---|
-| `id`、`name` | 例如專案自訂的名稱。 |
+| `id`、`name` | 例如 `formal`／「正式」，或專案自訂的名稱。以慣例命名，不用公司名稱（ADR 0010）。 |
 | `switches` | 各維度的值：稱謂、「請」、冒號寬度、「！」、「之」、確認框問句標題、中英空格、「繼續／開始使用」。 |
-| `default` | 待 D2 決定。可能是「沒有預設，專案必須宣告」。 |
+| `default` | `formal`（D2，2026-12-17）。專案可以宣告其他 profile。`formal` 中其他五個開關的值在 Phase 2 依證據提出。 |
 | 專案覆寫 | 術語、嚴重度、例外、掃描與排除範圍（REQUIREMENTS §十）。 |
 
 ### 6.5 情境事實（候選欄位，Phase 1 設計並試行）
@@ -205,12 +205,12 @@ MVP 不證明召回夠高。Phase 0 的召回與精確度數字，標籤都來�
 
 ## 7. 已知限制
 
-- **召回沒有可靠數字。** E1 的判定是 PARTIAL（不穩、受標籤影響）：非詞彙缺陷召回 68/141 = 0.482 [0.397, 0.568]，clean 誤報 3/160 = 0.019 [0.004, 0.054]。排除撰寫者自己列出的 34 則爭議題後是 PASS。題目是合成的，標籤來自同一模型家族（`experiments/e1-eval.md` §5）。
+- **召回沒有可靠數字。** E1 的判定是 PARTIAL（不穩、受標籤影響）：非詞彙缺陷召回 68/141 = 0.482 [0.397, 0.568]，clean 誤報 3/160 = 0.019 [0.004, 0.054]。排除撰寫者自己列出的 34 則爭議題後是 PASS。題目是合成的，標籤來自同一模型家族（`experiments/e1-eval.md` §5）。D3 選 (c)，母語 held-out 不在計畫內，所以短期內也不會有可以對外使用的召回數字。
 - **過度貼合。** 原型在開發集上召回 30/30、誤報 0/72，到 held-out 變成 0.482 與 0.019。39 條規則中有 20 條在 E1-R1 主分析中沒有觸發（`experiments/e1-eval.md` §5、§7）。
 - **語意剩餘。** 需要理解意思的漏判占非詞彙缺陷的 12/141 = 0.085 [0.045, 0.144]，但 19 則「錯誤宣稱系統能力」中有 9 則屬於這類，是傷害最大的一類。MVP 抓不到。
 - **字元層召回很低。** LEAK-3 樣本上，F-min 單獨的召回是 0.004 [0.000, 0.013]；F-min 加中間詞表 v1（warning＋error）是 0.296 [0.207, 0.399]，屬暫定（`gaps/g5-lexical-middle.md`）。「沒有發現」不等於「沒有問題」。
 - **T3 精確度不高。** T3 候選是 UI 或內容的比例是 43/60 = 71.7% [58.6, 82.5]，只算 UI 是 31/60（`gaps/g12-census.md`）。所以 T3 只回報。
-- **預設 profile 未定。** 什麼算 clean、誤報率多少，都隨 profile 改變（`verify/critic.md` G2）。
+- **預設 profile 剛定，題目還沒重標。** 預設是 `formal`（D2，2026-12-17），但 Phase 0 的 held-out 依另一套參考風格（「你」或省略、全形冒號）標註。什麼算 clean、誤報率多少，都隨 profile 改變；依 `formal` 重標與重算之前，Phase 0 的 clean 誤報數字不代表 `formal` 下的結果（`verify/critic.md` G2）。
 - **效能只在小 repo 量過。** 最大 26.3 MB。60 秒可讀 140–350 MB 是外推，沒有實測（`gaps/g12-census.md` §3.8）。
 
 其他風險見 [risks.md](../research/risks.md)。
@@ -230,4 +230,5 @@ Phase 0 只有一份工作量估計，是判斷，不是量測（`experiments/e1
 | 合計 | 約 6.5–10 人週 |
 
 - 表中沒有擷取、CLI 與 CI 輸出的工作；報告也明說不含語意審查層與中國用語（用語層）。Phase 0 沒有估這些。
+- D3 選 (c)：表中的新 held-out（2–3 人週）不在計畫內。估計假設的兼任母語內容設計師，目前也沒有安排。所以合計不能直接拿來排程。Phase 0 沒有估沒有母語人力時的工作量。
 - 維護：同一份報告估計，活躍的專案每月約 1–2 天處理誤報回報與詞表更新。

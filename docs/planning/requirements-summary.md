@@ -2,7 +2,7 @@
 
 - 狀態：Phase 0 版本。
 - 證據日期：2026-12-16。
-- 相關文件：[待擁有者決定的事](decisions-needed.md)、[MVP 範圍](mvp.md)、[分階段計畫](roadmap.md)、[ADR 索引](../adr/README.md)、[研究文件索引](../research/README.md)、[進度](../PROGRESS.md)。
+- 相關文件：[擁有者的決定與待決事項](decisions-needed.md)、[MVP 範圍](mvp.md)、[分階段計畫](roadmap.md)、[ADR 索引](../adr/README.md)、[研究文件索引](../research/README.md)、[進度](../PROGRESS.md)。
 
 > 本文摘要專案擁有者提供的需求文件 `REQUIREMENTS.md`。原文屬 Phase 0 工作筆記（未公開），不在本 repo。這裡用自己的話概述各節的要求，並列出回應各節的文件；摘要與原文不一致時，以原文為準。其他文件寫的「REQUIREMENTS §十七」「需求文件 §十一」，都是指原文的章節編號。
 

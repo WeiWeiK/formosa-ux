@@ -1,7 +1,7 @@
 # 授權分析
 
-- 狀態：Phase 0 研究結果。授權方案尚未決定，等擁有者裁定（[ADR 0012](../adr/0012-licensing.md)，Proposed — needs owner decision）。
-- 證據日期：2026-12-16。
+- 狀態：Phase 0 研究結果。擁有者在 2026-12-17 選了方案 C（D1），[ADR 0012](../adr/0012-licensing.md) 改為 Accepted。決定見第 2.4 節，已做的步驟見第 2.5 節，仍待決的事見第 8.1 節；其他各節是 Phase 0 的研究結果。
+- 證據日期：2026-12-16。決定日期：2026-12-17。
 - 本文件不是法律意見。涉及法律判斷的地方（例如「是否構成改作」「是否受著作權保護」）標為「推論」或 UNKNOWN。
 - 證據出處：Phase 0 工作筆記（Phase 0 working notes，未公開），以檔名與節次標示，例如 `verify/licences.md` C13。
   - 主要依據是 round 2 的授權查核 `verify/licences.md`（下文的 C1–C14、X1–X5、S1、S2.x 都指這份檔案的節次）。
@@ -12,11 +12,11 @@
 ## 1. 摘要
 
 1. **只用 MIT 不夠。** 程式碼、書面規範、規則與用語資料、評估語料的性質不同，應分開授權（C13，CONFIRMED）。
-2. **五個方案，建議方案 C。**
+2. **五個方案；擁有者選了方案 C（2026-12-17）。**
    - 方案 A–E 見第 2.3 節。
-   - 協調者建議方案 C：程式碼維持 MIT；書面規範與規則、用語資料用 CC BY 4.0；評估語料只有在 100% 原創時才用 CC0 1.0；以 REUSE 3.3 管理。
-   - 若擁有者重視明示的專利授權，替代方案是方案 D（程式碼改用 Apache-2.0）。
-   - 要在接受第一個外部 PR 之前決定。
+   - 方案 C 是協調者的建議：程式碼維持 MIT；書面規範與規則、用語資料用 CC BY 4.0；評估語料只有在 100% 原創時才用 CC0 1.0；以 REUSE 3.3 管理。決定與已做的步驟見第 2.4、2.5 節。
+   - 當時列的替代方案是方案 D（程式碼改用 Apache-2.0），適用於重視明示專利授權的情況；擁有者沒有選。
+   - 決定在接受任何外部 PR 之前做出。
 3. **能改寫進 repo 的第三方內容不多，而且幾乎都要顯名或保留聲明。** 例如樂詞網的 OGDL 版 CSV、行政院《文書處理手冊》（OGDL）、Microsoft Win32 UX 指南與 Writing Style Guide 封存快照（CC BY 4.0）、Carbon 封存 repo（Apache-2.0）、GOV.UK 與幾個 MIT 授權的設計系統、Unicode 資料（Unicode-3.0）、OpenCC 字典（Apache-2.0）。見第 3.2 節。
 4. **許多權威來源只能引用。** 教育部辭典（CC BY-ND 3.0 台灣版）、教育部《重訂標點符號手冊》（CC BY-NC-ND 2.5 台灣版）、Microsoft 繁體中文風格指南（沒有授權，只有使用條款），以及 Apple、Google、Atlassian、Polaris 等。CC BY-SA、GPL、AGPL、BY-ND、BY-NC 的內容一律不入庫（C13）。見第 3.3、3.4 節。
 5. **量誤報用的「乾淨層」語料幾乎都是 copyleft 或自訂授權。** 53,332 條中有 49,523 條（92.9%）屬 AGPL／GPL、MPL-2.0 或自訂授權（C12，全數計算）。這些字串只能當內部影子語料：依固定 commit 在測試時下載，不入庫，只公布彙總數字。
@@ -28,7 +28,7 @@
 
 ### 2.1 現況
 
-- Phase 0 文件入庫前，repo 只有 `README.md` 與 `LICENSE` 兩個檔；`LICENSE` 是 MIT 全文，至今仍是唯一的授權檔。
+- Phase 0 文件入庫前，repo 只有 `README.md` 與 `LICENSE` 兩個檔；`LICENSE` 是 MIT 全文。2026-12-17 依方案 C 另外加上 `LICENSES/` 與 `REUSE.toml`（第 2.5 節）；根目錄的 `LICENSE` 沒有改。
 - MIT 的授權標的寫的是軟體與相關文件檔案。用在純資料或語料上，字面不貼切，但不是不能用。MIT 沒有明示專利授權（C13）。
 - 「全部 MIT」實際上做不到。只要收錄樂詞網（OGDL）、Unicode 或 Apache-2.0 的資料，這些檔案就要保留自己的授權與顯名（C13 方案 A）。
 - OGDL 的顯名義務跟著再轉授權的受領人走。把資料改標 MIT 不會解除這項義務（C1，推論）。
@@ -67,14 +67,15 @@
 - CC BY-SA、GPL、AGPL、BY-ND、BY-NC 的內容一律不入庫。
 - 若要防止書面規範被改寫後冒稱是同一份規範，可以用名稱與商標政策處理，不必用 ND 授權。ND 會擋掉翻譯與在地改寫。
 
-### 2.4 協調者的建議
+### 2.4 決定：方案 C
 
-**建議：方案 C。**
+**擁有者在 2026-12-17 選了方案 C**，也就是協調者原本的建議。
 
-- 程式碼：MIT，維持現狀。
+- 程式碼：MIT，維持現狀。根目錄的 `LICENSE` 不變。
 - 書面規範、規則與用語資料：CC BY 4.0。樂詞網衍生的內容照樣依 OGDL 附件格式顯名；以 CC BY 4.0 散布，依 OGDL 第 4.2 條視為合規。
 - 評估語料：只有 100% 原創時才用 CC0 1.0。含任何第三方字串或樂詞網內容的語料不能用 CC0。
-- 管理：REUSE 3.3（`LICENSES/`、`REUSE.toml`，CI 執行 `reuse lint`）。
+- 第三方資料保留原授權。OGDL-Taiwan-1.0、Unicode-3.0、Apache-2.0 的全文，等真的收錄這類資料時才加進 `LICENSES/`。
+- 管理：REUSE 3.3（`LICENSES/`、`REUSE.toml`）。`reuse lint` 現在在本機執行，有 CI 之後放進 CI。
 
 **理由（依 C13 的證據）：**
 
@@ -89,27 +90,36 @@
 - 兩種以上的授權要用 REUSE 管理。
 - 目前還沒有一份語料確認符合 CC0 的條件（見第 5.2、5.3 節）。
 
-**替代：方案 D（程式碼改用 Apache-2.0）。** 適用於擁有者認為明示的專利授權重要的情況。
+**當時的替代方案：方案 D（程式碼改用 Apache-2.0）。** 適用於擁有者認為明示的專利授權重要的情況；擁有者沒有選。
 
 - 優點：明示專利授權與貢獻者專利授權；企業法務較熟悉；NOTICE 機制可以集中放第三方顯名。
 - 代價：與 GPLv2-only 專案不相容；修改的檔案要標示變更。
 - 從 MIT 改成 Apache-2.0 需要全部既有貢獻者同意。現在貢獻者少，改的成本最低，越晚越高（`verify/licences.md` 新風險 8）。
 
-**時點：** 要在接受第一個外部 PR 之前定案（`verify/critic.md` 第 9 節第 1 點）。
+**時點：** 在接受任何外部 PR 之前定案（`verify/critic.md` 第 9 節第 1 點）。之後要改程式碼授權，仍要全部既有貢獻者同意。
 
-**狀態：** Proposed — needs owner decision。決策寫在 [ADR 0012](../adr/0012-licensing.md)（另見 [ADR 索引](../adr/README.md)）；待決事項見 [decisions-needed.md](../planning/decisions-needed.md)。
+**狀態：** Accepted（2026-12-17）。決策寫在 [ADR 0012](../adr/0012-licensing.md)（另見 [ADR 索引](../adr/README.md)）；仍待決的細節見第 2.5、8.1 節與 [decisions-needed.md](../planning/decisions-needed.md)。要改這個決定，依 ADR 索引的規則寫一份新的 ADR 取代 0012。
 
-### 2.5 選定之後要做的事（以方案 C 為例）
+### 2.5 選定之後要做的事
 
-1. 根目錄 `LICENSE` 維持 MIT。GitHub 首頁顯示的授權由根目錄的 `LICENSE` 決定（C13）：
+1. **已完成（2026-12-17）：根目錄 `LICENSE` 維持 MIT。** GitHub 首頁顯示的授權由根目錄的 `LICENSE` 決定（C13），所以首頁仍顯示 MIT：
    - `MicrosoftDocs/win32` 根目錄放 CC BY 4.0，另放 `LICENSE-CODE`（MIT），GitHub 顯示 CC-BY-4.0。
    - `fsfe/reuse-tool` 只用 `LICENSES/` 與 `REUSE.toml`，GitHub API 的授權欄是 null。
-2. `LICENSES/` 放各授權全文：MIT、CC-BY-4.0、CC0-1.0。收錄樂詞網、Unicode 或 Apache-2.0 資料時，再加 OGDL-Taiwan-1.0、Unicode-3.0、Apache-2.0。這些都是 SPDX id；`OGDL-Taiwan-1.0` 在 SPDX 清單內，但不是 OSI 核可的授權（C1）。
-3. `REUSE.toml` 依路徑標示授權，CI 執行 `reuse lint`。
-4. 第三方顯名由程式依資料檔的出處欄位產生，OGDL 照附件格式。OGDL 對顯名錯誤的後果重（自始不取得授權），手寫容易出錯（`verify/licences.md` 新風險 10）。
+2. **已完成（2026-12-17）：`LICENSES/` 放授權全文。** REUSE 3.3 不允許放沒有任何檔案使用的授權全文，所以現在只有 CC-BY-4.0（文件用）。MIT 與 CC0-1.0 的全文，等第一個 MIT 程式碼檔、第一份 CC0 原創語料加入時再放；收錄樂詞網、Unicode 或 Apache-2.0 資料時，再加 OGDL-Taiwan-1.0、Unicode-3.0、Apache-2.0。這些都是 SPDX id；`OGDL-Taiwan-1.0` 在 SPDX 清單內，但不是 OSI 核可的授權（C1）。
+3. **已完成（2026-12-17）：`REUSE.toml` 依路徑標示授權。** `reuse lint` 現在在本機執行；repo 還沒有 CI，有 CI 之後放進 CI。現在的對照：
+
+   | 路徑 | 授權 |
+   |---|---|
+   | `docs/**`、`README.md`、`AGENTS.md` | CC-BY-4.0 |
+   | `LICENSE` | 不另外標示。它就是 MIT 全文；REUSE 3.3 的 Covered Files 不含根目錄的 `LICENSE`，`reuse lint` 不檢查它。若 `reuse lint` 要求標示，就標為 MIT |
+
+   - 每筆標示的著作權行都是「2026 LambertWayne Tech Ltd.」，與根目錄的 `LICENSE` 相同。
+   - 文件中附出處的簡短引文，仍依原權利人的條件使用，不因這份對照變成 CC BY 4.0（見[研究文件索引](README.md)與 ADR 0012）。
+   - 還不存在的路徑不先寫進 `REUSE.toml`。日後的對照依 ADR 0012：程式碼 MIT；規則與用語資料 CC-BY-4.0；原創的評估語料 CC0-1.0；從第三方衍生的資料逐檔保留原授權。
+4. 第三方顯名由程式依資料檔的出處欄位產生，OGDL 照附件格式。OGDL 對顯名錯誤的後果重（自始不取得授權），手寫容易出錯（`verify/licences.md` 新風險 10）。收錄第一份第三方資料時要有。
 5. 來源清單以授權原文為準，不能只看套件 metadata 或 GitHub 的授權欄。carbon-website、twlint、eslint-plugin-i18next、cuimao-translator、cn-tw-terms 都有 metadata 與授權檔不一致的情形（`verify/licences.md` 新風險 6）。
 
-C13 沒有分析、ADR 要寫明的細節：
+C13 沒有分析、還沒決定的邊界。加入第一個這類檔案時決定，記在 ADR 0012：
 
 - JSON Schema 檔、規則 ID 清單，以及由規則資料產生的匯出檔（Vale、Weblate、Crowdin），各算程式碼還是資料。
 - 書面規範裡的正誤例句與評估語料的界線。同一句話若同時放在兩處，會落在兩種授權下。
@@ -207,6 +217,9 @@ Phase 0 工作筆記裡有一些檔案不能進公開 repo（`verify/critic.md` 
 - 沒有授權的 UIMC 程式與詞表。
 - codex 產生的題目。E1 held-out 的 360 則目前都不入庫，只以 ID 引用（第 5.3 節）。
 - G5 的中間層詞表 v1。設計與量測寫在 [experiments/g5-lexical-middle-layer.md](experiments/g5-lexical-middle-layer.md)，詞表本身不入庫。
+- G12 個人專案的名稱、commit 與代號對照。公開文件用 P01–P22 代表個人開發者的 repo，只列層別、授權與通道。
+
+Phase 0 的推送（commit a624fa3）照這份清單做，O3 的 Phase 0 部分因此定案（[decisions-needed.md](../planning/decisions-needed.md)）。
 
 ## 4. 顯名與聲明義務
 
@@ -214,12 +227,12 @@ Phase 0 工作筆記裡有一些檔案不能進公開 repo（`verify/critic.md` 
 |---|---|---|---|---|
 | OGDL-Taiwan-1.0 | 依附件格式顯名，共三段：提供機關、年份與資料集名稱及版本；一句釋出聲明；條款網址。未依附件顯名，視為自始未取得授權（第 3.2 條）。顯名義務跟著再轉授權的受領人（第 1.2 條）。另有賠償責任條款（第 6.3 條：使用者因故意或過失致機關受損時要賠償），CC BY 4.0 與 MIT 沒有這類條款 | 樂詞網 OGDL CSV；行政院《文書處理手冊》；中華郵政 3 碼區號 | 資料檔另標 `OGDL-Taiwan-1.0`，或依第 4.2 條以 CC BY 4.0 散布，同時保留 OGDL 顯名；不能用 CC0。顯名文字由程式依附件格式產生 | C1；C13；`verify/licences.md` 新風險 10 |
 | 樂詞網網站宣告（[`terms.naer.edu.tw/mysite/about/2/`](https://terms.naer.edu.tw/mysite/about/2/)） | 應註明出處。全文沒有提到 OGDL，也沒有 CC BY 4.0 相容條款。另有三項 OGDL 沒有的條件：機關特別聲明的著作與非國教院權利所有的著作要另經同意；不得侵害第三人著作人格權；不得惡意變更，展示資訊與原資料不符時使用者自負民刑事責任 | `terms.naer.edu.tw` 下載頁的 ODS | 不用 ODS 當來源，改用 OGDL CSV | C1；`gaps/g5-lexical-middle.md` §3 |
-| CC BY 4.0 | 標示出處並保留聲明；不含專利與商標（第 2(b)(2) 條） | Win32 UX、Writing Style Guide 快照、webguide 規範、libaddressinput 資料；方案 B–E 下 Formosa 自己的規範與資料 | 來源清單記錄原作、授權與網址；不暗示原作者背書 | C5；C13 |
+| CC BY 4.0 | 標示出處並保留聲明；不含專利與商標（第 2(b)(2) 條） | Win32 UX、Writing Style Guide 快照、webguide 規範、libaddressinput 資料；方案 C（已採用）下 Formosa 自己的規範與資料 | 來源清單記錄原作、授權與網址；不暗示原作者背書 | C5；C13 |
 | Apache-2.0 | 附授權全文（第 4(a) 條）；修改的檔案加註變更（4(b)）；保留原有著作權聲明（4(c)）；原作品附有 NOTICE 時要一併轉載（4(d)） | Carbon 封存 repo（沒有 NOTICE）；OpenCC（沒有 NOTICE）；Cloudscape 字串（有一行 NOTICE）；AOSP 字串（是否有 NOTICE 未查） | `LICENSES/Apache-2.0.txt`；修改處標示；Cloudscape 的 NOTICE 一併收錄 | C7；X2；C6；`verify/style-locale-content.md` §16 |
 | MIT | 著作權與授權聲明要隨所有副本或主要部分 | VS Code 語言包（GitHub API 顯示 NOASSERTION，`LICENSE.md` 是 MIT）、PDIS、第 3.2 節的設計系統 repo、兩份 MIT 詞表 | 保留原著作權行 | C12；S2.30 |
 | Unicode-3.0 | 聲明要隨所有副本，或出現在相關文件中；不得以權利人名義宣傳；Unicode 名稱與標誌是商標 | Unihan（F-min R1 與 S2′ 字集的來源）、CLDR 資料 | 在 NOTICE 附 [Unicode 聲明](https://www.unicode.org/license.txt) | C8 |
 | W3C Software and Document License 2023 | 附完整 NOTICE 與變更聲明 | clreq | 同左 | S1 |
-| CC0 1.0 | 沒有顯名條件；不授予專利（第 4(a) 條） | Common Voice zh-TW 句子；方案 C 下 Formosa 的原創語料 | 仍在來源清單記錄 commit，以便重現 | C13；S2.20；`dossiers/terminology-data.md` |
+| CC0 1.0 | 沒有顯名條件；不授予專利（第 4(a) 條） | Common Voice zh-TW 句子；方案 C（已採用）下 Formosa 的原創語料 | 仍在來源清單記錄 commit，以便重現 | C13；S2.20；`dossiers/terminology-data.md` |
 
 其他顯名注意：
 
@@ -255,7 +268,7 @@ round 1 的量測語料有 16 個專案、222,493 條 zh-TW 字串。C12 依查�
   - Element 是三選一的多重授權。
   - Home Assistant core 根目錄沒有 NOTICE 檔；Zulip 與 Mattermost 有。
 - 其他已確認的細節：Grafana 的 `public/locales` 不在它的 Apache-2.0 例外清單內；Mattermost 的 `server/i18n/` 與 `webapp/` 是 Apache-2.0；GitLab 只有 `doc/`、`ee/`、`jh/` 以外是 MIT，`doc/` 是 CC BY-SA 4.0（C12）。
-- 是否保留這份內部影子語料做回歸測試，由擁有者決定（`verify/critic.md` 第 9 節第 12 點）。
+- 是否保留這份內部影子語料做迴歸測試，由擁有者決定（`verify/critic.md` 第 9 節第 12 點）。
 
 ### 5.2 可公開的「不應被標記」語料（P5）
 
@@ -287,19 +300,19 @@ Common Voice 的說明：
   - Claude 撰寫 180 則。
   - codex 依 Claude 寫的規格產生 180 則：176 則原樣，4 則經 Claude 修改。
 - **codex 產出的使用條款沒有查證，狀態 UNKNOWN。** 入庫前要擁有者確認條款，或改由人工重寫（`verify/critic.md` 第 9 節第 3 點）。
-- Claude 撰寫的 180 則等授權方案決定後再處理。目前兩部分都不放進 repo，只以 ID 引用。
+- 授權方案已定（方案 C，2026-12-17）。Claude 撰寫的 180 則要不要公開還沒決定；要以 CC0 1.0 公開，先確認 100% 原創（見下方的原創性比對）。D3 選 (c) 之後，公開 E1 題目不再是任何對外品質宣稱的前提。目前兩部分都不放進 repo，只以 ID 引用。
 - **原創性比對**（`experiments/e1-heldout.md` §6.4）：撰寫者用程式比對過 round 1 的 probe 集、REQUIREMENTS 的範例與量測語料。
   - 與量測語料（AGPL／GPL）比對，最後有 15/360 則完全相同，全部是 6 個字以內的通用短標籤。
   - 這麼短的標籤是否受著作權保護，屬法律判斷（UNKNOWN）。
-  - 方案 C 要求 CC0 語料 100% 原創。入庫前應做同樣的比對，並決定如何處理這類通用短標籤（推論）。
+  - 方案 C（已採用）要求 CC0 語料 100% 原創。入庫前應做同樣的比對，並決定如何處理這類通用短標籤（推論）。
 - **G5 中間層詞表 v1（195 筆）**：詞條由 G5 代理自寫。其中 71 筆的建議詞與樂詞網臺灣欄相同，這些筆加註 OGDL 顯名。Phase 0 不入庫（`gaps/g5-lexical-middle.md` §4）。
 - **F-min 與 S2′ 字集**：由 Unihan 18.0.0 計算（R1 1,903 字；S2′ 281 字）。隨 Formosa 散布時附 Unicode-3.0 聲明（C8；`experiments/e2-lexical.md` §5.2）。
 
 ### 5.4 新的人工撰寫語料
 
-- 依 Phase 0 的結論，公開任何品質宣稱之前，要有至少兩位臺灣母語內容設計師撰寫並標註的新 held-out。設計與預算見 [decisions-needed.md](../planning/decisions-needed.md)。
-- 在方案 C 下，這份語料要能以 CC0 1.0 釋出，所以撰寫與標註的委託要事先寫明授權（推論）。
-- 不得以任何第三方字串或樂詞網內容為底稿（C13 方案 C 的條件）。
+- Phase 0 的結論是：公開任何品質宣稱之前，要有至少兩位臺灣母語內容設計師撰寫並標註的新 held-out。擁有者在 2026-12-17 選了 D3 的 (c)，不出預算，所以這份語料不在計畫內，也不做對外的品質宣稱；有預算時才重新打開（[decisions-needed.md](../planning/decisions-needed.md)、[roadmap.md](../planning/roadmap.md) 第 11 節）。
+- 若日後委託撰寫：方案 C 已採用，這份語料要能以 CC0 1.0 釋出，所以撰寫與標註的委託要事先寫明授權（推論）。
+- 不得以任何第三方字串或樂詞網內容為底稿（C13 方案 C 的條件）。專案自己寫、想以 CC0 釋出的語料也一樣。
 
 ## 6. 執行期相依套件與規則匯出
 
@@ -330,8 +343,8 @@ Common Voice 的說明：
 
 **規則匯出**（Vale 規則包、Crowdin Enterprise 自訂 QA、Weblate 自訂檢查、AI QA 的風格指南輸入）
 
-- 匯出檔由 Formosa 的規則資料產生，帶著規則資料的授權。方案 B–E 下是 CC BY 4.0，下游要顯名（C13 方案 B 的代價）。
-- Weblate 是 GPL-3.0（`gaps/g11-competitors.md` §2.1）。依 FSF 的相容性判斷，MIT 與 CC BY 4.0 都與 GPL 相容，Apache-2.0 與 GPLv3 相容。所以三種程式碼授權選項都不妨礙提供 Weblate 檢查（推論，依 C13）。
+- 匯出檔由 Formosa 的規則資料產生。它算程式碼還是資料還沒決定（第 2.5 節）；若算資料，就帶著規則資料的 CC BY 4.0，下游要顯名（C13 方案 B 的代價）。
+- Weblate 是 GPL-3.0（`gaps/g11-competitors.md` §2.1）。依 FSF 的相容性判斷，MIT 與 CC BY 4.0 都與 GPL 相容，所以採用的方案 C 不妨礙提供 Weblate 檢查（推論，依 C13）。
 
 ## 7. 名稱與商標
 
@@ -368,16 +381,19 @@ Common Voice 的說明：
 
 這裡只列與授權和名稱有關的決定，順序依協調者整理的擁有者決策清單。完整的選項、建議與各自阻擋的工作見 [decisions-needed.md](../planning/decisions-needed.md)。
 
-1. **授權方案**：方案 A–E，建議 C，替代 D。要在接受外部 PR 之前決定。它決定 `LICENSES/`、`REUSE.toml` 與資料檔的授權標示。
-2. **codex 產生的 180 則**：確認使用條款後入庫，或改由人工重寫。
-3. **商標檢索**：發布套件之前。
-4. **對外聯絡**（以後才做，每一項都要事先同意，`verify/critic.md` 第 9 節第 7 點；`experiments/e2-lexical.md` §5.2）：
+1. **授權方案：已決定（2026-12-17）。** 方案 C，ADR 0012 Accepted；`LICENSES/` 與 `REUSE.toml` 已加上（第 2.4、2.5 節）。還沒決定的是：
+   - 第 2.5 節的邊界檔案：JSON Schema、規則 ID 清單、匯出檔、同時出現在規範與語料中的例句。加入第一個這類檔案時決定，記在 ADR 0012。
+   - 貢獻者條款：第一輪曾提議 DCO，第二輪的授權查核沒有分析（ADR 0012）。
+   - Claude 撰寫的 180 則要不要公開（第 5.3 節）。
+2. **codex 產生的 180 則**：確認使用條款後入庫，或改由人工重寫（D5，仍待決）。D3 選 (c) 之後，公開 E1 題目不再是任何對外品質宣稱的前提，優先度降低。
+3. **商標檢索**：發布套件之前（D7，仍待決）。
+4. **對外聯絡**（D8，仍待決；以後才做，每一項都要事先同意，`verify/critic.md` 第 9 節第 7 點；`experiments/e2-lexical.md` §5.2）：
    - zhtw-mcp 維護者：在 `THIRD-PARTY-NOTICES.md` 補上 de-ai-tone 與 voice-guard-zhtw 的出處。
    - UIMC 作者：授權。
    - 國教院：電子計算機名詞（15416）CSV 與 ODS 的差異。其他三表已由 G5 比對解決（`gaps/g5-lexical-middle.md` §3）。
    - l10n.tw：授權意圖。
    - 教育部：只取詞目是否算修改個別條目。
-5. **內部影子語料**：是否保留 AGPL／GPL 語料做回歸測試（只在測試時下載，不入庫）。
+5. **內部影子語料**：是否保留 AGPL／GPL 語料做迴歸測試（只在測試時下載，不入庫）（D9，仍待決）。
 
 ### 8.2 法律判斷（UNKNOWN，本文件無法決定）
 
@@ -422,5 +438,5 @@ Common Voice 的說明：
 - [風險清單](risks.md)
 - [假設清單](assumptions.md)
 - [ADR 索引](../adr/README.md)；[ADR 0012 授權](../adr/0012-licensing.md)
-- [待擁有者決定的事項](../planning/decisions-needed.md)
+- [擁有者的決定與待決事項](../planning/decisions-needed.md)
 - 實驗：[E1](experiments/e1-ui-role-rules.md)、[E2](experiments/e2-lexical-backend.md)、[G5](experiments/g5-lexical-middle-layer.md)、[G16](experiments/g16-principles.md)

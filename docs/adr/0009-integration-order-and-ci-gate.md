@@ -2,9 +2,9 @@
 
 | 欄位 | 內容 |
 |---|---|
-| 狀態 | Proposed |
-| 日期 | 2026-12-16（Phase 0 證據日期） |
-| 決策者 | 專案擁有者（尚未確認） |
+| 狀態 | Accepted（2026-12-17）。專案擁有者在 Phase 0 追蹤項目上照提案接受（O4），沒有另選方案，所以接受的是本 ADR 建議的方案 B；並依 D4（先不做外部 LLM 實驗）加註後果。CI 原生格式放在 MVP 還是 Phase 4 仍待決定（O2）。 |
+| 日期 | 2026-12-17（接受）；證據日期 2026-12-16 |
+| 決策者 | 專案擁有者 |
 | 取代 | 無 |
 | 相關 | ADR 0002、0003、0004、0007、0008、0011；需求文件 §八、§九、§十三 |
 
@@ -25,10 +25,10 @@
 - 優點：直接進入 AI 生成流程。
 - 缺點：agent 是否載入、是否遵守都無法確認；MCP 的協定剛做過破壞性改版。
 
-### 方案 B：先做 CLI 與 CI，agent 端只做薄的建議性整合（建議）
+### 方案 B：先做 CLI 與 CI，agent 端只做薄的建議性整合（建議，已採用）
 
 - 優點：CI 是唯一能驗證的關卡；所有其他整合都只是呼叫 CLI。
-- 缺點：AI 在生成「當下」取得規範的效果較弱，要靠 AGENTS.md 與 skill 補。
+- 缺點：AI 在生成「當下」取得規範的效果較弱，要靠 AGENTS.md 與 skill 補；而它們補了多少，沒有量測（G6 不執行，見下方「D4 的後果」）。
 
 ### 方案 C：先做 IDE 外掛（LSP、VS Code 擴充）
 
@@ -65,7 +65,7 @@
 
 - Claude Code：預算是 context 的 1%；description 加 `when_to_use` 截在 1,536 字元；超出預算時從「最少被叫用」的 skill 開始拿掉描述。剛安裝的 skill 最先受影響。
 - Codex：預算 2%，description 上限 1,024 字元，後備預算 8,000 字元。超出時先以 round-robin 平均截短所有描述；只有連名稱都放不下時才移除全部描述。第一輪寫的「超出就全部移除」已被修正。
-- Codex 以「UTF-8 位元組數除以 4」估 token，中文描述每個字的成本約是英文的 3 倍。中文或英文描述哪個比較容易觸發：UNKNOWN（`verify/critic.md` G6）。
+- Codex 以「UTF-8 位元組數除以 4」估 token，中文描述每個字的成本約是英文的 3 倍。中文或英文描述哪個比較容易觸發：UNKNOWN（`verify/critic.md` G6）。擁有者決定先不做 G6（D4），這一點會維持 UNKNOWN。
 - Agent Skills 規格：name ≤ 64 字元、description ≤ 1,024、compatibility ≤ 500；啟動時約 100 token；SKILL.md 主體建議少於 5,000 token、500 行；規格沒有版本號。
 
 ### MCP（A4，VERIFIED）
@@ -99,17 +99,26 @@
    - GitLab Code Quality JSON：文件寫明目標分支也要產出報告。
    - SARIF 2.1.0：文件寫明上述上限與「私有 repo 需要付費功能」。
    - 以 baseline 檔記錄既有問題，讓舊 repo 可以先不擋舊問題。
-4. **薄的 skill**：只放流程，不放規則；同時放在 `.agents/skills/` 與 `.claude/skills/`。description 短，前面放英文關鍵字，再加中文關鍵字。
+4. **薄的 skill**：只放流程，不放規則；同時放在 `.agents/skills/` 與 `.claude/skills/`。description 短，前面放英文關鍵字，再加中文關鍵字。這是依 E4、E5 的描述預算做的判斷，沒有觸發率的量測。
 5. **MCP 延後**：協定剛做過破壞性改版。之後若做，只做 CLI 的薄包裝（本機 stdio、一兩個工具、回傳與 CLI 相同的 JSON），用 Tier 1 SDK。
 6. **規則包匯出延後**：Vale、Weblate、Crowdin Enterprise（ADR 0002）。
 
 第一輪排序中的其他項目：pre-commit hook 設定檔（約 10 行，維護成本很低）與 agent hook 範本（只放文件，不自動安裝）可以隨第 3 項之後加入；LSP 與 VS Code 擴充延到更後面；REST API 與線上 Playground 第一版不做，因為要營運伺服器，與離線優先衝突。
+
+本 ADR 只定順序。CI 原生格式放在 MVP 還是 Phase 4，仍待專案擁有者決定（O2）；[mvp.md](../planning/mvp.md) 提議放在 Phase 4。
 
 **CI 是關卡**：
 
 - 只有 CI 重跑的結果可以擋合併。agent 自稱「已經檢查過」不算數。
 - agent 端的整合只是建議性的。在不受信任的專案中，agent 可能不載入它們（Gemini CLI、Zed、Junie 有信任閘門），這是預期行為。
 - 「使用者可見字串消失」的檢查放在 CI，因為需要基準版本（ADR 0008）。
+
+**D4 的後果**（2026-12-17）：專案擁有者決定先不做外部 LLM 實驗（D4 的選項 (c)），G4、G6、G7 都不執行（ADR 0011）。對本 ADR 的影響：
+
+- skill 與 AGENTS.md 片段只當建議性的整合，沒有效果的量測。文件與 README 不宣稱它們能改善生成品質。
+- skill 描述用哪種語言、多長，只能依 E4、E5 的預算證據判斷；觸發率維持 UNKNOWN。
+- 路線中沒有語意（LLM）層（ADR 0006、0008）。
+- 不為了實驗把專案內容送到其他模型服務（擁有者指派、在 repo 裡工作的開發 agent 不算在內）。只有擁有者重新明確同意時，才重新開啟這些實驗。
 
 **輸出的安全**：
 
@@ -119,13 +128,13 @@
 
 ## 放棄其他方案的理由
 
-- **方案 A**：無法驗證；MCP 的維護成本高。AGENTS.md 與 skill 仍會做，只是排在 CLI 之後，而且不當關卡。
+- **方案 A**：無法驗證；MCP 的維護成本高。AGENTS.md 與 skill 仍會做，只是排在 CLI 之後，而且不當關卡。D4 決定不做 G6 之後，也沒有證據顯示先做 agent 端能改善生成品質。
 - **方案 C**：維護面最大，延後。
 
 ## 影響與長期維護
 
 - 報告的 JSON Schema 是公開契約，要版本化（ADR 0002）。
-- 每種 CI 格式都要測試跳脫與上限處理。
+- 每種 CI 格式都要測試跳脫與上限處理。annotation 上限、CJK 顯示、SARIF 在私人 repo 的行為、GitLab 沒有 baseline 時的行為，要有線上測試 repo 才能實測；是否建立線上測試 repo，仍待專案擁有者決定（O3 未決的部分）。
 - skill 與 AGENTS.md 片段是靜態範本，CLI 指令改名時要一起改。各 agent 的載入行為變化很快（2026 年內就有多家改名或改行為），每個大版本都要重測。
 - 發布用的 action（若有）要以完整 SHA 釘選內部相依（ADR 0004）。
 
@@ -145,7 +154,7 @@
 
 ## 重新檢討的條件
 
-- G6 實驗（需要專案擁有者同意使用外部模型）量到 skill 或 AGENTS.md 對生成品質的效果。
+- 專案擁有者重新明確同意外部 LLM 實驗（D4 目前是不做），而 G6 量到 skill 或 AGENTS.md 對生成品質的效果。
 - MCP 規格穩定一個版本週期以上，且有使用者需要不能執行 shell 的 MCP client。
 - 主要 agent 改變 skill 或 AGENTS.md 的載入規則。
 - GitHub 或 GitLab 改變 annotation、SARIF 或 Code Quality 的限制。

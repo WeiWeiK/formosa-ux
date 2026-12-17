@@ -260,7 +260,7 @@ locator 缺陷另外記錄，與支持與否分開：URL 打不開、行號或�
   - TERM-001：「維護術語表」不要寫成國際共識。
 - **CONF-005 與 Win32 的例外衝突。** Win32 指南允許在具體標籤不可行時，確認框用 Yes／No 按鈕。CONF-005 擋「是」時，規則文件要記下這個例外。
 - **EMO-005 要保留真正里程碑的祝賀。** Google（Material 3）允許祝賀時用驚嘆號，Atlassian 允許慶祝成功。
-- **稱謂不設預設值。** #15 CONTESTED，加上 zh-TW 本來就要在「你」「您」與省略之間選擇，支持 PROF-001 把稱謂做成 profile、不設預設值並保留「省略」選項。預設 profile 是擁有者決策（見 [待決事項](../../planning/decisions-needed.md)）。
+- **稱謂不設預設值。** #15 CONTESTED，加上 zh-TW 本來就要在「你」「您」與省略之間選擇，支持 PROF-001 把稱謂做成 profile、不設預設值並保留「省略」選項。預設 profile 是擁有者決策：2026-12-17 擁有者選了具名預設 `formal`（稱謂用「您」），「你」與省略仍以 profile 提供（見 [decisions-needed.md](../../planning/decisions-needed.md) D2）。
 - **#17 不能當 zh-TW 規則的依據。** 17b（字串拼接、占位符語序）適合放在另一類「原文與程式的 i18n 檢查」，但它也只有 Microsoft 與 GNOME 兩個組織。
 
 ## 8. 授權註記（給 ADR 的來源清單）
