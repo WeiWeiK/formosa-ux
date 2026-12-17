@@ -1,0 +1,164 @@
+{
+  "schema_version": "0.1.0",
+  "operations": {
+                  "delete_project": {
+                                      "description": "示意：刪除專案。",
+                                      "facts": {
+                                                 "destructive": {
+                                                                  "value": true,
+                                                                  "provenance": "declared"
+                                                                },
+                                                 "reversible": null,
+                                                 "cascade": {
+                                                              "value": true,
+                                                              "provenance": "declared"
+                                                            },
+                                                 "retention_period": {
+                                                                       "value": "P0D",
+                                                                       "provenance": "declared"
+                                                                     }
+                                               }
+                                    },
+                  "archive_project": {
+                                       "description": "示意：封存專案。",
+                                       "facts": {
+                                                  "destructive": {
+                                                                   "value": false,
+                                                                   "provenance": "declared"
+                                                                 },
+                                                  "reversible": {
+                                                                  "value": true,
+                                                                  "provenance": "declared"
+                                                                }
+                                                }
+                                     },
+                  "empty_trash": {
+                                   "description": "示意：清空垃圾桶。垃圾桶中的項目原本保留 30 天。",
+                                   "facts": {
+                                              "destructive": {
+                                                               "value": true,
+                                                               "provenance": "declared"
+                                                             },
+                                              "reversible": {
+                                                              "value": false,
+                                                              "provenance": "declared"
+                                                            },
+                                              "retention_period": {
+                                                                    "value": "P0D",
+                                                                    "provenance": "declared"
+                                                                  }
+                                            }
+                                 },
+                  "move_to_trash": {
+                                     "description": "示意：把檔案移到垃圾桶。",
+                                     "facts": {
+                                                "destructive": {
+                                                                 "value": true,
+                                                                 "provenance": "declared"
+                                                               },
+                                                "reversible": {
+                                                                "value": true,
+                                                                "provenance": "declared"
+                                                              },
+                                                "cascade": {
+                                                             "value": false,
+                                                             "provenance": "declared"
+                                                           },
+                                                "retention_period": {
+                                                                      "value": "P30D",
+                                                                      "provenance": "declared"
+                                                                    }
+                                              }
+                                   },
+                  "invite_member": {
+                                     "description": "示意：邀請成員。",
+                                     "facts": {
+                                                "sends_notification": {
+                                                                        "value": true,
+                                                                        "provenance": "declared"
+                                                                      },
+                                                "time_limit": {
+                                                                "value": "P7D",
+                                                                "provenance": "declared",
+                                                                "note": "示意：邀請在 7 天後失效。"
+                                                              }
+                                              }
+                                   },
+                  "request_login_code": {
+                                          "description": "示意：寄送登入驗證碼。",
+                                          "facts": {
+                                                     "sends_notification": {
+                                                                             "value": true,
+                                                                             "provenance": "declared"
+                                                                           },
+                                                     "time_limit": {
+                                                                     "value": "PT10M",
+                                                                     "provenance": "declared"
+                                                                   }
+                                                   }
+                                        },
+                  "start_plan": {
+                                  "description": "示意：開始付費方案。",
+                                  "facts": {
+                                             "auto_renews": {
+                                                              "value": true,
+                                                              "provenance": "declared"
+                                                            }
+                                           }
+                                },
+                  "upload_file.network_error": {
+                                                 "description": "示意：上傳時網路中斷。",
+                                                 "facts": {
+                                                            "retryable": {
+                                                                           "value": true,
+                                                                           "provenance": "declared"
+                                                                         }
+                                                          }
+                                               },
+                  "upload_file.too_large": {
+                                             "description": "示意：檔案超過大小上限。",
+                                             "facts": {
+                                                        "retryable": {
+                                                                       "value": false,
+                                                                       "provenance": "declared"
+                                                                     }
+                                                      }
+                                           }
+                },
+  "bindings": [
+                {
+                  "key": "projects.delete.confirm_body",
+                  "operation": "delete_project",
+                  "role": "confirm",
+                  "provenance": "declared"
+                },
+                {
+                  "key": "projects.delete.button",
+                  "operation": "delete_project",
+                  "role": "button",
+                  "provenance": "declared"
+                },
+                {
+                  "path": "src/components/InviteDialog.vue",
+                  "line": 12,
+                  "column": 9,
+                  "operation": "invite_member",
+                  "role": "help",
+                  "provenance": "declared"
+                },
+                {
+                  "path": "src/components/UploadNetworkError.vue",
+                  "operation": "upload_file.network_error",
+                  "role": "error",
+                  "provenance": "declared",
+                  "note": "示意：只寫 path 時，這個檔案中的字串都對到這個操作。"
+                },
+                {
+                  "key": "billing.plan.start",
+                  "operation": "start_plan",
+                  "role": null,
+                  "provenance": "declared",
+                  "note": "示意：只對到操作，不宣告角色。"
+                }
+              ]
+}

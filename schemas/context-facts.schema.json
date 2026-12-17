@@ -1,0 +1,230 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Formosa UX 情境事實宣告 v0.1.0",
+  "description": "專案層級的情境事實宣告（snake_case）：操作（operation）與它的事實，以及把 UI 字串（依語系 key 或檔案位置）連到操作與角色的對應（binding）。每個事實值與每筆對應都記來源：declared 是人宣告的；derived 是掃描器從程式碼推出的，要附程式碼位置、訊號與掃描器版本。只有 declared 對應上的 declared 事實算「已宣告」，讓缺少資訊層的規則執行；derived 的事實與對應只是建議，要人確認並改成 declared 才算數，本身不觸發任何發現，也不會觸發 error（ADR 0006 第 3 點）。檔案可能來自被掃描的 repo，字串一律視為不受信任。v0 沒有相容性承諾。",
+  "$comment": "本檔不列舉規則 ID，也不放例句。事實名稱都符合 rules.schema.json 的 fact_name（needs_facts）與 report.schema.json 的 factName 格式；事實名稱表只定在本檔。說明見 docs/planning/schemas-v0.md。",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "operations", "bindings"],
+  "properties": {
+    "schema_version": {"description": "本檔依據的 schema 版本。", "const": "0.1.0"},
+    "operations": {
+      "description": "操作 id 對操作。操作是 UI 字串描述的使用者動作或系統自動進行的處理，也可以是它的一種結果，例如某一種失敗；結果用 . 接在操作 id 後面，例如 upload_file.network_error。",
+      "type": "object",
+      "minProperties": 1,
+      "maxProperties": 10000,
+      "propertyNames": {"$ref": "#/$defs/operation_id"},
+      "additionalProperties": {"$ref": "#/$defs/operation"}
+    },
+    "bindings": {
+      "description": "UI 字串對操作與角色。依語系 key（key），或依檔案位置（path，可加 line、column）選字串，一筆只用一種。同一個字串只能有一筆對應，operation 要是 operations 中的 id；這兩點 JSON Schema 查不出來，由讀取本檔的程式檢查。",
+      "type": "array",
+      "maxItems": 100000,
+      "items": {"$ref": "#/$defs/binding"}
+    }
+  },
+  "$defs": {
+    "operation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["facts"],
+      "properties": {
+        "description": {
+          "$ref": "#/$defs/noControlChars",
+          "description": "操作的說明（給人看，zh-TW）。",
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 500
+        },
+        "facts": {"$ref": "#/$defs/facts"}
+      }
+    },
+    "facts": {
+      "description": "事實名稱對事實。v0 的事實表是封閉的，未定義的事實名稱不合格；新增事實時升 schema 的次版本號。沒有列出的事實就是沒有宣告，不寫 null。",
+      "type": "object",
+      "minProperties": 1,
+      "additionalProperties": false,
+      "properties": {
+        "destructive": {
+          "description": "操作完成後，會刪除或移除使用者的資料或物件，或把它們清空、重設成預設值，使用者在產品中不再看得到或用得到原來的內容。系統是否另外保留副本（例如軟刪除）不影響這個值，那由 reversible 與 retention_period 表示。值為 true 或 false。",
+          "$ref": "#/$defs/boolean_fact"
+        },
+        "reversible": {
+          "description": "操作的效果事後能不能在產品內復原：產品提供復原、從垃圾桶還原、取消封存這類功能，或使用者用一個相反的操作就能回到原狀而不失去任何內容。只能靠資料庫、備份或聯絡客服才能復原的，算 false。值為 true 或 false。",
+          "$ref": "#/$defs/boolean_fact"
+        },
+        "cascade": {
+          "description": "刪除或移除目標時，是否連帶刪除目標以外的資料，例如從屬的紀錄、附加的檔案或關聯項目；程式碼中的連帶刪除設定與資料庫的 ON DELETE CASCADE 都算。不刪除任何資料的操作為 false。值為 true 或 false。",
+          "$ref": "#/$defs/boolean_fact"
+        },
+        "auto_renews": {
+          "description": "有期限或計費週期的安排（訂閱方案、會員資格、付費期間、試用）到期時，是否不需要使用者動作就自動續期。值為 true 或 false。沒有期限或週期的安排不用這個事實。",
+          "$ref": "#/$defs/boolean_fact"
+        },
+        "sends_notification": {
+          "description": "操作是否讓產品經由目前畫面以外的管道發出訊息給使用者或其他人：電子郵件、簡訊、推播、作業系統或瀏覽器的通知，或產品內的通知匣。同一畫面上的提示（toast、flash）不算。值為 true 或 false。",
+          "$ref": "#/$defs/boolean_fact"
+        },
+        "time_limit": {
+          "description": "程式碼對操作或它的結果設下的時間限制，例如驗證碼、連結、權杖、工作階段或保留名額的有效期間。值是只用一個單位的 ISO 8601 期間（PT10M、P1D 這種寫法），none 表示沒有時間限制，variable 表示有限制、但長度取決於資料或設定。",
+          "$ref": "#/$defs/time_limit_fact"
+        },
+        "retention_period": {
+          "description": "操作刪除或移除的資料，系統還保留多久才真正刪除，例如垃圾桶或軟刪除之後的清除排程。P0D 表示立即刪除；其他期間是只用一個單位的 ISO 8601 期間；indefinite 表示沒有清除排程、一直保留；variable 表示長度取決於資料或設定。只看應用程式的程式碼與設定，不看基礎設施的備份。",
+          "$ref": "#/$defs/retention_period_fact"
+        },
+        "retryable": {
+          "description": "操作失敗後，不改任何輸入、稍後重做同一個操作是否可能成功，例如網路中斷、逾時或伺服器忙碌。因輸入、權限、狀態或資源不存在而失敗的，重做也不會成功，為 false。失敗原因不同時，分開宣告在代表各種失敗的操作上（操作 id 用 . 接上失敗的種類）。值為 true 或 false。",
+          "$ref": "#/$defs/boolean_fact"
+        }
+      }
+    },
+    "boolean_fact": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["value", "provenance"],
+      "properties": {
+        "value": {"type": "boolean"},
+        "provenance": {"$ref": "#/$defs/provenance"},
+        "derived_from": {"$ref": "#/$defs/derived_from"},
+        "note": {"$ref": "#/$defs/note"}
+      },
+      "allOf": [{"$ref": "#/$defs/provenance_rule"}]
+    },
+    "time_limit_fact": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["value", "provenance"],
+      "properties": {
+        "value": {
+          "description": "none、variable，或只用一個單位、大於 0 的 ISO 8601 期間。",
+          "type": "string",
+          "pattern": "^(?:none|variable|P[1-9][0-9]{0,5}[YMWD]|PT[1-9][0-9]{0,5}[HMS])$"
+        },
+        "provenance": {"$ref": "#/$defs/provenance"},
+        "derived_from": {"$ref": "#/$defs/derived_from"},
+        "note": {"$ref": "#/$defs/note"}
+      },
+      "allOf": [{"$ref": "#/$defs/provenance_rule"}]
+    },
+    "retention_period_fact": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["value", "provenance"],
+      "properties": {
+        "value": {
+          "description": "P0D（立即刪除）、indefinite、variable，或只用一個單位、大於 0 的 ISO 8601 期間。",
+          "type": "string",
+          "pattern": "^(?:indefinite|variable|P0D|P[1-9][0-9]{0,5}[YMWD]|PT[1-9][0-9]{0,5}[HMS])$"
+        },
+        "provenance": {"$ref": "#/$defs/provenance"},
+        "derived_from": {"$ref": "#/$defs/derived_from"},
+        "note": {"$ref": "#/$defs/note"}
+      },
+      "allOf": [{"$ref": "#/$defs/provenance_rule"}]
+    },
+    "provenance": {
+      "description": "declared：人宣告的，缺少資訊層的規則只認這種。derived：掃描器推出的建議，要有 derived_from，人確認後改成 declared 才算宣告（ADR 0006 第 3 點）。",
+      "enum": ["declared", "derived"]
+    },
+    "provenance_rule": {
+      "$comment": "derived 一定要有 derived_from；declared 不能有。人確認建議時改成 declared，同時拿掉 derived_from。",
+      "if": {"required": ["provenance"], "properties": {"provenance": {"const": "derived"}}},
+      "then": {"required": ["derived_from"]},
+      "else": {"properties": {"derived_from": false}}
+    },
+    "derived_from": {
+      "description": "推出的依據：程式碼中的位置、訊號名稱與掃描器的名稱及版本。",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["path", "line", "signal", "scanner"],
+      "properties": {
+        "path": {"$ref": "#/$defs/repo_path"},
+        "line": {"type": "integer", "minimum": 1},
+        "signal": {
+          "description": "掃描器內部的訊號名稱，例如 rails.dependent_destroy。",
+          "type": "string",
+          "maxLength": 64,
+          "pattern": "^[a-z][a-z0-9_]{0,31}(?:\\.[a-z0-9_]{1,31}){0,5}$"
+        },
+        "scanner": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["name", "version"],
+          "properties": {
+            "name": {"type": "string", "pattern": "^[a-z][a-z0-9-]{0,63}$"},
+            "version": {"$ref": "#/$defs/semver"}
+          }
+        }
+      }
+    },
+    "binding": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["operation", "role", "provenance"],
+      "properties": {
+        "key": {
+          "$ref": "#/$defs/noControlChars",
+          "description": "語系 key 的全名，各層以 . 相連；以中文字串當 key 的 i18n 呼叫，key 就是那個字串。同一個 key 在各語系檔中的字串都對到同一個操作。",
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        "path": {"$ref": "#/$defs/repo_path"},
+        "line": {"description": "path 中字串所在的行，1 起算。", "type": "integer", "minimum": 1},
+        "column": {
+          "description": "字串開頭所在的欄，1 起算，以 Unicode code point 計（與報告的位置單位相同）。",
+          "type": "integer",
+          "minimum": 1
+        },
+        "operation": {"$ref": "#/$defs/operation_id"},
+        "role": {
+          "description": "字串的 UI 角色。declared 的對應中，這是宣告的角色（ADR 0006 第 1 點的第 1 級）；null 表示不宣告角色，由其他來源決定。",
+          "type": ["string", "null"],
+          "pattern": "^[a-z][a-z0-9_]{0,31}$"
+        },
+        "provenance": {"$ref": "#/$defs/provenance"},
+        "derived_from": {"$ref": "#/$defs/derived_from"},
+        "note": {"$ref": "#/$defs/note"}
+      },
+      "allOf": [
+        {"$ref": "#/$defs/provenance_rule"},
+        {
+          "$comment": "選字串的方式只用一種：有 key 就不能有 path、line、column；沒有 key 就要有 path。",
+          "if": {"required": ["key"]},
+          "then": {"properties": {"path": false, "line": false, "column": false}},
+          "else": {"required": ["path"]}
+        },
+        {"if": {"required": ["column"]}, "then": {"required": ["line"]}}
+      ]
+    },
+    "operation_id": {
+      "description": "snake_case，可用 . 分成最多 8 段。",
+      "type": "string",
+      "maxLength": 128,
+      "pattern": "^[a-z][a-z0-9_]{0,63}(?:\\.[a-z][a-z0-9_]{0,63}){0,7}$"
+    },
+    "note": {
+      "$ref": "#/$defs/noControlChars",
+      "description": "給人看的備註（zh-TW），例如宣告的依據。",
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 500
+    },
+    "repo_path": {
+      "description": "相對於 repo 根目錄、以 / 分隔的路徑，不含 . 與 .. 這兩種路徑段，也不得含控制字元。",
+      "type": "string",
+      "maxLength": 4096,
+      "pattern": "^[^/\\u0000-\\u001f\\u007f-\\u009f\\u2028\\u2029\\u202a-\\u202e\\u2066-\\u2069]+(?:/[^/\\u0000-\\u001f\\u007f-\\u009f\\u2028\\u2029\\u202a-\\u202e\\u2066-\\u2069]+)*$",
+      "not": {"type": "string", "pattern": "^(?:[^/]*/)*\\.\\.?(?:/[^/]*)*$"}
+    },
+    "semver": {
+      "type": "string",
+      "pattern": "^(?:0|[1-9][0-9]*)\\.(?:0|[1-9][0-9]*)\\.(?:0|[1-9][0-9]*)(?:-[0-9A-Za-z-]+(?:\\.[0-9A-Za-z-]+)*)?(?:\\+[0-9A-Za-z-]+(?:\\.[0-9A-Za-z-]+)*)?$"
+    },
+    "noControlChars": {
+      "$comment": "C0、DEL、C1 控制字元，U+2028、U+2029 與雙向控制字元都不允許（AC-14）。",
+      "pattern": "^[^\\u0000-\\u001f\\u007f-\\u009f\\u2028\\u2029\\u202a-\\u202e\\u2066-\\u2069]*$"
+    }
+  }
+}

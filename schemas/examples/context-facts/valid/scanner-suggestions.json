@@ -1,0 +1,106 @@
+{
+  "schema_version": "0.1.0",
+  "operations": {
+                  "rails.projects.destroy": {
+                                              "description": "示意：掃描器從路由與 controller 找到的操作。",
+                                              "facts": {
+                                                         "destructive": {
+                                                                          "value": true,
+                                                                          "provenance": "derived",
+                                                                          "derived_from": {
+                                                                                            "path": "app/controllers/projects_controller.rb",
+                                                                                            "line": 42,
+                                                                                            "signal": "rails.destroy_call",
+                                                                                            "scanner": {
+                                                                                                         "name": "example-scanner",
+                                                                                                         "version": "0.1.0"
+                                                                                                       }
+                                                                                          }
+                                                                        },
+                                                         "cascade": {
+                                                                      "value": true,
+                                                                      "provenance": "derived",
+                                                                      "derived_from": {
+                                                                                        "path": "app/models/project.rb",
+                                                                                        "line": 3,
+                                                                                        "signal": "rails.dependent_destroy",
+                                                                                        "scanner": {
+                                                                                                     "name": "example-scanner",
+                                                                                                     "version": "0.1.0"
+                                                                                                   }
+                                                                                      }
+                                                                    },
+                                                         "reversible": {
+                                                                         "value": false,
+                                                                         "provenance": "declared",
+                                                                         "note": "示意：人確認了掃描器的建議，改成 declared，並拿掉 derived_from。"
+                                                                       }
+                                                       }
+                                            },
+                  "rails.passwords.create": {
+                                              "facts": {
+                                                         "sends_notification": {
+                                                                                 "value": true,
+                                                                                 "provenance": "derived",
+                                                                                 "derived_from": {
+                                                                                                   "path": "app/models/user.rb",
+                                                                                                   "line": 5,
+                                                                                                   "signal": "rails.devise_recoverable",
+                                                                                                   "scanner": {
+                                                                                                                "name": "example-scanner",
+                                                                                                                "version": "0.1.0"
+                                                                                                              }
+                                                                                                 }
+                                                                               },
+                                                         "time_limit": {
+                                                                         "value": "PT6H",
+                                                                         "provenance": "derived",
+                                                                         "derived_from": {
+                                                                                           "path": "config/initializers/devise.rb",
+                                                                                           "line": 160,
+                                                                                           "signal": "rails.devise_reset_password_within",
+                                                                                           "scanner": {
+                                                                                                        "name": "example-scanner",
+                                                                                                        "version": "0.1.0"
+                                                                                                      }
+                                                                                         }
+                                                                       }
+                                                       }
+                                            }
+                },
+  "bindings": [
+                {
+                  "key": "projects.destroy.confirm",
+                  "operation": "rails.projects.destroy",
+                  "role": null,
+                  "provenance": "derived",
+                  "derived_from": {
+                                    "path": "app/views/projects/show.html.erb",
+                                    "line": 18,
+                                    "signal": "rails.link_method_delete",
+                                    "scanner": {"name": "example-scanner", "version": "0.1.0"}
+                                  }
+                },
+                {
+                  "path": "app/views/projects/show.html.erb",
+                  "line": 18,
+                  "column": 15,
+                  "operation": "rails.projects.destroy",
+                  "role": "button",
+                  "provenance": "declared",
+                  "note": "示意：人確認了這筆對應與角色。"
+                },
+                {
+                  "key": "devise.passwords.send_instructions",
+                  "operation": "rails.passwords.create",
+                  "role": null,
+                  "provenance": "derived",
+                  "derived_from": {
+                                    "path": "app/models/user.rb",
+                                    "line": 5,
+                                    "signal": "rails.devise_module",
+                                    "scanner": {"name": "example-scanner", "version": "0.1.0"}
+                                  }
+                }
+              ]
+}

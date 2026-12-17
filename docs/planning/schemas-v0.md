@@ -28,9 +28,11 @@
 | [schemas/report.schema.json](../../schemas/report.schema.json) | 報告 | MIT（暫定） |
 | [schemas/rules.schema.json](../../schemas/rules.schema.json) | 規則資料 | MIT（暫定） |
 | [schemas/profile.schema.json](../../schemas/profile.schema.json) | profile | MIT（暫定） |
+| [schemas/context-facts.schema.json](../../schemas/context-facts.schema.json) | 情境事實宣告（第 14 節，2026-12-17 加入） | MIT（暫定） |
 | `schemas/examples/report/` | 合格範例 4 個、不合格範例 16 個、`expected-failures.json` | CC BY 4.0 |
 | `schemas/examples/rules/` | 合格範例 3 個、不合格範例 20 個、`expected-failures.json` | CC BY 4.0 |
 | `schemas/examples/profile/` | 合格範例 2 個、不合格範例 7 個、`expected-failures.json` | CC BY 4.0 |
+| `schemas/examples/context-facts/` | 合格範例 2 個、不合格範例 14 個、`expected-failures.json` | CC BY 4.0 |
 | [data/profiles/formal.json](../../data/profiles/formal.json) | 出廠預設 profile `formal` | CC BY 4.0 |
 | [tools/validate_schemas.py](../../tools/validate_schemas.py) | 驗證工具 | MIT |
 | [LICENSES/MIT.txt](../../LICENSES/MIT.txt) | MIT 授權全文，與根目錄的 `LICENSE` 相同 | — |
@@ -527,3 +529,107 @@ ADR 0004 規定只用標準函式庫，所以不用 `jsonschema` 套件，自己
 | 9 | 指紋的計算方式（mvp.md 第 6.8 節） | 做 baseline 時決定；v0 先允許 null | 做 baseline 時 |
 | 10 | `evidence` 要不要加入 ADR 0011 第 10 點的其他欄位（語料的授權類別、規則版本、模型 ID） | v0 先放在研究文件，由 `corpus_id` 對到 | 第一條規則升為 error 之前 |
 | 11 | 用 S1 的 39 條規則試寫的結果，是否觸發 ADR 0002「試寫時有放不進去的類型」這個重新檢討條件（第 4.6 節） | 沒有觸發：放不進去的只有刪節號開關，原因是開關範圍；`first_check_only` 與事實條件留到 Phase 2 | Phase 2 寫規則資料之前 |
+
+## 14. 情境事實宣告
+
+本節在 2026-12-17 由情境事實試行 CF1 的工作加入（[評估計畫](internal-eval-plan.md)第 8.2 節）。第 1 節「不在 v0 的內容」、第 3.2 節的 `facts` 與第 10.4 節所說之後加入的 `schemas/context-facts.schema.json`，就是本節的 schema。它與另外三個 schema 共用版本號 `0.1.0`（第 9 節）；授權照第 11 節，schema 暫標 MIT，範例是 CC BY 4.0，`REUSE.toml` 原有的兩條已經涵蓋。
+
+### 14.1 用途
+
+- 專案用一個 JSON 檔宣告情境事實（ADR 0006 第 3、5 點）。檔名與位置由之後的專案設定決定，v0 不規定。
+- 事實描述的是操作的實際行為，不是字串本身：同一個刪除操作的按鈕、確認框與完成提示，對到同一組事實。需求文件 §七 要刪除與不可復原這類說法以實際系統行為為依據，不由 AI 假設（[需求摘要](requirements-summary.md)）。
+- 掃描器從程式碼推出的事實用同一個格式輸出，標成 `derived`，當成建議給人確認（ADR 0006 第 6 點的試行；評估計畫第 8.2 節）。
+
+### 14.2 欄位
+
+| 欄位 | 內容 |
+|---|---|
+| `schema_version` | 固定 `0.1.0`。 |
+| `operations` | 操作 id 對操作，至少一個。操作是 UI 字串描述的使用者動作或系統自動進行的處理，也可以是它的一種結果，例如某一種失敗；結果以 `.` 接在操作 id 後面，例如 `upload_file.network_error`。id 用 snake_case，最多 8 段。 |
+| 操作的 `facts` | 事實名稱對事實，至少一個（第 14.3 節）。沒有宣告的事實不列出，不寫 null。 |
+| `bindings` | UI 字串對操作與角色。用 `key`（語系 key 的全名），或用 `path`（可加 `line`、`column`）選字串，一筆只用一種。只寫 `path` 時，那個檔案中的字串都對到同一個操作。 |
+| 對應的 `role` | 宣告的 UI 角色（ADR 0006 第 1 點的第 1 級），或 null（不宣告，由其他來源決定）。 |
+| 事實與對應的 `provenance` | `declared` 或 `derived`（第 14.4 節）。 |
+| `derived_from` | 只用於 `derived`：程式碼中的位置（`path`、`line`）、訊號名稱，以及掃描器的 `name` 與 `version`。 |
+| `description`、`note` | 給人看的說明，最多 500 字。 |
+
+- 位置的單位與報告相同：行與欄都從 1 起算，欄以 Unicode code point 計（第 7 節）。
+- 宣告檔可能放在被掃描的 repo 中，字串一律視為不受信任：`key`、`path`、`description`、`note` 不得含控制字元，長度有上限（第 8 節）。
+
+### 14.3 事實表 v0
+
+| 事實 | 值 | 意思 | 依據 |
+|---|---|---|---|
+| `destructive` | 布林 | 操作會刪除、移除、清空或重設使用者的資料或物件，使用者在產品中不再看得到或用得到原來的內容。系統是否另外保留副本不影響這個值 | mvp.md 第 6.5 節「操作與風險」；需求文件 §七 的刪除確認例子 |
+| `reversible` | 布林 | 效果能在產品內復原：復原、從垃圾桶還原、取消封存，或用相反的操作回到原狀而不失去內容。只能靠資料庫、備份或客服的算 false | ADR 0006 第 5 點「是否可復原」；S1 的 `reversible` |
+| `cascade` | 布林 | 刪除目標時連帶刪除其他資料（從屬紀錄、附加檔案、關聯項目）。不刪除任何資料的操作為 false | ADR 0006 第 5 點「是否連帶刪除」；S1 的 `deletes_related_data` |
+| `auto_renews` | 布林 | 有期限或計費週期的安排到期時，是否不需要使用者動作就自動續期。沒有期限或週期的安排不用這個事實 | Phase 1 工作指示的例子；`experiments/e1-eval.md` §13（語意審查也要知道產品會不會自動續約） |
+| `sends_notification` | 布林 | 是否經由目前畫面以外的管道發出訊息：電子郵件、簡訊、推播、作業系統或瀏覽器的通知、產品內的通知匣。同一畫面上的提示不算 | Phase 1 工作指示的例子 |
+| `time_limit` | 期間、`none` 或 `variable` | 程式碼對操作或它的結果設下的時間限制，例如驗證碼幾分鐘後失效。`variable` 表示有限制、但長度取決於資料或設定 | Phase 1 工作指示的例子 |
+| `retention_period` | 期間、`P0D`、`indefinite` 或 `variable` | 刪除或移除的資料還保留多久才真正刪除。`P0D` 是立即刪除，`indefinite` 是沒有清除排程。只看應用程式的程式碼與設定，不看基礎設施的備份 | Phase 1 工作指示的例子 |
+| `retryable` | 布林 | 操作失敗後，不改任何輸入、稍後重做是否可能成功。失敗原因不同時，分開宣告在代表各種失敗的操作上 | ADR 0006 第 5 點「能否重試」；mvp.md 第 6.5 節；`experiments/e1-eval.md` §13（錯誤宣稱系統能力中需要事實的三種之一） |
+
+- 期間只用一個單位的 ISO 8601 寫法，例如 `PT10M`、`P30D`；一天半寫成 `PT36H`。這樣不必解析組合的期間，人也容易比對。`time_limit` 不接受 0；`retention_period` 的 0 只寫成 `P0D`。
+- 事實名稱都符合 `rules.schema.json` 的 `fact_name` 與報告的 `factName` 格式，值是布林或字串，報告的 `facts` 可以直接回顯（第 3.2 節）。事實表只定在本 schema；`needs_facts` 的名稱要在表內，由載入規則的程式檢查（第 12 節）。
+- 事實表是封閉的，寫錯或未定義的名稱都不合格。新增事實要升次版本號（第 9 節）。
+- 「Phase 1 工作指示的例子」指 Phase 1 協調者轉述的擁有者例子（可否復原、自動續約、是否發出通知、時間限制、資料保存）。這些例子目前沒有寫在任何 repo 文件中。
+
+**不放進 v0 的候選。** ADR 0006 第 5 點與 mvp.md 第 6.5 節還列了下列候選。`retryable` 以外都不放，理由如下：
+
+| 候選 | 不放的理由 |
+|---|---|
+| `fault`、`op_state` | 描述的是某一次失敗或某個狀態，不是操作的行為。S1 的 `fault` 把網路錯誤算成系統的責任，這是判斷，不是程式碼查得到的行為。要加時，可以像 `retryable` 一樣用操作 id 分段表示失敗的種類 |
+| `next_step`、`who_can_grant`、`object` | 自由文字。規則只能比對標記詞，E1 已顯示這種比對認不出換句話說（ADR 0006 第 7 點） |
+| `has_cta`、`empty_reason`、`request_access`、`on_screen` | 描述的是畫面，不是操作；要有畫面層級的宣告，v0 沒有 |
+| `glossary` | 屬於專案的用語設定，不是情境事實；專案設定不在 v0（第 1 節） |
+| `risk` | 是對其他事實的判斷，可以由 `destructive`、`reversible`、`cascade` 推得 |
+
+- S1 的情境欄位有別名機制，例如 `deletes_related_data` 對到 `cascade`（ADR 0006「未來遷移成本」）。v0 不收別名，只認正式名稱，別名留給之後的轉換工具；不合格範例 `unknown-fact.json` 示範這一點。
+
+### 14.4 宣告與推出
+
+- `declared`：人宣告的。只有 declared 的對應上、declared 的事實，才算 ADR 0006 第 3 點的「已宣告」，讓需要它的缺少資訊層規則執行（`needs_facts`，第 4.4 節）。
+- `derived`：掃描器推出的建議，要附 `derived_from`。引擎把 derived 的事實與對應都當成沒有宣告：不讓缺少資訊層的規則執行，自己也不產生任何發現，所以不會觸發 error。
+- 事實是 declared、但字串的對應是 derived 時，也不算宣告：字串屬不屬於這個操作，本身就是推論。
+- 人確認建議時，把 `provenance` 改成 `declared`，同時拿掉 `derived_from`（不合格範例 `declared-fact-with-derivation.json`）。
+- 報告的 `facts` 只放 declared 的值，沒有宣告時是 null（第 3.2、3.3 節）。derived 的建議怎麼呈現，做引擎時再定（第 14.7 節第 3 項）。
+
+### 14.5 範例
+
+- 合格範例 2 個：`declared-operations.json` 是宣告的操作與對應，含以 `.` 分段的失敗種類、只寫 `path` 的對應，以及不宣告角色的對應；`scanner-suggestions.json` 是掃描器的建議，含人確認後改成 declared 的事實與對應。
+- 不合格範例 14 個，每個只違反一個條件：
+
+| 條件 | 不合格範例 |
+|---|---|
+| 事實表是封閉的，不收 S1 的別名 | `unknown-fact.json` |
+| 沒有宣告的事實不列出，不寫 null | `null-fact-value.json` |
+| 布林事實的值是布林 | `boolean-fact-as-string.json` |
+| derived 要有 `derived_from`，declared 不能有 | `derived-fact-without-location.json`、`declared-fact-with-derivation.json`、`derived-binding-without-location.json` |
+| 期間只用一個單位；值在定義的範圍內 | `time-limit-with-two-units.json`、`retention-outside-domain.json` |
+| 操作至少有一個事實；操作 id 用 snake_case | `empty-facts.json`、`operation-id-uppercase.json` |
+| 對應一定要選字串，而且只用一種方式；寫了 `column` 就要有 `line` | `binding-without-selector.json`、`binding-with-key-and-path.json`、`column-without-line.json` |
+| key 不得含控制字元 | `control-character-in-key.json` |
+
+- 範例中的操作、key、路徑與掃描器名稱都是示意，不對應任何真實專案，也不含 UI 例句。
+
+### 14.6 JSON Schema 表達不了的條件
+
+由讀取宣告檔的程式檢查：
+
+- 對應的 `operation` 存在於 `operations`。
+- 同一個字串只有一筆對應：`key` 不重複；`path`、`line`、`column` 的組合不重複。只寫 `path` 的對應與更細的對應重疊時怎麼處理，做引擎時定。
+- `derived_from` 的路徑存在，行號在檔案範圍內。
+- 事實之間的一致性，例如 `destructive` 為 false 卻宣告 `cascade` 為 true。v0 不檢查。
+
+### 14.7 與 CF1 的關係，以及待擁有者決定的事
+
+- CF1 用這個 schema 的事實名稱與值。事實名稱與 schema 欄位的對應、各事實適用的角色與字串、金標指南與掃描器，都在掃描器碰到試行 repo 之前寫進 prereg 並記雜湊（Phase 1 工作筆記（未公開）`p2-context-facts/prereg.md`；評估計畫第 8.2 節）。掃描器的輸出就是本 schema 的檔案，事實與對應都是 derived。
+- 結果寫在 `docs/research/experiments/cf1-context-facts-trial.md`（之後加入）。
+
+下列事項與第 13 節的表一起由擁有者決定：
+
+| # | 問題 | 建議 | 期限 |
+|---|---|---|---|
+| 1 | 事實表 v0 的 8 個事實是否足夠；第 14.3 節不放的候選何時加入 | 照 v0；依 CF1 的結果與第一批缺少資訊層規則的需要再加，加的時候升次版本號 | Phase 2 寫規則資料之前 |
+| 2 | 宣告檔的檔名、位置與載入方式 | 做 CLI 與專案設定時定 | Phase 3 |
+| 3 | 引擎怎麼呈現 derived 的建議（報告的新欄位，或另一份清單） | 做引擎時定；在那之前報告只放 declared 的值 | Phase 3 |
