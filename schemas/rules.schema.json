@@ -55,7 +55,7 @@
       "properties": {
         "id": {
           "$ref": "#/$defs/rule_id",
-          "description": "穩定的規則 ID，格式 FUX-<規則族>-<三位數>。發布後不改含義，也不重複使用；FUX-DEMO-* 保留給範例。"
+          "description": "穩定的規則 ID，格式 FUX-<規則族>-<三位數>。進入預設分支前指派，已指派的 ID 永不重複使用；發布後不改含義。FUX-DEMO-* 保留給範例。"
         },
         "title": {"description": "規則名稱（zh-TW）。", "type": "string", "minLength": 1, "maxLength": 80},
         "description": {

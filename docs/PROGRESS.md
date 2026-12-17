@@ -2,7 +2,7 @@
 
 - 最後更新：2026-12-17
 - 目前狀態：Phase 1 設計與試行已完成，[路線圖](planning/roadmap.md)第 4 節的 5/5 項閘門條件已達成。已有開發用的 Schema 驗證工具，還沒有產品文字檢查器。
-- 下一步：請擁有者決定 O1、O2 與其他提案，見[待決事項](planning/decisions-needed.md)第 13 節。Phase 2 第 1 步已合併（Schema 0.2.0，[ADR 0013](adr/0013-first-check-only-and-rule-suppression.md)）。第 2 步：[首批規則草稿](planning/phase2-first-rules.md) 8 條待擁有者審閱，角色詞彙與 formal 五個開關仍待決（該文件第 6 節）。
+- 下一步：請擁有者決定 O1、O2 與其他提案，見[待決事項](planning/decisions-needed.md)第 13 節。Phase 2 第 1 步已合併（Schema 0.2.0，[ADR 0013](adr/0013-first-check-only-and-rule-suppression.md)）。第 2 步：[首批規則](planning/phase2-first-rules.md) 8 條（`FUX-CHAR-001`–`003`、`FUX-LEX-001`、`FUX-PROF-001`–`004`），擁有者已審閱；8 個產品角色待補，formal 五個開關仍 pending（該文件第 6 節）。
 
 > 引用說明：文中的 `verify/…`、`experiments/…`、`gaps/…`、`dossiers/…`、`spikes/…`，以及專案需求文件 REQUIREMENTS，都是 Phase 0 工作筆記（未公開），不在本 repo。REQUIREMENTS 各節的摘要見 [requirements-summary.md](planning/requirements-summary.md)。方括號內是 95% 信賴區間。
 
@@ -164,7 +164,7 @@ Phase 0 做了三輪研究，再做一次綜合，把結論寫進本 repo 的 `d
 | [docs/planning/decisions-needed.md](planning/decisions-needed.md) | 擁有者的決定與待決事項 |
 | [內部評估計畫](planning/internal-eval-plan.md)、[凍結紀錄](planning/internal-eval-plan-freeze.md) | 計畫版本、雜湊與偏離補記 |
 | [Schema v0](planning/schemas-v0.md)、[schemas/](../schemas/)、[預設 profile](../data/profiles/formal.json)、[驗證工具](../tools/validate_schemas.py) | 資料格式、範例與檢查方式 |
-| [首批規則草稿](planning/phase2-first-rules.md)、[規則資料](../data/rules/first-batch.json) | Phase 2 第 2 步：8 條暫編規則、角色詞彙、待決開關的雙方出處 |
+| [首批規則](planning/phase2-first-rules.md)、[規則資料](../data/rules/first-batch.json) | Phase 2 第 2 步：8 條正式 ID 規則、角色詞彙、待決開關的雙方出處 |
 | [編譯核心閘門](planning/compiled-core-gate.md)、[治理清單](planning/governance.md) | 待確認的門檻、文件與貢獻流程 |
 | [docs/planning/requirements-summary.md](planning/requirements-summary.md) | 專案需求文件各節的摘要與對應文件 |
 
@@ -188,4 +188,4 @@ Phase 0 做了三輪研究，再做一次綜合，把結論寫進本 repo 的 `d
 - 2026-12-17：整合 Phase 1。核對凍結計畫與 CF1，記錄 E1 的事後例外及 G12 重標的限制，更新閘門、待決事項與文件地圖。
 - 2026-12-17：擁有者確認 JSON Schema 檔採 MIT。已補記 [ADR 0012](adr/0012-licensing.md)，更新授權對照與待決事項。Schema 範例與 profile 資料仍採 CC BY 4.0。
 - 2026-12-17：Phase 2 第 1 步。四個 Schema 升為 0.2.0，規則資料加選填的 `first_check_only`；新增 ADR 0013（同日由擁有者改為 Accepted）與原創範例（`FUX-DEMO-*`，含標籤冒號原型）。沒有量測，沒有引擎。
-- 2026-12-17：Phase 2 第 2 步。新增 `data/rules/first-batch.json`（`FUX-DEMO-013`–`020`：字元層 3 條 error、詞彙層 1 條 warning、profile 層 4 條 warning／info，兩個 first_check_only 組）與[說明](planning/phase2-first-rules.md)；新增 2 個不合格範例。formal 不變。沒有量測，沒有引擎；`reuse lint` 未執行（環境沒有安裝）。
+- 2026-12-17：Phase 2 第 2 步。新增 `data/rules/first-batch.json`（`FUX-CHAR-001`–`003`、`FUX-LEX-001`、`FUX-PROF-001`–`004`，每條至少 5 正 5 反：字元層 3 條 error、詞彙層 1 條 warning、profile 層 4 條 warning／info，兩個 first_check_only 組）與[說明](planning/phase2-first-rules.md)；新增 2 個不合格範例。formal 不變。擁有者決定：已指派的規則 ID 永不重用；先核准 10 個產品角色；R1 與 S2′ 同組；`please` 照建議。沒有量測，沒有引擎；`reuse lint` 未執行（環境沒有安裝）。

@@ -344,7 +344,7 @@ ADR 0002 的緩解做法是 Phase 1 先用 S1 的 39 條規則與 ADR 0006 的�
 - schema 只用 `pattern` 規定格式，不列舉 ID。列舉會讓每加一條規則都要改 schema，而 ID 清單是 ADR 0012 尚未決定的邊界情形 2。
 - 規則族的縮寫在分配 ID 時決定，之後不改；規則換到別的 `category` 時，ID 照舊。
 - `FUX-DEMO-*` 保留給範例，不給正式的規則用。
-- 正式發布後 ID 不重用、不改義（ADR 0002 第 3 點）。[governance.md](governance.md) 建議把不重用提前到進入預設分支起，待擁有者決定；決定後，`rules.schema.json` 中 `id` 的說明照同一個時點改。
+- 已指派的正式 ID 永不重用：擁有者 2026-12-17 決定，正式 ID 在進入預設分支前指派，從那時起不重用（[governance.md](governance.md) 第 5 節第 7 項的建議）。不改義仍照 ADR 0002 第 3 點，從正式發布起。廢止的規則保留 ID，標記 `deprecated`。
 
 ### 6.4 與 mvp.md 第 6 節草圖的差異
 
@@ -534,7 +534,7 @@ ADR 0004 規定只用標準函式庫，所以不用 `jsonschema` 套件，自己
 | 5 | error 門檻另外要求 `in_sample` 為 false、`plan_sha256` 有值（本文件對 ADR 0011 第 3 點的讀法），以及 `undecidable` 為 0（評估計畫第 7 節 (a)） | 照 v0 | Phase 2 寫規則資料之前 |
 | 6 | T3 的發現最高到 warning（本文件對 ADR 0007 第 3 點「只當建議」的讀法） | 照 v0 | Phase 3 之前 |
 | 7 | 專案能不能自訂規則；可以的話，ID 用什麼前綴才不會與 `FUX-` 衝突 | v0 不支援，之後再定 | Phase 4 之前 |
-| 8 | rule ID 從什麼時候起不重用（governance.md 第 5 節第 7 項） | 照 governance.md 的建議 | Phase 2 寫規則資料之前 |
+| 8 | rule ID 從什麼時候起不重用（governance.md 第 5 節第 7 項） | 2026-12-17 決定：進入預設分支前指派，已指派的 ID 永不重用（第 6.3 節） | 已決定 |
 | 9 | 指紋的計算方式（mvp.md 第 6.8 節） | 做 baseline 時決定；v0 先允許 null | 做 baseline 時 |
 | 10 | `evidence` 要不要加入 ADR 0011 第 10 點的其他欄位（語料的授權類別、規則版本、模型 ID） | v0 先放在研究文件，由 `corpus_id` 對到 | 第一條規則升為 error 之前 |
 | 11 | 用 S1 的 39 條規則試寫的結果，是否觸發 ADR 0002「試寫時有放不進去的類型」這個重新檢討條件（第 4.6 節） | 沒有觸發：放不進去的只有刪節號開關，原因是開關範圍；`first_check_only` 與事實條件留到 Phase 2。2026-12-17 決定：`first_check_only` 以選填欄位放進 0.2.0，不重審 ADR 0002（ADR 0013） | Phase 2 寫規則資料之前 |
