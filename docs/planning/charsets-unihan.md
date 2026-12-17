@@ -1,7 +1,7 @@
 # 字元層字集：Unihan 資料
 
 - 日期：2026-12-17
-- 狀態：Phase 2 第 3 步前半。字集已產生；第 6 節的問題待擁有者決定。
+- 狀態：Phase 2 第 3 步前半。字集已產生；第 6 節的 5 個問題擁有者已決定（2026-12-17）。
 - 資料：[fmin-r1.json](../../data/charsets/fmin-r1.json)、[fmin-s2-prime.json](../../data/charsets/fmin-s2-prime.json)、[fmin-r3.json](../../data/charsets/fmin-r3.json)（Unicode-3.0，聲明見 [NOTICE](../../NOTICE)）。
 - 產生工具：[tools/build_charsets.py](../../tools/build_charsets.py)（MIT，只用 Python 標準函式庫）。
 - 範圍：只準備 `FUX-CHAR-001`–`003` 的資料。不碰 P5 語料、不做量測、不寫引擎。
@@ -86,15 +86,17 @@ ADR 0008 原本把「1,903 字中多少能一對一對應到單一正體字」�
 | FUX-CHAR-001 | 「网」 | 有 `kBigFive`，不在 R1 | 「页」 |
 | FUX-CHAR-002 | 「们」「请」「码」「错」 | 4 字都屬 R1，不屬 S2′；單獨看 FUX-CHAR-002 時不會標記 | 改用 S2′ 的「开」「点」「电」「无」，反例跟著改 |
 
-## 6. 待擁有者決定
+## 6. 擁有者的決定
 
-| # | 問題 | 建議 |
+擁有者 2026-12-17 決定 5 題都照建議。資料與程式不因此改動；第 1、2 題由引擎實作時遵守。
+
+| # | 問題 | 決定（2026-12-17） |
 |---|---|---|
-| 1 | R1 的機械替換：70 字的唯一對應字不在 Big5（例如「线」→「綫」，臺灣用「線」）；也有對應字在 Big5 但不是臺灣通行字形的情形（例如「账」→「賬」，臺灣多用「帳」）。目前 `fix_class` 是 safe_autofix | 引擎實作前另立一份臺灣字形對應的覆寫表；在那之前，對應字不在 Big5 的只給建議 |
-| 2 | R3 的部首碼位要替換成什麼。部首對應的統一表意字在 UCD 的 `EquivalentUnifiedIdeograph.txt`，它不在 sources.json（首批規則第 6 節第 7 題） | 把 UCD 18.0.0 加進 sources.json 再產生對應；在那之前部首只標記、不替換 |
-| 3 | S2′ 定義外的 193 字（GB2312 有、Big5 沒有，也沒有 `kTraditionalVariant`）要不要審查 | 先不收；P5 量測時另外記錄這 193 字的命中數，再決定 |
-| 4 | NOTICE 是手寫的。ADR 0012 寫明第三方顯名由程式依出處欄位產生 | Unicode-3.0 只有一段固定聲明，先維持手寫；收錄 OGDL 資料前再寫產生程式 |
-| 5 | 字集檔的欄位結構與說明文字也一起標為 Unicode-3.0，沒有另標 CC BY 4.0 | 維持單一授權；若要拆開，把說明移到本文件 |
+| 1 | R1 的機械替換：70 字的唯一對應字不在 Big5（例如「线」→「綫」，臺灣用「線」）；也有對應字在 Big5 但不是臺灣通行字形的情形（例如「账」→「賬」，臺灣多用「帳」）。目前 `fix_class` 是 safe_autofix | 照建議：這 70 字先只給建議、不自動修正，等臺灣字形覆寫表 |
+| 2 | R3 的部首碼位要替換成什麼。部首對應的統一表意字在 UCD 的 `EquivalentUnifiedIdeograph.txt`，它不在 sources.json（首批規則第 6 節第 7 題） | 照建議：部首先只標記、不替換；`EquivalentUnifiedIdeograph.txt` 之後再加進 sources.json |
+| 3 | S2′ 定義外的 193 字（GB2312 有、Big5 沒有，也沒有 `kTraditionalVariant`）要不要審查 | 照建議：先不收；P5 量測時記錄這 193 字的命中數，再決定 |
+| 4 | NOTICE 是手寫的。ADR 0012 寫明第三方顯名由程式依出處欄位產生 | 照建議：先維持手寫；收錄 OGDL 資料時改由程式產生 |
+| 5 | 字集檔的欄位結構與說明文字也一起標為 Unicode-3.0，沒有另標 CC BY 4.0 | 照建議：`data/charsets/` 整份維持 Unicode-3.0。擁有者比較過拆檔與改標 CC0／MIT 後選這個 |
 
 ## 7. 驗證
 

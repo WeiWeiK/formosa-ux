@@ -2,7 +2,7 @@
 
 - 最後更新：2026-12-17
 - 目前狀態：Phase 1 設計與試行已完成，[路線圖](planning/roadmap.md)第 4 節的 5/5 項閘門條件已達成。已有開發用的 Schema 驗證工具，還沒有產品文字檢查器。
-- 下一步：請擁有者決定 O1、O2 與其他提案，見[待決事項](planning/decisions-needed.md)第 13 節。Phase 2 第 1 步已合併（Schema 0.2.0，[ADR 0013](adr/0013-first-check-only-and-rule-suppression.md)）。第 2 步：[首批規則](planning/phase2-first-rules.md) 8 條（`FUX-CHAR-001`–`003`、`FUX-LEX-001`、`FUX-PROF-001`–`004`），擁有者已審閱；8 個產品角色待補，formal 五個開關仍 pending（該文件第 6 節）。第 3 步前半：[字元層字集](planning/charsets-unihan.md)由 Unihan 18.0.0 產生（R1 1,903、S2′ 281、R3 1,002 字加 2 個部首區塊），5 個問題待擁有者決定（該文件第 6 節）。下一步是第 3 步後半：詞彙層資料與 P5。
+- 下一步：請擁有者決定 O1、O2 與其他提案，見[待決事項](planning/decisions-needed.md)第 13 節。Phase 2 第 1 步已合併（Schema 0.2.0，[ADR 0013](adr/0013-first-check-only-and-rule-suppression.md)）。第 2 步：[首批規則](planning/phase2-first-rules.md) 8 條（`FUX-CHAR-001`–`003`、`FUX-LEX-001`、`FUX-PROF-001`–`004`），擁有者已審閱；8 個產品角色待補，formal 五個開關仍 pending（該文件第 6 節）。第 3 步前半：[字元層字集](planning/charsets-unihan.md)由 Unihan 18.0.0 產生（R1 1,903、S2′ 281、R3 1,002 字加 2 個部首區塊），5 個問題擁有者已決定，都照建議（該文件第 6 節）。下一步是第 3 步後半：詞彙層資料與 P5。
 
 > 引用說明：文中的 `verify/…`、`experiments/…`、`gaps/…`、`dossiers/…`、`spikes/…`，以及專案需求文件 REQUIREMENTS，都是 Phase 0 工作筆記（未公開），不在本 repo。REQUIREMENTS 各節的摘要見 [requirements-summary.md](planning/requirements-summary.md)。方括號內是 95% 信賴區間。
 
