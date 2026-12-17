@@ -1,5 +1,5 @@
 {
-  "schema_version": "0.1.0",
+  "schema_version": "0.2.0",
   "id": "example-app",
   "name": "示意專案",
   "description": "示意用的專案 profile：沿用 formal，只把稱謂改成「你」。",

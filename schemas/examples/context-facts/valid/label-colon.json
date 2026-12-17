@@ -1,0 +1,14 @@
+{
+  "schema_version": "0.2.0",
+  "operations": {
+    "demo.save_profile": {"description": "合成原型用的儲存個人資料操作。", "facts": {"retryable": {"value": true, "provenance": "declared"}}}
+  },
+  "bindings": [
+    {
+      "key": "demo.form.name_label",
+      "operation": "demo.save_profile",
+      "role": "label",
+      "provenance": "declared"
+    }
+  ]
+}

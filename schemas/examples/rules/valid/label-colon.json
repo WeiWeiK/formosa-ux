@@ -1,0 +1,114 @@
+{
+  "schema_version": "0.2.0",
+  "rule_data_version": "0.1.0",
+  "rules": [
+    {
+      "id": "FUX-DEMO-001",
+      "title": "介面標籤冒號寬度",
+      "description": "只檢查已宣告為 label 的字串末尾的冒號。標籤可以省略冒號。",
+      "rationale": "依 ADR 0010，formal 的 UI 冒號用全形。專案可覆寫 colon，同一組標籤沿用同一設定。",
+      "message": "標籤冒號寬度與設定檔不符。",
+      "layer": "profile",
+      "category": "punctuation",
+      "severity": "warning",
+      "roles": ["label"],
+      "when_role_unknown": "skip",
+      "min_role_source": "declared",
+      "detection": {"type": "profile", "params": {"target": "label_colon"}},
+      "needs_facts": [],
+      "exceptions": [],
+      "examples": [
+        {
+          "kind": "positive",
+          "role": "label",
+          "expect": "flag",
+          "text": "姓名:",
+          "profile": {"colon": "fullwidth"}
+        },
+        {
+          "kind": "positive",
+          "role": "label",
+          "expect": "flag",
+          "text": "姓名：",
+          "profile": {"colon": "halfwidth"},
+          "note": "專案 profile halfwidth-colon 覆寫 formal。"
+        },
+        {
+          "kind": "negative",
+          "expect": "pass",
+          "text": "姓名：",
+          "role": "label",
+          "profile": {"colon": "fullwidth"}
+        },
+        {
+          "kind": "negative",
+          "expect": "pass",
+          "text": "姓名:",
+          "role": "label",
+          "profile": {"colon": "halfwidth"},
+          "note": "專案 profile halfwidth-colon 覆寫 formal。"
+        },
+        {
+          "kind": "boundary",
+          "expect": "pass",
+          "text": "姓名:",
+          "role": null,
+          "profile": {"colon": "fullwidth"},
+          "note": "角色未知時略過。"
+        },
+        {
+          "kind": "boundary",
+          "expect": "pass",
+          "text": "確認:",
+          "role": "button",
+          "profile": {"colon": "fullwidth"},
+          "note": "角色為按鈕，不在適用範圍。"
+        },
+        {
+          "kind": "boundary",
+          "expect": "pass",
+          "text": "姓名",
+          "role": "label",
+          "profile": {"colon": "fullwidth"},
+          "note": "沒有冒號不視為問題，本規則不要求一定要有冒號。"
+        },
+        {
+          "kind": "boundary",
+          "expect": "pass",
+          "text": "開始時間 09:30 報到",
+          "role": "label",
+          "profile": {"colon": "fullwidth"},
+          "note": "時間中間的冒號不是結尾分隔符號，不檢查。"
+        },
+        {
+          "kind": "boundary",
+          "expect": "flag",
+          "text": "步驟 2:",
+          "role": "label",
+          "profile": {"colon": "fullwidth"},
+          "note": "數字後方的結尾半形冒號仍視為標籤分隔符號。"
+        }
+      ],
+      "sources": [{"id": "aosp-zh-rtw-strings"}, {"id": "microsoft-zh-tw-styleguide", "locator": "p31"}],
+      "fix_class": "suggest",
+      "profile": {
+        "switch": "colon",
+        "values": {
+          "fullwidth": {
+            "action": "check",
+            "message": "請使用全形冒號「：」。",
+            "params": {"flag": "halfwidth_colon"},
+            "sources": [{"id": "aosp-zh-rtw-strings"}]
+          },
+          "halfwidth": {
+            "action": "check",
+            "message": "請使用半形冒號「:」。",
+            "params": {"flag": "fullwidth_colon"},
+            "sources": [{"id": "microsoft-zh-tw-styleguide", "locator": "p31"}]
+          }
+        }
+      },
+      "since": "0.1.0"
+    }
+  ]
+}

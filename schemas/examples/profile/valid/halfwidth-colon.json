@@ -1,0 +1,16 @@
+{
+  "schema_version": "0.2.0",
+  "id": "halfwidth-colon",
+  "name": "半形冒號示例",
+  "description": "原型用的專案 profile。只覆寫標籤範例所用的 colon 開關。",
+  "extends": "formal",
+  "switches": {
+    "colon": {
+      "status": "decided",
+      "value": "halfwidth",
+      "decided_on": "2026-12-17",
+      "basis": "示範 ADR 0010 允許的另一種冒號寬度。",
+      "sources": ["microsoft-zh-tw-styleguide"]
+    }
+  }
+}

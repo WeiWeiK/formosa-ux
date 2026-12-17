@@ -1,13 +1,13 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "title": "Formosa UX 情境事實宣告 v0.1.0",
+  "title": "Formosa UX 情境事實宣告 v0.2.0",
   "description": "專案層級的情境事實宣告（snake_case）：操作（operation）與它的事實，以及把 UI 字串（依語系 key 或檔案位置）連到操作與角色的對應（binding）。每個事實值與每筆對應都記來源：declared 是人宣告的；derived 是掃描器從程式碼推出的，要附程式碼位置、訊號與掃描器版本。只有 declared 對應上的 declared 事實算「已宣告」，讓缺少資訊層的規則執行；derived 的事實與對應只是建議，要人確認並改成 declared 才算數，本身不觸發任何發現，也不會觸發 error（ADR 0006 第 3 點）。檔案可能來自被掃描的 repo，字串一律視為不受信任。v0 沒有相容性承諾。",
   "$comment": "本檔不列舉規則 ID，也不放例句。事實名稱都符合 rules.schema.json 的 fact_name（needs_facts）與 report.schema.json 的 factName 格式；事實名稱表只定在本檔。說明見 docs/planning/schemas-v0.md。",
   "type": "object",
   "additionalProperties": false,
   "required": ["schema_version", "operations", "bindings"],
   "properties": {
-    "schema_version": {"description": "本檔依據的 schema 版本。", "const": "0.1.0"},
+    "schema_version": {"description": "本檔依據的 schema 版本。", "const": "0.2.0"},
     "operations": {
       "description": "操作 id 對操作。操作是 UI 字串描述的使用者動作或系統自動進行的處理，也可以是它的一種結果，例如某一種失敗；結果用 . 接在操作 id 後面，例如 upload_file.network_error。",
       "type": "object",
