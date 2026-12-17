@@ -1,0 +1,68 @@
+{
+  "schema_version": "0.1.0",
+  "id": "formal",
+  "name": "正式",
+  "description": "Formosa 的出廠預設 profile（ADR 0010；擁有者的決定 D2，2026-12-17）。formal 是出廠預設，不是 Formosa 對「什麼才正確」的主張；專案可以換 profile 或覆寫個別開關，「你」或省略主詞的一側也以 profile 提供。各開關兩邊的出處見 ADR 0010。前三個開關已決定；其他五個開關的預設值在 Phase 2 附證據提出，決定之前依這些開關的規則不執行。",
+  "extends": null,
+  "switches": {
+    "address": {
+      "status": "decided",
+      "value": "您",
+      "decided_on": "2026-12-17",
+      "basis": "稱謂用「您」。擁有者的決定（D2）；證據見 ADR 0010。",
+      "sources": [
+        "microsoft-zh-tw-styleguide",
+        "firefox-l10n-zh-tw",
+        "vscode-loc-zh-hant",
+        "gnome-zh-tw-po",
+        "corpus-mastodon",
+        "corpus-element"
+      ]
+    },
+    "please": {
+      "status": "decided",
+      "value": "prefer",
+      "decided_on": "2026-12-17",
+      "basis": "祈使句前多半加「請」。擁有者的決定（D2）。依據是 Microsoft 指南與擁有者的偏好；Phase 0 沒有量產品中「請」的使用頻率（ADR 0010）。",
+      "sources": ["microsoft-zh-tw-styleguide"]
+    },
+    "colon": {
+      "status": "decided",
+      "value": "fullwidth",
+      "decided_on": "2026-12-17",
+      "basis": "UI 冒號用全形。擁有者的決定（D2）；依據是 Phase 0 的產品量測。Microsoft 指南的 UI 冒號用半形，這是 formal 與該指南不同的地方（ADR 0010）。",
+      "sources": [
+        "gnome-zh-tw-po",
+        "corpus-mastodon",
+        "corpus-element",
+        "chromium-zh-tw-xtb",
+        "aosp-zh-rtw-strings"
+      ]
+    },
+    "exclamation": {
+      "status": "pending",
+      "decide_in": "phase-2",
+      "basis": "Phase 2 寫 profile 資料時附證據提出預設值（ADR 0010）。"
+    },
+    "zhi": {
+      "status": "pending",
+      "decide_in": "phase-2",
+      "basis": "Phase 2 寫 profile 資料時附證據提出預設值（ADR 0010）。"
+    },
+    "confirm_title_question": {
+      "status": "pending",
+      "decide_in": "phase-2",
+      "basis": "Phase 2 寫 profile 資料時附證據提出預設值（ADR 0010）。"
+    },
+    "cjk_latin_space": {
+      "status": "pending",
+      "decide_in": "phase-2",
+      "basis": "Phase 2 寫 profile 資料時附證據提出預設值（ADR 0010）。"
+    },
+    "generic_cta": {
+      "status": "pending",
+      "decide_in": "phase-2",
+      "basis": "Phase 2 寫 profile 資料時附證據提出預設值（ADR 0010）。"
+    }
+  }
+}

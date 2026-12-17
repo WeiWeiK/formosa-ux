@@ -2,8 +2,8 @@
 # 只列已經存在的路徑。之後新增的檔案，依 ADR 0012 標示授權
 # （檔頭的 SPDX 標籤，或在本檔加 [[annotations]]）。
 # 授權全文放在 LICENSES/<SPDX id>.txt，只放 repo 中有檔案使用的授權：
-# REUSE 3.3 不允許放沒有任何檔案使用的授權全文。現在只有 CC-BY-4.0；
-# 第一個 MIT 或 CC0-1.0 的檔案加入時，同一個變更裡放入該授權全文。
+# REUSE 3.3 不允許放沒有任何檔案使用的授權全文。現在有 CC-BY-4.0 與 MIT；
+# 第一個 CC0-1.0 的檔案加入時，同一個變更裡放入該授權全文。
 # 同一個檔案符合多個 [[annotations]] 時，只用本檔最後一個符合的。
 # 根目錄的 LICENSE 與 REUSE.toml 不在 REUSE 的檢查範圍內：REUSE 3.3 的
 # Covered Files 不含這兩類檔案。
@@ -19,3 +19,30 @@ path = ["docs/**", "README.md", "AGENTS.md"]
 precedence = "override"
 SPDX-FileCopyrightText = "2026 LambertWayne Tech Ltd."
 SPDX-License-Identifier = "CC-BY-4.0"
+
+# 擁有者於 2026-12-17 確認 JSON Schema 檔採 MIT（ADR 0012 補記）。
+# schemas/examples/ 下的範例另用 CC BY 4.0。
+[[annotations]]
+path = ["schemas/*.schema.json"]
+SPDX-FileCopyrightText = "2026 LambertWayne Tech Ltd."
+SPDX-License-Identifier = "MIT"
+
+# schema 的範例（valid、invalid 與 expected-failures.json）：CC BY 4.0。
+# 兩條的範圍不重疊；放在 JSON Schema 那一條之後只是保險：萬一重疊，以這一條為準。
+[[annotations]]
+path = ["schemas/examples/**"]
+SPDX-FileCopyrightText = "2026 LambertWayne Tech Ltd."
+SPDX-License-Identifier = "CC-BY-4.0"
+
+# profile 資料：CC BY 4.0（規則與用語資料，ADR 0012）。
+[[annotations]]
+path = ["data/profiles/**"]
+SPDX-FileCopyrightText = "2026 LambertWayne Tech Ltd."
+SPDX-License-Identifier = "CC-BY-4.0"
+
+# 程式碼：MIT。每個檔案也有檔頭的 SPDX 標籤；precedence 用預設的 closest，
+# 所以以檔頭為準，這一條補上沒有檔頭的檔案。
+[[annotations]]
+path = ["tools/**"]
+SPDX-FileCopyrightText = "2026 LambertWayne Tech Ltd."
+SPDX-License-Identifier = "MIT"

@@ -10,7 +10,7 @@ Formosa UX 要做的是離線、確定性、開放授權的臺灣繁體中文（
 
 ## 目前狀態
 
-Phase 0 研究完成，尚未有可用程式。ADR 0001–0012 在 2026-12-17 全部 Accepted。Phase 1 還沒開始，等擁有者通知才開始。
+Phase 1 設計與試行已完成，已有 Schema 驗證工具，尚無產品文字檢查器。ADR 0001–0012 已 Accepted。
 
 ## 先讀
 
@@ -29,14 +29,20 @@ Phase 0 研究完成，尚未有可用程式。ADR 0001–0012 在 2026-12-17 �
 | 擁有者的決定與待決事項 | `docs/planning/decisions-needed.md` |
 | 範圍與計畫 | `docs/planning/` |
 | 研究、來源、授權、風險、假設、實驗 | `docs/research/` |
+| JSON Schema、範例與說明 | `schemas/`、[Schema v0](docs/planning/schemas-v0.md) |
+| 預設 profile | `data/profiles/formal.json` |
+| 開發用驗證工具 | `tools/validate_schemas.py` |
+| 內部評估 | [凍結計畫](docs/planning/internal-eval-plan.md)、[雜湊與修訂紀錄](docs/planning/internal-eval-plan-freeze.md) |
+| Phase 1 工作筆記 | 未公開，引用時只寫相對檔名 |
 | 各路徑的授權 | `REUSE.toml`、`LICENSES/` |
 | Phase 0 工作筆記（原始資料、腳本、原型、語料、題目、專案需求文件） | 不在 repo。文件以檔名引用，例如 `verify/licences.md`。需要時向擁有者索取；專案需求文件各節的摘要見 [docs/planning/requirements-summary.md](docs/planning/requirements-summary.md) |
 
 ## 已決定、要照做的事（2026-12-17）
 
-- 授權（D1，ADR 0012）：程式碼 MIT；文件、書面規範、規則與用語資料 CC BY 4.0；評估語料只在 100% 原創時用 CC0 1.0（不能有第三方字串或樂詞網內容）；第三方資料保留原授權。
-- 新增的檔案不在 `REUSE.toml` 已列的路徑內時，在同一個變更裡標示授權與著作權行：寫進 `REUSE.toml`，或加檔頭的 SPDX 標籤（ADR 0012）。照既有條目的寫法。還不存在的路徑不先寫。新檔案用到 `LICENSES/` 裡還沒有的授權時（例如第一個 MIT 程式碼檔、第一份 CC0 原創語料，或第三方資料的原授權），在同一個變更裡放入該授權全文；沒有檔案使用的授權不放（REUSE 3.3）。JSON Schema、規則 ID 清單、匯出檔、同時放在規範與語料中的例句還沒定授權：第一次加入時先問擁有者，結果記進 ADR 0012。
+- 授權（D1，ADR 0012）：程式碼與 JSON Schema 檔採 MIT。文件、書面規範、規則與用語資料、Schema 範例與 profile 資料採 CC BY 4.0；評估語料只在 100% 原創時用 CC0 1.0（不能有第三方字串或樂詞網內容）；第三方資料保留原授權。
+- 新增的檔案不在 `REUSE.toml` 已列的路徑內時，在同一個變更裡標示授權與著作權行：寫進 `REUSE.toml`，或加檔頭的 SPDX 標籤（ADR 0012）。照既有條目的寫法。還不存在的路徑不先寫。新檔案用到 `LICENSES/` 裡還沒有的授權時（例如第一份 CC0 原創語料，或第三方資料的原授權），在同一個變更裡放入該授權全文；沒有檔案使用的授權不放（REUSE 3.3）。規則 ID 清單、匯出檔、同時放在規範與語料中的例句還沒定授權：第一次加入時先問擁有者，結果記進 ADR 0012。
 - 文件與範例中的介面文字，用預設 profile「正式」（`formal`，ADR 0010）：稱謂用「您」、祈使句前多半加「請」、UI 冒號用全形。不稱它為臺灣標準；示範其他 profile 時寫明是哪一個。
+- 內部評估計畫已凍結。先核對 SHA-256，量測前在工作筆記寫 prereg。修訂依計畫第 11 節加註日期，不改原檔。跨模型重標須先取得擁有者對修訂的核准。
 - 參考引擎只用 Python 標準函式庫（ADR 0004）。要用其他套件，先寫新的 ADR。
 
 ## 規則

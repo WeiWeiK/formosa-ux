@@ -1,16 +1,16 @@
 # MVP 範圍提案
 
 - 狀態：提案（Proposed）。2026-12-17 依擁有者的決定（D1、D2、D3、D4、D6、O4）更新，見 [decisions-needed.md](decisions-needed.md)。仍待決的事項在文中註明，例如 O2。
-- 證據日期：2026-12-16。決定日期：2026-12-17。
+- 證據日期：Phase 0 為 2026-12-16，Phase 1 補記為 2026-12-17。
 - 相關文件：[分階段計畫](roadmap.md)、[ADR 索引](../adr/README.md)、[Phase 0 研究報告](../research/phase-0-report.md)、[實驗紀錄](../research/experiments/README.md)、[風險清單](../research/risks.md)、[假設清單](../research/assumptions.md)。
 
-> 引用說明：文中的 `verify/…`、`experiments/…`、`gaps/…`、`dossiers/…`、`spikes/…`，以及專案需求文件 REQUIREMENTS，都是 Phase 0 工作筆記（未公開），不在本 repo。REQUIREMENTS 各節的摘要見 [requirements-summary.md](requirements-summary.md)。方括號內是 95% 信賴區間，計算方式依各實驗報告，多數是 Clopper-Pearson 精確區間。「ADR 0005」這類編號見 [ADR 索引](../adr/README.md)。文中的量測數字都只當內部參考（D3），不是產品的品質宣稱。
+> 引用說明：文中的 `verify/…`、`experiments/…`、`gaps/…`、`dossiers/…`、`spikes/…`，以及專案需求文件 REQUIREMENTS，都是 Phase 0 工作筆記（未公開），不在本 repo。REQUIREMENTS 各節的摘要見 [requirements-summary.md](requirements-summary.md)。方括號內是 95% 信賴區間，計算方式依各實驗報告，多數是 Clopper-Pearson 精確區間。「ADR 0005」這類編號見 [ADR 索引](../adr/README.md)。標籤都出自單一模型家族，量測數字只當內部參考（D3），不是產品的品質宣稱。
 
 ## 1. 這份文件的用途
 
 - REQUIREMENTS §二十 要求 Phase 0 結束時提出 MVP 範圍與分階段計畫。本文件寫 MVP 的範圍、不做的事、驗收條件與資料模型草圖。
 - MVP 對應 REQUIREMENTS §十七 的 Phase 3「最小可執行核心」。Phase 1、2 是它的前置工作，見 [roadmap.md](roadmap.md)。
-- 這是提案，不是決定。ADR 0001–0012 已在 2026-12-17 全部 Accepted（O4）。本文件的範圍邊界（O2）只有一部分隨 ADR 0001、0009 接受；缺資訊規則是否進 MVP、CI 原生格式放在哪個階段仍待決，Phase 1 結束前都可以改。Phase 1 還沒開始，等擁有者說開始。
+- 這是提案，不是決定。ADR 0001–0012 已在 2026-12-17 全部 Accepted（O4）。本文件的範圍邊界（O2）只有一部分隨 ADR 0001、0009 接受；缺資訊規則是否進 MVP、CI 原生格式放在哪個階段仍待決，Phase 1 結束前都可以改。
 
 ## 2. 目標
 
@@ -42,11 +42,11 @@ MVP 不證明召回夠高。Phase 0 的召回與精確度數字，標籤都來�
 | 字元層用語（error） | F-min R1（1,903 個只見於簡體的 Unihan 字）、S2′（281 個 GB2312 有而 Big5 沒有的字，已排除「坂」「祢」「咤」）、R3（相容表意字與部首）。 | R1 與 S2′ 在可散布語料 P5（55,868 個去重字串）上命中 25 次（R1 2、S2′ 23），全是真漏字，誤報 0。以字串計，每萬字串誤報的單尾 95% 上界約 0.54（`gaps/g5-lexical-middle.md` §6、§9）。R3 沒有在 P5 上執行；在 E2 的 16 個專案語料中 0 次命中（`experiments/e2-lexical.md`），所以「0 誤報」對 R3 沒有資訊量。 | 0005 |
 | 詞彙層用語（warning／info） | 只出 warning 或 info，不擋 CI。有英文原文可判斷詞義、而且有「臺灣詞界保護」時才出 warning。多義詞（例如「項目」「文件」「程序」「登錄」「數據」「對象」）是 info，預設不顯示。 | G5 詞表 v1 的 195 詞，沒有一個達到「≥ 299 個正確用法機會且 0 誤報」。warning＋error 旗標的誤報占比 63.5% [57.0, 69.3]（加權 157.4/248）；以 dev 校正、在 test 上量，仍有 42.1% [26.3, 59.2]（16/38）（`gaps/g5-lexical-middle.md`）。F-min 的 R2（7 個 A 類詞）也是詞，不放 error：A 類在 round 1 乾淨層的 13 個專案中，正確用法機會只有 8 個（全是「視頻」跨詞界的情形），0/8 的單尾上界是 31.2%（`verify/integration-evaluation.md` D2）。 | 0005 |
 | 語氣與文字規則 | 先放在 held-out 上量過精確度的規則族：情緒（含不必要的道歉、客套、感嘆）、公文腔、行銷。冗詞等其他規則族，要先在 P5 與內部開發集上量過（D3 選 (c) 之後，母語的新 held-out 不在計畫內）。 | 情緒、公文腔、行銷三類規則在 held-out 上標記 53 則，全是缺陷：53/53 = 1.000 [0.933, 1.000]。D_tone 召回 58/88 = 0.659 [0.550, 0.757]（`experiments/e1-eval.md` §1、§5、§7）。依 held-out 類別計的類別對齊精確率較低（例如不必要敬語類 14/42 = 0.333 [0.196, 0.495]），主要因為 held-out 的類別劃分比引擎細（`experiments/e1-eval.md` §7）。 | 0001 |
-| 角色 | 角色來源分四級：宣告的中繼資料 > 框架或元件屬性 > key 名稱 > 啟發式。只由 key 推斷的角色，不得觸發 error。 | key 推斷角色的精確度 0.91 [0.83, 0.96]（嚴格判定 0.83）（`verify/engines-extraction.md` V11）。但缺資訊規則套在 key 推斷的角色上，30 則只有 3 則有用：0.100 [0.021, 0.265]（`experiments/e1-eval.md` §11）。兩個數字的意義不同（`verify/critic.md` G13）。 | 0006 |
+| 角色 | 角色來源分四級：宣告的中繼資料 > 框架或元件屬性 > key 名稱 > 啟發式。由 key 或啟發式推斷的角色不得觸發 error。 | key 角色的寬鬆精確度為 73/80 [0.828, 0.964]（`verify/engines-extraction.md` V11），[同模型重標](../research/experiments/g12-extraction-census.md)為 67/80 [0.738, 0.911]。但缺資訊規則套在 key 推斷的角色上，30 則只有 3 則有用：0.100 [0.021, 0.265]（`experiments/e1-eval.md` §11）。兩個數字的意義不同（`verify/critic.md` G13）。 | 0006 |
 | Profile 開關 | 有爭議的慣例做成開關：你／您／省略稱謂、「請」、冒號全形或半形、「！」、「之」、確認框標題能否用問句、中英之間空格、「繼續／開始使用」。預設 profile 是 `formal`（顯示名稱「正式」，D2，2026-12-17）：稱謂用「您」，祈使句前多半加「請」，UI 冒號用全形。其他五個開關的預設值在 Phase 2 依證據提出。專案可以換 profile，「你」或省略主詞的一側也有 profile。`formal` 不是臺灣標準，也不代表 Formosa 認定的對錯。 | 原則 #15（以第二人稱稱呼使用者）被 GNOME 反對，判為 CONTESTED（`gaps/g16-principles.md`）。「你／您」在各產品之間分裂（`verify/style-locale-content.md`）。真實語料抽樣的 100 個旗標中，70 個只由「之」或「！」標出（`experiments/e1-eval.md` §11）。`formal` 這組設定的證據見 ADR 0010：Firefox、VS Code、GNOME、Mastodon、Element 以「您」為主；Microsoft 的繁中風格指南用「您」、祈使動詞前多數情況加「請」，但 UI 冒號用半形；13 個量測產品中 11 個以全形冒號為主。 | 0010 |
 | 擷取 | T1 語系檔 parser，依序：JSON（巢狀，含瀏覽器擴充的 messages 檔）、Rails YAML、Android `strings.xml`、Laravel `lang/` PHP、`.xcstrings`／`.strings`。接著是 T2 範本文字節點。T3 通用字面值啟發式只回報。另接受 JSONL 直接輸入（字串、角色、情境），原型就是這樣用。 | 33 個 repo（11 層：10 種技術棧，加政府與公民科技）中，有語系檔（≥ 20 個 zh-TW 值）的 13/33 = 39.4% [22.9, 57.9]，有硬編碼（≥ 20 個候選字串）的 30/33 = 90.9% [75.7, 98.1]。只做 T1 能涵蓋的 repo 是 5/33 = 15.2% [5.1, 31.9]，T1＋T2 是 8/33 = 24.2% [11.1, 42.3]（拿到該 repo ≥ 80% 的 zh-TW 候選字串才算涵蓋）。依預先登錄的判讀規則，MVP 也需要 T3，而且只回報（`gaps/g12-census.md`）。 | 0007 |
-| 路徑與內容排除 | 預設排除測試與 fixture 路徑。scripts 與 seed 標為低信心，不丟棄。註解略過。資料檔預設不掃。 | 12/33 = 36.4% [20.4, 54.9] 的 repo 有 ≥ 10% 的非註解漢字字面值落在測試、scripts、seed 等路徑。測試路徑抽到 21 筆，全部不是 UI；`scripts/` 抽到 4 筆，2 筆是 UI。程式碼與範本中的漢字有 31.0%（35,736/115,141；repo 叢集 bootstrap 95% 區間 15.2–35.8%）在註解裡。資料檔 0/14 是 UI（`gaps/g12-census.md`）。 | 0007 |
-| 位移 | 所有位置換算成同一種明示的單位。 | 各工具的單位不同：tree-sitter 用 UTF-8 位元組（欄位也是）、swc 用 UTF-8 位元組加 1、Babel／oxc／textlint 用 UTF-16、ast-grep 的欄位用 code point、Vale 用 rune（`verify/engines-extraction.md` V5）。 | 0007 |
+| 路徑與內容排除 | 預設排除測試與 fixture 路徑。scripts 與 seed 標為低信心，不丟棄。註解略過。資料檔預設不掃。 | 12/33 = 36.4% [20.4, 54.9] 的 repo 有 ≥ 10% 的非註解漢字字面值落在測試、scripts、seed 等路徑。測試路徑抽到 21 筆，全部不是 UI；`scripts/` 抽到 4 筆，2 筆是 UI。程式碼與範本中的漢字有 31.0%（35,736/115,141；repo 叢集 bootstrap 95% 區間 15.2–35.8%）在註解裡。資料檔中屬 UI 的有 0/14 [0.000, 0.232]，[同模型重標](../research/experiments/g12-extraction-census.md)為 2/14 [0.018, 0.428]（探索性）。 | 0007 |
+| 位移 | 報告以 Unicode code point 計欄（AC-13）。 | 各工具的單位不同：tree-sitter 用 UTF-8 位元組（欄位也是）、swc 用 UTF-8 位元組加 1、Babel／oxc／textlint 用 UTF-16、ast-grep 的欄位用 code point、Vale 用 rune（`verify/engines-extraction.md` V5）。 | 0007 |
 | 修正 | 預設只回報。安全自動修正只限字元層用語與排版開關，而且要明確啟用。寫回時用 parser 定位的區段替換，再用獨立的 placeholder／markup 比對器檢查。不做整句改寫。 | Vale `fix --apply` 在 JSON 仍然合法的情況下破壞 ICU：把 plural 參數的逗號改成全形，把 `{user}` 改名（V3）。formatjs verify 不檢查 ICU JSON 的 select／plural 分支是否被刪減；zh-TW 不該有的 `one` 分支只在 Android 模式檢查；Android 的 `<xliff:g>` 被拿掉也抓不到（V8）。所以「重新解析通過」不能當安全關卡。原型目前還不產生修正文字。 | 0008 |
 | 字串消失 | 比對變更時，基準版本有、新版本沒有的使用者可見字串，列為發現。 | 外部檢查器研究：最大的模型單獨作業 125 次中，有 44 次以刪除新加入的檔案來「消除」問題；關掉刪除偵測後，刪除次數由 9 增為 65（共 375 次）。作者任職於受測檢查器的公司，有利益衝突（`verify/integration-evaluation.md` B9）。 | 0008 |
 | CLI 與報告 | CLI 輸出 JSON 報告，附 JSON Schema 與結束碼，支援 `--changed`（只看變更）。報告不回顯長的不可信字串；需要回顯時截斷並跳脫。 | 任何 CI 都能用結束碼與 JSON 接入（`dossiers/agent-ci-integration.md` §17）。 | 0009 |
@@ -56,7 +56,7 @@ MVP 不證明召回夠高。Phase 0 的召回與精確度數字，標籤都來�
 
 | 項目 | 條件 | 證據 |
 |---|---|---|
-| 缺資訊規則（依情境事實） | Phase 1 設計情境事實 schema 並試行。試行顯示事實拿得到、而且擁有者決定納入（O2），才進 MVP；否則延後。不論如何，沒有宣告事實時不執行。 | D_ctx 召回只有 10/53 = 0.189 [0.094, 0.320]；把事實換成引擎看得懂的欄位後（E1-R4）是 14/53 = 0.264 [0.153, 0.403]。情境規則的發現只有 9/18 = 0.500 [0.260, 0.740] 理由正確。E1-R1 的 3 則 clean 誤報全部來自情境規則，其中 2 則是 error（`e1h-confirm-04`、`e1h-confirm-27`），原因是 require 檢查的標記詞表太窄，認不出換句話說（`experiments/e1-eval.md` §5、§8、§13）。目前沒有事實的資料來源（`verify/critic.md` G3）。 |
+| 缺資訊規則（依情境事實） | [CF1](../research/experiments/cf1-context-facts-trial.md) 的三種操作事實都要人工宣告，建議延後到 MVP 之後，待擁有者決定（O2）。若納入，只用已宣告的事實。 | D_ctx 召回只有 10/53 = 0.189 [0.094, 0.320]；把事實換成引擎看得懂的欄位後（E1-R4）是 14/53 = 0.264 [0.153, 0.403]。情境規則的發現只有 9/18 = 0.500 [0.260, 0.740] 理由正確。E1-R1 的 3 則 clean 誤報全部來自情境規則，其中 2 則是 error（`e1h-confirm-04`、`e1h-confirm-27`），原因是 require 檢查的標記詞表太窄，認不出換句話說（`experiments/e1-eval.md` §5、§8、§13）。團隊願不願意手填仍未知。 |
 | CI 原生格式與 skill | 整合順序是 CLI、AGENTS.md 片段、CI 格式（GitHub annotation、GitLab Code Quality、SARIF 2.1.0）、skill（ADR 0009，2026-12-17 照提案接受）。本提案把 CI 格式與 skill 放在 Phase 4。要提前放進 MVP，由擁有者決定（O2）。 | 「先做 skill 還是先做引擎」列在 `verify/critic.md` §9 第 8 項。skill 與 AGENTS.md 對生成品質的效果沒有測過（G6）；D4 選 (c)，G6 不做，所以 skill 只當建議性的整合。 |
 
 ### 4.3 MVP 不做的事（Non-goals）
@@ -92,15 +92,15 @@ MVP 不證明召回夠高。Phase 0 的召回與精確度數字，標籤都來�
 | AC-05 | 字元層在 P5 上 0 誤報。 | 每次發行前在 P5 重跑；出現新誤報就先處理。 | `gaps/g5-lexical-middle.md` §6。 |
 | AC-06 | 沒有詞彙規則是 error，除非該詞在可散布的臺灣文字上有 ≥ 299 個正確用法機會且 0 誤報（每機會誤報率單尾 95% 上界 ≤ 1%）。 | 每條 error 規則附機會數與區間。 | `verify/integration-evaluation.md` C1；`gaps/g5-lexical-middle.md`。 |
 | AC-07 | 只由 key 推斷角色的字串，不產生 error 級發現。 | fixture 測試。 | 第 4.1 節「角色」。 |
-| AC-08 | 沒有宣告情境事實時，缺資訊規則不輸出任何發現。 | fixture 測試。 | `experiments/e1-eval.md` §13；`verify/critic.md` G3。 |
+| AC-08 | 沒有宣告情境事實時，缺資訊規則不輸出任何發現。 | fixture 測試。未經佐證的系統行為宣稱是否另報 info，待依 ADR 0006 第 3 點釐清（[Schema v0](schemas-v0.md) 第 13 節）。 | `experiments/e1-eval.md` §13；`verify/critic.md` G3。 |
 | AC-09 | 每條規則都有 ID、標題、理由、來源、正例與反例；每條規則至少有 5 個正例、5 個反例的單元測試。 | Schema 驗證加測試數量檢查。 | REQUIREMENTS §六；`dossiers/nlp-context-and-evaluation.md` §6.2。 |
 | AC-10 | 自動修正在結構保護集上 0 破壞。這組測試由範本產生，≥ 1,000 項，涵蓋 ICU plural／select、`{name}`、`%s`、`%1$s`、`{{x}}`、HTML、Markdown 連結、跳脫字元、換行。0/1,000 時的上界約 0.3%。 | 比對修正前後的 placeholder 多重集合、ICU 分支與 markup 結構。 | REQUIREMENTS §十一、§十二；HF1、HF2、HF9（`dossiers/nlp-context-and-evaluation.md` §6.3）。 |
 | AC-11 | 結構比對不通過就不寫回。寫回只動被修正的區段，檔案其他位元組不變。 | 寫回測試，包含需要跳脫的替換、PO 的換行、JSON 與 YAML 的 `\u` 跳脫。 | V3、V8、V13（joplin.po 有 2.5% 的漢字 msgstr 在兩個漢字之間換行）。 |
 | AC-12 | `--changed` 模式下，被刪除的使用者可見字串列為發現。 | 刪除 fixture。 | `verify/integration-evaluation.md` B9。 |
-| AC-13 | 報告的位置用一種明示的單位；含漢字與 BMP 以外字元的測試都通過。 | 單元測試。 | `verify/engines-extraction.md` V5。 |
+| AC-13 | [Schema v0](schemas-v0.md) 第 7 節已定欄位單位為 Unicode code point，行號與欄號從 1 起算，終點不含在內。含漢字與 BMP 以外字元的測試都通過。 | 單元測試。 | `verify/engines-extraction.md` V5。 |
 | AC-14 | 報告不回顯長的不可信字串；需要回顯時截斷並跳脫。 | 含控制字元與 workflow command 字樣的 fixture。 | `verify/integration-evaluation.md` A5。 |
 | AC-15 | 預設排除與低信心標記如第 4.1 節，專案可以改設定。 | fixture repo。 | `gaps/g12-census.md`。 |
-| AC-16 | 效能：2 CPU、4 GiB 的無網路容器內，對實際讀取文字量 ≤ 26.3 MB 的 repo，端到端牆鐘時間 ≤ 60 秒，記憶體峰值 ≤ 1 GiB。 | 固定版本的 repo 各跑 3 次取中位數。 | Phase 0 的普查腳本（以正規式為主）在 3 個 repo 上最多用了 5.09 秒（26.3 MB 的 repo）與 423 MiB（另一個 8.9 MB 的 repo）。60 秒與 1 GiB 是執行這項實驗的 agent 自訂的門檻，Phase 1 要重新確認。量測時跳過了大於 1 MB 的單一檔案（`gaps/g12-census.md` §3.8）。 |
+| AC-16 | 效能：2 CPU、4 GiB 的無網路容器內，對實際讀取文字量 ≤ 26.3 MB 的 repo，端到端牆鐘時間 ≤ 60 秒，記憶體峰值 ≤ 1 GiB。 | 固定版本的 repo 各跑 3 次取中位數。 | Phase 0 的普查腳本（以正規式為主）在 3 個 repo 上最多用了 5.09 秒（26.3 MB 的 repo）與 423 MiB（另一個 8.9 MB 的 repo）。60 秒與 1 GiB 是執行這項實驗的 agent 自訂的門檻，[編譯核心閘門](compiled-core-gate.md)列出待確認的提案。量測時跳過了大於 1 MB 的單一檔案（`gaps/g12-census.md` §3.8）。 |
 | AC-17 | repo 內沒有 copyleft 或自訂授權語料的字串，沒有授權不明的規則或詞表。`reuse lint` 通過（授權方案 C 已採用，D1）。 | `reuse lint` 現在在本機執行；有 CI 之後放進 CI。 | `verify/licences.md` C12、C13。 |
 
 ### 5.2 受擁有者決定影響的條件
@@ -113,7 +113,7 @@ MVP 不證明召回夠高。Phase 0 的召回與精確度數字，標籤都來�
 
 ## 6. 資料模型草圖
 
-欄位名稱都是暫定，正式 schema 在 Phase 1 定。草圖合併了原型的欄位（`spikes/e1-rules/README.md`）、REQUIREMENTS §六 要求的規則屬性、E1 報告列的情境事實候選（`experiments/e1-eval.md` §14），以及 round 1 的報告欄位提案（`dossiers/agent-ci-integration.md` §17）。標「草案」的欄位是本文件為了落實 ADR 而加的，還沒有實作過。
+以下保留 Phase 0 草圖，供追溯設計。報告、規則、profile 與情境事實以 [Schema v0](schemas-v0.md) 為準，與草圖的差異見第 6.4、14 節。草圖合併了原型的欄位（`spikes/e1-rules/README.md`）、REQUIREMENTS §六 要求的規則屬性、E1 報告列的情境事實候選（`experiments/e1-eval.md` §14），以及 round 1 的報告欄位提案（`dossiers/agent-ci-integration.md` §17）。標「草案」的欄位是本文件為了落實 ADR 而加的，還沒有實作過。
 
 ### 6.1 規則（rule）
 
@@ -177,7 +177,7 @@ MVP 不證明召回夠高。Phase 0 的召回與精確度數字，標籤都來�
 - 空狀態：`empty_reason`。
 - 畫面與術語：`object`、`on_screen`（同畫面的標題與內文）、`glossary`（偏好詞與避用詞）。
 
-這些欄位目前沒有資料來源，也沒有證據顯示團隊願意填（`verify/critic.md` G3）。held-out 的事實格式與原型的 schema 對不上（`experiments/e1-eval.md` §13）。
+[情境事實 schema](schemas-v0.md) 第 14.3 節列出實際採用的欄位。CF1 的 8 種事實都需要人工宣告，還沒有證據顯示團隊願意填（`verify/critic.md` G3）。held-out 的事實格式與原型的 schema 對不上（`experiments/e1-eval.md` §13）。
 
 ### 6.6 擷取出的字串（extracted string）
 

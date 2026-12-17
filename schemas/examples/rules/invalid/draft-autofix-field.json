@@ -1,0 +1,54 @@
+{
+  "schema_version": "0.1.0",
+  "rule_data_version": "0.1.0",
+  "rules": [
+    {
+      "id": "FUX-DEMO-001",
+      "title": "錯誤訊息只說失敗",
+      "description": "示意用規則，不是 Formosa 的實際規則。錯誤訊息只說操作失敗，沒有說明原因或下一步。",
+      "rationale": "使用者看到錯誤時，需要知道發生了什麼，以及接著可以怎麼做。同一段文字當標籤（例如篩選選項）時沒有問題，所以規則只看錯誤訊息這個角色。",
+      "message": "錯誤訊息沒有說明原因或下一步。",
+      "layer": "role",
+      "category": "error_message",
+      "severity": "warning",
+      "roles": ["error"],
+      "when_role_unknown": "downgrade",
+      "min_role_source": "key",
+      "detection": {"type": "residue", "params": {"generic_words": ["失敗", "中斷", "錯誤"]}},
+      "needs_facts": [],
+      "exceptions": [{"description": "訊息含有在執行時填入原因的變數時不報。"}],
+      "examples": [
+        {
+          "kind": "positive",
+          "expect": "flag",
+          "text": "同步中斷",
+          "role": "error",
+          "role_source": "key",
+          "severity": "warning",
+          "note": "由 key 推斷的角色達到 min_role_source，照規則的嚴重度回報。"
+        },
+        {"kind": "negative", "expect": "pass", "text": "同步中斷：網路連線逾時，請檢查連線後再試。", "role": "error"},
+        {
+          "kind": "boundary",
+          "expect": "pass",
+          "text": "同步中斷",
+          "role": "label",
+          "note": "篩選器的選項名稱，不是錯誤訊息。"
+        },
+        {
+          "kind": "boundary",
+          "expect": "flag",
+          "text": "同步中斷",
+          "role": "error",
+          "role_source": "heuristic",
+          "severity": "info",
+          "note": "啟發式的角色低於 min_role_source，依 when_role_unknown 降為 info（ADR 0006）。"
+        }
+      ],
+      "sources": [{"id": "microsoft-win32-ux-messages", "locator": "Error messages"}],
+      "fix_class": "suggest",
+      "since": "0.1.0",
+      "autofix": "none"
+    }
+  ]
+}

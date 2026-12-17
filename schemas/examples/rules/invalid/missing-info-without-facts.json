@@ -1,0 +1,51 @@
+{
+  "schema_version": "0.1.0",
+  "rule_data_version": "0.1.0",
+  "rules": [
+    {
+      "id": "FUX-DEMO-002",
+      "title": "不可復原的操作沒有告知",
+      "description": "示意用規則，不是 Formosa 的實際規則。情境事實宣告 reversible 為 false 時，確認文字要告訴使用者這一點。",
+      "rationale": "刪除或移除是否能復原，要以系統的實際行為為準，不由檢查器猜測（ADR 0006）。所以只有在專案宣告了 reversible 時才檢查。",
+      "message": "宣告的事實是不可復原，但確認內容沒有說明這一點。",
+      "layer": "missing_info",
+      "category": "confirmation",
+      "severity": "warning",
+      "roles": ["confirm"],
+      "when_role_unknown": "skip",
+      "min_role_source": "framework",
+      "detection": {
+        "type": "require",
+        "params": {"when": {"reversible": false}, "require_any": ["無法復原", "無法還原", "找不回來"]}
+      },
+      "needs_facts": [],
+      "exceptions": [],
+      "examples": [
+        {
+          "kind": "positive",
+          "expect": "flag",
+          "text": "要移除「第三季草稿」嗎？",
+          "role": "confirm",
+          "facts": {"reversible": false}
+        },
+        {
+          "kind": "negative",
+          "expect": "pass",
+          "text": "要移除「第三季草稿」嗎？移除的草稿找不回來。",
+          "role": "confirm",
+          "facts": {"reversible": false}
+        },
+        {
+          "kind": "boundary",
+          "expect": "pass",
+          "text": "要移除「第三季草稿」嗎？",
+          "role": "confirm",
+          "note": "沒有宣告 reversible，規則不執行。"
+        }
+      ],
+      "sources": [{"id": "microsoft-win32-ux-messages", "locator": "Confirmations"}],
+      "fix_class": "human_confirm",
+      "since": "0.1.0"
+    }
+  ]
+}

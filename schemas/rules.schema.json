@@ -1,0 +1,580 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Formosa UX 規則資料 v0.1.0",
+  "description": "規則資料（snake_case）。規則資料是單一事實來源（ADR 0002）；人可以用 YAML 編寫，轉成 JSON 後以本 schema 驗證。v0 沒有相容性承諾。",
+  "$comment": "本檔不列舉規則 ID，也不放例句。說明見 docs/planning/schemas-v0.md。",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "rule_data_version", "rules"],
+  "properties": {
+    "schema_version": {"description": "本檔依據的 schema 版本。", "const": "0.1.0"},
+    "rule_data_version": {"$ref": "#/$defs/semver", "description": "規則資料本身的版本。"},
+    "rules": {
+      "description": "規則。ID 不得重複；JSON Schema 無法檢查這一點，由載入規則的程式負責。",
+      "type": "array",
+      "minItems": 1,
+      "items": {"$ref": "#/$defs/rule"}
+    }
+  },
+  "$defs": {
+    "rule": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "title",
+        "description",
+        "rationale",
+        "message",
+        "layer",
+        "category",
+        "severity",
+        "roles",
+        "when_role_unknown",
+        "min_role_source",
+        "detection",
+        "needs_facts",
+        "exceptions",
+        "examples",
+        "sources",
+        "fix_class",
+        "since"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/rule_id",
+          "description": "穩定的規則 ID，格式 FUX-<規則族>-<三位數>。發布後不改含義，也不重複使用；FUX-DEMO-* 保留給範例。"
+        },
+        "title": {"description": "規則名稱（zh-TW）。", "type": "string", "minLength": 1, "maxLength": 80},
+        "description": {
+          "description": "規則描述（zh-TW，原創）。",
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2000
+        },
+        "rationale": {
+          "description": "設計理由（zh-TW，原創）。",
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2000
+        },
+        "message": {
+          "description": "發現的訊息（zh-TW）。不嵌入被掃描的文字。",
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 500
+        },
+        "layer": {
+          "description": "規則所在的層（ADR 0005、0006、0010）。",
+          "enum": ["character", "lexical", "role", "missing_info", "profile"]
+        },
+        "category": {
+          "description": "規則族，snake_case，例如 tone、confirmation、typography。不列舉。",
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9_]{1,31}$"
+        },
+        "severity": {"enum": ["error", "warning", "info"]},
+        "roles": {
+          "description": "適用的 UI 角色或角色群組；null 表示規則不讀角色。角色清單之後再定。",
+          "type": ["array", "null"],
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {"type": "string", "pattern": "^[a-z][a-z0-9_]{0,31}$"}
+        },
+        "when_role_unknown": {
+          "description": "角色未知，或角色來源低於 min_role_source 時：skip 不執行、downgrade 降為 info、run 照常執行。roles 為 null 時也為 null。",
+          "enum": ["skip", "downgrade", "run", null]
+        },
+        "min_role_source": {
+          "description": "觸發所需的最低角色來源等級，由高到低：declared、framework、key、heuristic。roles 為 null 時也為 null。",
+          "enum": ["declared", "framework", "key", "heuristic", null]
+        },
+        "detection": {
+          "description": "偵測方式。type 以外的參數放在 params，各類型的參數格式之後再定。",
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["type", "params"],
+          "properties": {
+            "type": {
+              "enum": [
+                "charset",
+                "term",
+                "pattern",
+                "residue",
+                "require",
+                "context_residue",
+                "glossary",
+                "profile"
+              ]
+            },
+            "params": {"type": "object"}
+          }
+        },
+        "needs_facts": {
+          "description": "規則執行前必須已宣告的情境事實名稱。事實名稱表由之後加入的 context-facts schema 定，這裡只規定格式。",
+          "type": "array",
+          "uniqueItems": true,
+          "items": {"$ref": "#/$defs/fact_name"}
+        },
+        "when_facts_missing": {
+          "description": "needs_facts 中有事實沒有宣告時：skip（省略時的預設）不執行；report_unverified 只用於缺少資訊層，文字宣稱的系統行為沒有事實佐證時，回報 info 並請人確認（ADR 0006 第 3 點）。",
+          "enum": ["skip", "report_unverified"]
+        },
+        "exceptions": {
+          "description": "例外與不適用情境。",
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["description"],
+            "properties": {
+              "description": {"type": "string", "minLength": 1, "maxLength": 500},
+              "params": {"type": "object"}
+            }
+          }
+        },
+        "examples": {
+          "description": "原創範例，由引擎的自我測試執行；至少一個 expect 為 flag、一個為 pass。AC-09 的數量另外檢查。",
+          "type": "array",
+          "minItems": 2,
+          "items": {"$ref": "#/$defs/example"},
+          "allOf": [
+            {"contains": {"required": ["expect"], "properties": {"expect": {"const": "flag"}}}},
+            {"contains": {"required": ["expect"], "properties": {"expect": {"const": "pass"}}}}
+          ]
+        },
+        "sources": {
+          "description": "依據的來源。id 對應 docs/research/sources.json；locator 寫章節或頁碼，不複製來源文字。",
+          "type": "array",
+          "minItems": 1,
+          "items": {"$ref": "#/$defs/source"}
+        },
+        "fix_class": {
+          "description": "修正類別（ADR 0008），也是這條規則的發現最寬鬆的修正類別。semantic_review 保留在資料中，但 Formosa 不提供語意審查（D4）。",
+          "enum": ["safe_autofix", "suggest", "semantic_review", "human_confirm", "do_not_modify"]
+        },
+        "profile": {"$ref": "#/$defs/profile_binding"},
+        "since": {"$ref": "#/$defs/semver", "description": "加入這條規則的規則資料版本。"},
+        "deprecated": {
+          "description": "廢止資訊；ID 保留，不重複使用（ADR 0002 第 3 點）。",
+          "type": ["object", "null"],
+          "additionalProperties": false,
+          "required": ["since", "reason"],
+          "properties": {
+            "since": {"$ref": "#/$defs/semver"},
+            "reason": {"type": "string", "minLength": 1, "maxLength": 500},
+            "replaced_by": {
+              "type": "array",
+              "uniqueItems": true,
+              "items": {"$ref": "#/$defs/rule_id"}
+            }
+          }
+        },
+        "evidence": {"$ref": "#/$defs/evidence"}
+      },
+      "allOf": [
+        {
+          "if": {"required": ["roles"], "properties": {"roles": {"type": "null"}}},
+          "then": {
+            "properties": {
+              "when_role_unknown": {"type": "null"},
+              "min_role_source": {"type": "null"}
+            }
+          },
+          "else": {
+            "properties": {
+              "when_role_unknown": {"type": "string"},
+              "min_role_source": {"type": "string"}
+            }
+          }
+        },
+        {
+          "if": {"required": ["layer"], "properties": {"layer": {"const": "role"}}},
+          "then": {"properties": {"roles": {"type": "array"}}}
+        },
+        {
+          "$comment": "ADR 0005 第 4 點：字元層以外的 error，要有 ≥ 299 個正確用法機會且 0 誤報的量測；內部評估計畫第 7 節 (a)：規則可能觸發的單位中沒有標為無法判斷的（UN = 0）；ADR 0011 第 3 點：樣本內的數字不當估計，量測要先依凍結的計畫登錄。",
+          "if": {
+            "required": ["severity", "layer"],
+            "properties": {
+              "severity": {"const": "error"},
+              "layer": {"enum": ["lexical", "role", "missing_info", "profile"]}
+            }
+          },
+          "then": {
+            "required": ["evidence"],
+            "properties": {
+              "evidence": {
+                "type": "object",
+                "required": [
+                  "opportunities",
+                  "false_positives",
+                  "undecidable",
+                  "in_sample",
+                  "plan_sha256"
+                ],
+                "properties": {
+                  "opportunities": {"minimum": 299},
+                  "false_positives": {"const": 0},
+                  "undecidable": {"const": 0},
+                  "in_sample": {"const": false},
+                  "plan_sha256": {"type": "string"}
+                }
+              }
+            }
+          }
+        },
+        {
+          "$comment": "ADR 0006 第 2 點：讀角色的 error 規則，不接受由 key 推斷或啟發式的角色，角色未知時也不能照常執行。",
+          "if": {
+            "required": ["severity", "roles"],
+            "properties": {"severity": {"const": "error"}, "roles": {"type": "array"}}
+          },
+          "then": {
+            "properties": {
+              "min_role_source": {"enum": ["declared", "framework"]},
+              "when_role_unknown": {"enum": ["skip", "downgrade"]}
+            }
+          }
+        },
+        {
+          "$comment": "ADR 0008 第 2 點：safe_autofix 只限字元層與排版開關。",
+          "if": {"required": ["fix_class"], "properties": {"fix_class": {"const": "safe_autofix"}}},
+          "then": {"properties": {"layer": {"enum": ["character", "profile"]}}}
+        },
+        {
+          "$comment": "ADR 0008：profile 開關中只有排版開關（colon、cjk_latin_space）可以 safe_autofix。",
+          "if": {
+            "required": ["fix_class", "layer"],
+            "properties": {"fix_class": {"const": "safe_autofix"}, "layer": {"const": "profile"}}
+          },
+          "then": {
+            "properties": {
+              "profile": {"properties": {"switch": {"enum": ["colon", "cjk_latin_space"]}}}
+            }
+          }
+        },
+        {
+          "$comment": "ADR 0006 第 3 點、ADR 0008 第 2 點。",
+          "if": {"required": ["layer"], "properties": {"layer": {"const": "missing_info"}}},
+          "then": {
+            "properties": {"needs_facts": {"minItems": 1}, "fix_class": {"const": "human_confirm"}}
+          }
+        },
+        {
+          "if": {"required": ["when_facts_missing"]},
+          "then": {"properties": {"needs_facts": {"minItems": 1}}}
+        },
+        {
+          "if": {
+            "required": ["when_facts_missing"],
+            "properties": {"when_facts_missing": {"const": "report_unverified"}}
+          },
+          "then": {"properties": {"layer": {"const": "missing_info"}}}
+        },
+        {
+          "if": {"required": ["layer"], "properties": {"layer": {"const": "profile"}}},
+          "then": {
+            "required": ["profile"],
+            "properties": {"detection": {"properties": {"type": {"const": "profile"}}}}
+          },
+          "else": {
+            "properties": {
+              "profile": false,
+              "detection": {"properties": {"type": {"not": {"const": "profile"}}}}
+            }
+          }
+        }
+      ]
+    },
+    "example": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["kind", "expect", "text"],
+      "properties": {
+        "kind": {
+          "description": "positive：規則應該標記的錯誤範例；negative：不應標記的正確範例；boundary：邊界案例。",
+          "enum": ["positive", "negative", "boundary"]
+        },
+        "expect": {"description": "自我測試的預期：flag（至少一筆發現）或 pass（沒有發現）。", "enum": ["flag", "pass"]},
+        "text": {
+          "description": "原創的範例字串（ADR 0002 第 4 點）。",
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 500
+        },
+        "role": {"type": ["string", "null"], "pattern": "^[a-z][a-z0-9_]{0,31}$"},
+        "role_source": {
+          "description": "角色的來源等級（ADR 0006）；省略時當成 declared。用來測試角色來源低於 min_role_source 時的行為。",
+          "enum": ["declared", "framework", "key", "heuristic"]
+        },
+        "severity": {
+          "description": "預期發現的嚴重度；只用於 expect 為 flag 的範例，省略時不檢查。",
+          "enum": ["error", "warning", "info"]
+        },
+        "facts": {
+          "description": "這個範例宣告的情境事實。",
+          "type": "object",
+          "propertyNames": {"$ref": "#/$defs/fact_name"},
+          "additionalProperties": {"type": ["string", "number", "boolean"]}
+        },
+        "profile": {
+          "description": "這個範例的開關值；沒有列出的開關視為未設定。",
+          "type": "object",
+          "propertyNames": {"$ref": "#/$defs/switch_key"},
+          "additionalProperties": {"type": "string"}
+        },
+        "note": {"type": "string", "minLength": 1, "maxLength": 500}
+      },
+      "allOf": [
+        {
+          "if": {"required": ["kind"], "properties": {"kind": {"const": "positive"}}},
+          "then": {"properties": {"expect": {"const": "flag"}}}
+        },
+        {
+          "if": {"required": ["kind"], "properties": {"kind": {"const": "negative"}}},
+          "then": {"properties": {"expect": {"const": "pass"}}}
+        },
+        {"if": {"required": ["severity"]}, "then": {"properties": {"expect": {"const": "flag"}}}},
+        {
+          "if": {"required": ["role_source"]},
+          "then": {"required": ["role"], "properties": {"role": {"type": "string"}}}
+        }
+      ]
+    },
+    "profile_binding": {
+      "description": "只用於 profile 層：對應的開關，以及開關每個值的行為；每個值都要列出。開關在 profile 中是 pending 時，規則不執行。",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["switch", "values"],
+      "properties": {
+        "switch": {"$ref": "#/$defs/switch_key"},
+        "values": {"type": "object", "additionalProperties": {"$ref": "#/$defs/profile_action"}}
+      },
+      "allOf": [
+        {
+          "if": {"required": ["switch"], "properties": {"switch": {"const": "address"}}},
+          "then": {
+            "properties": {
+              "values": {
+                "propertyNames": {"enum": ["你", "您", "omit"]},
+                "required": ["你", "您", "omit"]
+              }
+            }
+          }
+        },
+        {
+          "if": {"required": ["switch"], "properties": {"switch": {"const": "please"}}},
+          "then": {
+            "properties": {
+              "values": {
+                "propertyNames": {"enum": ["prefer", "avoid"]},
+                "required": ["prefer", "avoid"]
+              }
+            }
+          }
+        },
+        {
+          "if": {"required": ["switch"], "properties": {"switch": {"const": "colon"}}},
+          "then": {
+            "properties": {
+              "values": {
+                "propertyNames": {"enum": ["fullwidth", "halfwidth"]},
+                "required": ["fullwidth", "halfwidth"]
+              }
+            }
+          }
+        },
+        {
+          "if": {"required": ["switch"], "properties": {"switch": {"const": "exclamation"}}},
+          "then": {
+            "properties": {
+              "values": {
+                "propertyNames": {"enum": ["allow", "flag"]},
+                "required": ["allow", "flag"]
+              }
+            }
+          }
+        },
+        {
+          "if": {"required": ["switch"], "properties": {"switch": {"const": "zhi"}}},
+          "then": {
+            "properties": {
+              "values": {
+                "propertyNames": {"enum": ["allow", "flag"]},
+                "required": ["allow", "flag"]
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "required": ["switch"],
+            "properties": {"switch": {"const": "confirm_title_question"}}
+          },
+          "then": {
+            "properties": {
+              "values": {
+                "propertyNames": {"enum": ["allow", "flag"]},
+                "required": ["allow", "flag"]
+              }
+            }
+          }
+        },
+        {
+          "if": {"required": ["switch"], "properties": {"switch": {"const": "cjk_latin_space"}}},
+          "then": {
+            "properties": {
+              "values": {
+                "propertyNames": {"enum": ["require", "forbid"]},
+                "required": ["require", "forbid"]
+              }
+            }
+          }
+        },
+        {
+          "if": {"required": ["switch"], "properties": {"switch": {"const": "generic_cta"}}},
+          "then": {
+            "properties": {
+              "values": {
+                "propertyNames": {"enum": ["allow", "flag"]},
+                "required": ["allow", "flag"]
+              }
+            }
+          }
+        }
+      ],
+      "$comment": "各開關的值與 profile.schema.json、report.schema.json 相同；改一處時要三處一起改。"
+    },
+    "profile_action": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["action"],
+      "properties": {
+        "action": {"description": "check：依 params 檢查；none：這個值下規則不執行。", "enum": ["check", "none"]},
+        "message": {
+          "description": "這個值專用的訊息；省略時用規則的 message。",
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 500
+        },
+        "params": {"type": "object"},
+        "sources": {
+          "description": "這個值的出處，與另一個值的出處分開記（ADR 0010：每個開關兩邊的出處都寫在規則資料中）。格式同規則的 sources。",
+          "type": "array",
+          "minItems": 1,
+          "items": {"$ref": "#/$defs/source"}
+        }
+      },
+      "allOf": [
+        {
+          "if": {"required": ["action"], "properties": {"action": {"const": "none"}}},
+          "then": {"properties": {"message": false, "params": false}}
+        }
+      ]
+    },
+    "evidence": {
+      "description": "量測紀錄。沒有量測的規則可以省略，或寫 null 或 {}；寫了任何欄位，就要寫齊 opportunity_unit 與 undecidable 以外的全部欄位。數字只當內部參考（D3）。",
+      "type": ["object", "null"],
+      "additionalProperties": false,
+      "properties": {
+        "corpus_id": {"type": "string", "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,63}$"},
+        "corpus_sha256": {"$ref": "#/$defs/sha256"},
+        "opportunities": {"$ref": "#/$defs/count", "description": "正確用法的機會數。"},
+        "opportunity_unit": {
+          "description": "機會的單位；省略時用各層的預設單位（docs/planning/internal-eval-plan.md 第 2.5 節）。",
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 500
+        },
+        "false_positives": {"$ref": "#/$defs/count", "description": "誤報數。"},
+        "undecidable": {
+          "description": "規則可能觸發的單位中，標為無法判斷（UN）的數目；這些單位不算進 opportunities（docs/planning/internal-eval-plan.md 第 2.5 節）。選填；沒有量時省略或寫 null。",
+          "type": ["integer", "null"],
+          "minimum": 0
+        },
+        "positives": {"type": ["integer", "null"], "minimum": 0, "description": "規則標記的總數。"},
+        "true_positives": {"type": ["integer", "null"], "minimum": 0, "description": "標記中成立的數目。"},
+        "ci_method": {"enum": ["clopper_pearson"]},
+        "ci95": {
+          "description": "false_positives／opportunities 依 ci_method 計算的雙尾 95% 區間 [下界, 上界]。",
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 2,
+          "items": {"type": "number", "minimum": 0, "maximum": 1}
+        },
+        "label_source": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["model_family", "independent_annotators", "native_human"],
+          "properties": {
+            "model_family": {
+              "description": "標註模型的家族，例如 claude；沒有用模型時為 null。",
+              "type": ["string", "null"],
+              "pattern": "^[a-z0-9][a-z0-9._-]{0,31}$"
+            },
+            "independent_annotators": {"$ref": "#/$defs/count"},
+            "native_human": {"type": "boolean"}
+          }
+        },
+        "in_sample": {
+          "description": "樣本內（用同一份資料校正又量測，ADR 0011 第 3 點）或污染時為 true；定義見 docs/planning/internal-eval-plan.md 第 2.1 節。這兩種數字都不當估計。",
+          "type": "boolean"
+        },
+        "measured_on": {"$ref": "#/$defs/date"},
+        "plan_sha256": {
+          "description": "量測依據的內部評估計畫（凍結版）的 SHA-256。不受該計畫管轄的量測（例如 Phase 0 的數字）為 null，這種量測不能當 error 的依據。",
+          "type": ["string", "null"],
+          "pattern": "^[0-9a-f]{64}$"
+        }
+      },
+      "if": {"type": "object", "minProperties": 1},
+      "then": {
+        "required": [
+          "corpus_id",
+          "corpus_sha256",
+          "opportunities",
+          "false_positives",
+          "positives",
+          "true_positives",
+          "ci_method",
+          "ci95",
+          "label_source",
+          "in_sample",
+          "measured_on",
+          "plan_sha256"
+        ]
+      }
+    },
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id"],
+      "properties": {
+        "id": {"type": "string", "maxLength": 64, "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"},
+        "locator": {"type": "string", "minLength": 1, "maxLength": 200}
+      }
+    },
+    "rule_id": {"type": "string", "pattern": "^FUX-[A-Z]{2,8}-[0-9]{3}$"},
+    "switch_key": {
+      "enum": [
+        "address",
+        "please",
+        "colon",
+        "exclamation",
+        "zhi",
+        "confirm_title_question",
+        "cjk_latin_space",
+        "generic_cta"
+      ]
+    },
+    "fact_name": {"type": "string", "pattern": "^[a-z][a-z0-9_]{0,63}$"},
+    "semver": {
+      "type": "string",
+      "pattern": "^(?:0|[1-9][0-9]*)\\.(?:0|[1-9][0-9]*)\\.(?:0|[1-9][0-9]*)(?:-[0-9A-Za-z-]+(?:\\.[0-9A-Za-z-]+)*)?(?:\\+[0-9A-Za-z-]+(?:\\.[0-9A-Za-z-]+)*)?$"
+    },
+    "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "date": {"type": "string", "pattern": "^[0-9]{4}-(?:0[1-9]|1[0-2])-(?:0[1-9]|[12][0-9]|3[01])$"},
+    "count": {"type": "integer", "minimum": 0}
+  }
+}

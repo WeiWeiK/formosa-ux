@@ -1,0 +1,137 @@
+{
+  "schema_version": "0.1.0",
+  "rule_data_version": "0.1.0",
+  "rules": [
+    {
+      "id": "FUX-DEMO-001",
+      "title": "錯誤訊息只說失敗",
+      "description": "示意用規則，不是 Formosa 的實際規則。錯誤訊息只說操作失敗，沒有說明原因或下一步。",
+      "rationale": "使用者看到錯誤時，需要知道發生了什麼，以及接著可以怎麼做。同一段文字當標籤（例如篩選選項）時沒有問題，所以規則只看錯誤訊息這個角色。",
+      "message": "錯誤訊息沒有說明原因或下一步。",
+      "layer": "role",
+      "category": "error_message",
+      "severity": "warning",
+      "roles": ["error"],
+      "when_role_unknown": "downgrade",
+      "min_role_source": "key",
+      "detection": {"type": "residue", "params": {"generic_words": ["失敗", "中斷", "錯誤"]}},
+      "needs_facts": [],
+      "exceptions": [{"description": "訊息含有在執行時填入原因的變數時不報。"}],
+      "examples": [
+        {
+          "kind": "positive",
+          "expect": "flag",
+          "text": "同步中斷",
+          "role": "error",
+          "role_source": "key",
+          "severity": "warning",
+          "note": "由 key 推斷的角色達到 min_role_source，照規則的嚴重度回報。"
+        },
+        {"kind": "negative", "expect": "pass", "text": "同步中斷：網路連線逾時，請檢查連線後再試。", "role": "error"},
+        {
+          "kind": "boundary",
+          "expect": "pass",
+          "text": "同步中斷",
+          "role": "label",
+          "note": "篩選器的選項名稱，不是錯誤訊息。"
+        },
+        {
+          "kind": "boundary",
+          "expect": "flag",
+          "text": "同步中斷",
+          "role": "error",
+          "role_source": "heuristic",
+          "severity": "info",
+          "note": "啟發式的角色低於 min_role_source，依 when_role_unknown 降為 info（ADR 0006）。"
+        }
+      ],
+      "sources": [{"id": "microsoft-win32-ux-messages", "locator": "Error messages"}],
+      "fix_class": "suggest",
+      "since": "0.1.0"
+    },
+    {
+      "id": "FUX-DEMO-002",
+      "title": "不可復原的操作沒有告知",
+      "description": "示意用規則，不是 Formosa 的實際規則。情境事實宣告 reversible 為 false 時，確認文字要告訴使用者這一點。",
+      "rationale": "刪除或移除是否能復原，要以系統的實際行為為準，不由檢查器猜測（ADR 0006）。所以只有在專案宣告了 reversible 時才檢查。",
+      "message": "宣告的事實是不可復原，但確認內容沒有說明這一點。",
+      "layer": "missing_info",
+      "category": "confirmation",
+      "severity": "warning",
+      "roles": ["confirm"],
+      "when_role_unknown": "skip",
+      "min_role_source": "framework",
+      "detection": {
+        "type": "require",
+        "params": {"when": {"reversible": false}, "require_any": ["無法復原", "無法還原", "找不回來"]}
+      },
+      "needs_facts": ["reversible"],
+      "when_facts_missing": "skip",
+      "exceptions": [],
+      "examples": [
+        {
+          "kind": "positive",
+          "expect": "flag",
+          "text": "要移除「第三季草稿」嗎？",
+          "role": "confirm",
+          "facts": {"reversible": false}
+        },
+        {
+          "kind": "negative",
+          "expect": "pass",
+          "text": "要移除「第三季草稿」嗎？移除的草稿找不回來。",
+          "role": "confirm",
+          "facts": {"reversible": false}
+        },
+        {
+          "kind": "boundary",
+          "expect": "pass",
+          "text": "要移除「第三季草稿」嗎？",
+          "role": "confirm",
+          "note": "沒有宣告 reversible，規則不執行。"
+        }
+      ],
+      "sources": [{"id": "microsoft-win32-ux-messages", "locator": "Confirmations"}],
+      "fix_class": "human_confirm",
+      "since": "0.1.0"
+    },
+    {
+      "id": "FUX-DEMO-006",
+      "title": "沒有事實佐證的不可復原宣稱",
+      "description": "示意用規則，不是 Formosa 的實際規則。文字宣稱不可復原，專案卻沒有宣告 reversible 時，回報 info，請人確認系統是否真的如此（ADR 0006 第 3 點）。",
+      "rationale": "檢查器不知道系統的實際行為。宣稱與事實不符會誤導使用者；沒有事實可以比對時，只能請人確認。",
+      "message": "文字說無法復原，但沒有宣告的事實可以佐證，請確認系統的實際行為。",
+      "layer": "missing_info",
+      "category": "confirmation",
+      "severity": "info",
+      "roles": ["confirm"],
+      "when_role_unknown": "skip",
+      "min_role_source": "framework",
+      "detection": {"type": "pattern", "params": {"any": ["無法復原", "無法還原", "無法找回"]}},
+      "needs_facts": ["reversible"],
+      "when_facts_missing": "report_unverified",
+      "exceptions": [],
+      "examples": [
+        {
+          "kind": "positive",
+          "expect": "flag",
+          "text": "封存的專案一經刪除就無法找回。",
+          "role": "confirm",
+          "severity": "info",
+          "note": "沒有宣告 reversible：回報 info。"
+        },
+        {
+          "kind": "negative",
+          "expect": "pass",
+          "text": "封存的專案一經刪除就無法找回。",
+          "role": "confirm",
+          "facts": {"reversible": false},
+          "note": "宣告的事實與文字相符。"
+        }
+      ],
+      "sources": [{"id": "microsoft-win32-ux-messages", "locator": "Confirmations"}],
+      "fix_class": "human_confirm",
+      "since": "0.1.0"
+    }
+  ]
+}

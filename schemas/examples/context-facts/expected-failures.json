@@ -1,0 +1,74 @@
+{
+  "cases": {
+    "binding-with-key-and-path.json": {
+      "reason": "一筆對應只用一種方式選字串：key 或 path。",
+      "keyword": "properties",
+      "instancePath": "/bindings/0/path"
+    },
+    "binding-without-selector.json": {
+      "reason": "對應要用 key 或 path 選字串。",
+      "keyword": "required",
+      "instancePath": "/bindings/1/path"
+    },
+    "boolean-fact-as-string.json": {
+      "reason": "destructive 的值是布林，不是字串。",
+      "keyword": "type",
+      "instancePath": "/operations/delete_project/facts/destructive/value"
+    },
+    "column-without-line.json": {
+      "reason": "寫了 column 就要寫 line。",
+      "keyword": "required",
+      "instancePath": "/bindings/2/line"
+    },
+    "control-character-in-key.json": {
+      "reason": "key 來自被掃描的 repo，不得含換行等控制字元（AC-14）。",
+      "keyword": "pattern",
+      "instancePath": "/bindings/0/key"
+    },
+    "declared-fact-with-derivation.json": {
+      "reason": "人確認建議、改成 declared 時，要拿掉 derived_from。",
+      "keyword": "properties",
+      "instancePath": "/operations/delete_project/facts/cascade/derived_from"
+    },
+    "derived-binding-without-location.json": {
+      "reason": "推出的對應也要附 derived_from。",
+      "keyword": "required",
+      "instancePath": "/bindings/0/derived_from"
+    },
+    "derived-fact-without-location.json": {
+      "reason": "推出的事實要附 derived_from（程式碼位置、訊號與掃描器版本）。",
+      "keyword": "required",
+      "instancePath": "/operations/delete_project/facts/reversible/derived_from"
+    },
+    "empty-facts.json": {
+      "reason": "操作至少要有一個事實。",
+      "keyword": "minProperties",
+      "instancePath": "/operations/start_plan/facts"
+    },
+    "null-fact-value.json": {
+      "reason": "沒有宣告的事實不列出，不寫 null；報告中的 null 才表示沒有宣告。",
+      "keyword": "type",
+      "instancePath": "/operations/delete_project/facts/reversible"
+    },
+    "operation-id-uppercase.json": {
+      "reason": "操作 id 用 snake_case。",
+      "keyword": "propertyNames",
+      "instancePath": "/operations/StartPlan"
+    },
+    "retention-outside-domain.json": {
+      "reason": "沒有清除排程時寫 indefinite。",
+      "keyword": "pattern",
+      "instancePath": "/operations/delete_project/facts/retention_period/value"
+    },
+    "time-limit-with-two-units.json": {
+      "reason": "期間只用一個單位；一天半寫成 PT36H。",
+      "keyword": "pattern",
+      "instancePath": "/operations/invite_member/facts/time_limit/value"
+    },
+    "unknown-fact.json": {
+      "reason": "事實表是封閉的；S1 的別名 deletes_related_data 不是 v0 的事實名稱（用 cascade）。",
+      "keyword": "additionalProperties",
+      "instancePath": "/operations/delete_project/facts/deletes_related_data"
+    }
+  }
+}

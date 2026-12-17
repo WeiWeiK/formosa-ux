@@ -1,0 +1,35 @@
+{
+  "schema_version": "0.1.0",
+  "id": "example-base",
+  "name": "示意基礎 profile",
+  "description": "示意用，不是 Formosa 提供的 profile。用來說明基礎 profile 要列出全部 8 個開關。",
+  "extends": null,
+  "switches": {
+    "address": {"status": "decided", "value": "omit", "decided_on": "2026-12-17", "basis": "示意。"},
+    "please": {"status": "decided", "value": "avoid", "decided_on": "2026-12-17", "basis": "示意。"},
+    "colon": {"status": "decided", "value": "fullwidth", "decided_on": "2026-12-17", "basis": "示意。"},
+    "exclamation": {
+      "status": "decided",
+      "value": "flag",
+      "decided_on": "2026-12-17",
+      "basis": "示意。"
+    },
+    "zhi": {"status": "decided", "value": "flag", "decided_on": "2026-12-17", "basis": "示意。"},
+    "confirm_title_question": {
+      "status": "pending",
+      "decide_in": "phase-2",
+      "basis": "Phase 2 寫 profile 資料時附證據提出預設值（ADR 0010）。"
+    },
+    "cjk_latin_space": {
+      "status": "decided",
+      "value": "require",
+      "decided_on": "2026-12-17",
+      "basis": "示意。"
+    },
+    "generic_cta": {
+      "status": "pending",
+      "decide_in": "phase-2",
+      "basis": "Phase 2 寫 profile 資料時附證據提出預設值（ADR 0010）。"
+    }
+  }
+}

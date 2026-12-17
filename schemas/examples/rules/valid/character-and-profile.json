@@ -1,0 +1,95 @@
+{
+  "schema_version": "0.1.0",
+  "rule_data_version": "0.1.0",
+  "rules": [
+    {
+      "id": "FUX-DEMO-003",
+      "title": "簡體專用字",
+      "description": "示意用規則，不是 Formosa 的實際規則。字串中有只見於簡體中文的字（字元層，ADR 0005）。",
+      "rationale": "這類字在臺灣的介面文字中沒有正確用法，所以字元層可以是 error（ADR 0005）。對應的正體字只有一個時，修正可以自動套用；有兩個以上時，發現改用 suggest（ADR 0008）。",
+      "message": "臺灣的介面文字不用這個字，請改用建議的寫法。",
+      "layer": "character",
+      "category": "charset",
+      "severity": "error",
+      "roles": null,
+      "when_role_unknown": null,
+      "min_role_source": null,
+      "detection": {"type": "charset", "params": {"charset": "fmin-r1"}},
+      "needs_facts": [],
+      "exceptions": [],
+      "examples": [
+        {"kind": "positive", "expect": "flag", "text": "\u8bbe定"},
+        {"kind": "negative", "expect": "pass", "text": "設定"}
+      ],
+      "sources": [{"id": "unihan"}],
+      "fix_class": "safe_autofix",
+      "since": "0.1.0"
+    },
+    {
+      "id": "FUX-DEMO-004",
+      "title": "UI 冒號寬度",
+      "description": "示意用規則，不是 Formosa 的實際規則。依 profile 的 colon 開關檢查中文語境中的冒號寬度。",
+      "rationale": "Microsoft 指南的 UI 冒號用半形，多數量測過的產品以全形為主，所以做成 profile 開關（ADR 0010）。換寬度是機械性的排版修正（ADR 0008）。",
+      "message": "冒號寬度與 profile 的設定不同。",
+      "layer": "profile",
+      "category": "typography",
+      "severity": "warning",
+      "roles": null,
+      "when_role_unknown": null,
+      "min_role_source": null,
+      "detection": {"type": "profile", "params": {}},
+      "needs_facts": [],
+      "exceptions": [{"description": "時間（例如 14:30）與網址中的冒號不報。"}],
+      "examples": [
+        {
+          "kind": "positive",
+          "expect": "flag",
+          "text": "繳費期限:1 月 5 日",
+          "profile": {"colon": "fullwidth"}
+        },
+        {
+          "kind": "negative",
+          "expect": "pass",
+          "text": "繳費期限：1 月 5 日",
+          "profile": {"colon": "fullwidth"}
+        },
+        {
+          "kind": "boundary",
+          "expect": "pass",
+          "text": "開始時間：14:30",
+          "profile": {"colon": "fullwidth"},
+          "note": "時間中的冒號不報。"
+        },
+        {
+          "kind": "boundary",
+          "expect": "pass",
+          "text": "繳費期限:1 月 5 日",
+          "note": "沒有設定 colon 時，規則不執行。"
+        }
+      ],
+      "sources": [{"id": "microsoft-zh-tw-styleguide", "locator": "p31"}, {"id": "corpus-mastodon"}],
+      "fix_class": "safe_autofix",
+      "profile": {
+        "switch": "colon",
+        "values": {
+          "fullwidth": {
+            "action": "check",
+            "message": "中文語境中的冒號請用全形。",
+            "params": {},
+            "sources": [{"id": "corpus-mastodon"}, {"id": "gnome-zh-tw-po"}]
+          },
+          "halfwidth": {
+            "action": "check",
+            "message": "UI 冒號請用半形。",
+            "params": {},
+            "sources": [
+              {"id": "microsoft-zh-tw-styleguide", "locator": "p31"},
+              {"id": "vscode-loc-zh-hant"}
+            ]
+          }
+        }
+      },
+      "since": "0.1.0"
+    }
+  ]
+}

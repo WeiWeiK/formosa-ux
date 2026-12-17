@@ -1,0 +1,146 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Formosa UX profile v0.1.0",
+  "description": "風格 profile（snake_case），8 個開關（ADR 0010）。extends 為 null 的是基礎 profile，8 個開關都要列出；extends 指向基礎 profile 的是專案 profile，只列要覆寫的開關，而且都要是 decided。出廠預設是 formal；它是出廠設定，不是 Formosa 對「什麼才正確」的主張。v0 沒有相容性承諾。",
+  "$comment": "本檔不列舉規則 ID，也不放例句。說明見 docs/planning/schemas-v0.md。各開關的值與 rules.schema.json 的 profile_binding、report.schema.json 的 profile.switches 相同；改一處時要三處一起改。",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "id", "name", "description", "extends", "switches"],
+  "properties": {
+    "schema_version": {"description": "本檔依據的 schema 版本。", "const": "0.1.0"},
+    "id": {
+      "$ref": "#/$defs/profile_id",
+      "description": "profile id，例如 formal。依慣例命名，不用公司的名稱或商標（ADR 0010）。"
+    },
+    "name": {
+      "description": "顯示名稱（zh-TW），例如「正式」。",
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 40
+    },
+    "description": {"type": "string", "minLength": 1, "maxLength": 1000},
+    "extends": {
+      "description": "專案 profile 延伸的基礎 profile id；基礎 profile 為 null。只能延伸一層。",
+      "type": ["string", "null"],
+      "pattern": "^[a-z][a-z0-9-]{0,31}$"
+    },
+    "switches": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "address": {
+          "description": "稱謂：你、您，或 omit（省略主詞）。",
+          "$ref": "#/$defs/switch",
+          "properties": {"value": {"enum": ["你", "您", "omit"]}}
+        },
+        "please": {
+          "description": "「請」：prefer（祈使句前多半加「請」）或 avoid（祈使句前通常不加）。",
+          "$ref": "#/$defs/switch",
+          "properties": {"value": {"enum": ["prefer", "avoid"]}}
+        },
+        "colon": {
+          "description": "UI 冒號寬度：fullwidth（全形）或 halfwidth（半形）。",
+          "$ref": "#/$defs/switch",
+          "properties": {"value": {"enum": ["fullwidth", "halfwidth"]}}
+        },
+        "exclamation": {
+          "description": "驚嘆號「！」：allow（允許）或 flag（標記）。",
+          "$ref": "#/$defs/switch",
+          "properties": {"value": {"enum": ["allow", "flag"]}}
+        },
+        "zhi": {
+          "description": "「之」：allow（允許）或 flag（標記）。",
+          "$ref": "#/$defs/switch",
+          "properties": {"value": {"enum": ["allow", "flag"]}}
+        },
+        "confirm_title_question": {
+          "description": "確認對話框標題用問句：allow（允許）或 flag（標記）。",
+          "$ref": "#/$defs/switch",
+          "properties": {"value": {"enum": ["allow", "flag"]}}
+        },
+        "cjk_latin_space": {
+          "description": "中文和英數字相鄰處的半形空格：require（要加）或 forbid（不加）。",
+          "$ref": "#/$defs/switch",
+          "properties": {"value": {"enum": ["require", "forbid"]}}
+        },
+        "generic_cta": {
+          "description": "「繼續」「開始使用」這類泛用按鈕文字：allow（允許）或 flag（標記）。",
+          "$ref": "#/$defs/switch",
+          "properties": {"value": {"enum": ["allow", "flag"]}}
+        }
+      }
+    }
+  },
+  "allOf": [
+    {
+      "$comment": "基礎 profile：8 個開關都要列出。",
+      "if": {"required": ["extends"], "properties": {"extends": {"type": "null"}}},
+      "then": {
+        "properties": {
+          "switches": {
+            "required": [
+              "address",
+              "please",
+              "colon",
+              "exclamation",
+              "zhi",
+              "confirm_title_question",
+              "cjk_latin_space",
+              "generic_cta"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "$comment": "專案 profile：只列要覆寫的開關，而且都要是 decided。這裡的 additionalProperties 沒有同層的 properties，所以套用到每一個開關。",
+      "if": {"required": ["extends"], "properties": {"extends": {"type": "string"}}},
+      "then": {
+        "properties": {
+          "switches": {
+            "minProperties": 1,
+            "additionalProperties": {"properties": {"status": {"const": "decided"}}}
+          }
+        }
+      }
+    }
+  ],
+  "$defs": {
+    "switch": {
+      "description": "一個開關。decided：有 value、decided_on、basis；pending：還沒決定，要有 decide_in，不得有 value 與 decided_on。",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["status"],
+      "properties": {
+        "status": {"enum": ["decided", "pending"]},
+        "value": {"type": "string"},
+        "decided_on": {"$ref": "#/$defs/date"},
+        "basis": {
+          "description": "決定的依據，或還沒決定的原因（zh-TW）。",
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 500
+        },
+        "sources": {
+          "description": "依據的來源 id，對應 docs/research/sources.json。",
+          "type": "array",
+          "uniqueItems": true,
+          "items": {"type": "string", "maxLength": 64, "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"}
+        },
+        "decide_in": {"description": "預定決定的階段。", "enum": ["phase-2"]}
+      },
+      "allOf": [
+        {
+          "if": {"required": ["status"], "properties": {"status": {"const": "decided"}}},
+          "then": {"required": ["value", "decided_on", "basis"], "properties": {"decide_in": false}}
+        },
+        {
+          "if": {"required": ["status"], "properties": {"status": {"const": "pending"}}},
+          "then": {"required": ["decide_in"], "properties": {"value": false, "decided_on": false}}
+        }
+      ]
+    },
+    "profile_id": {"type": "string", "pattern": "^[a-z][a-z0-9-]{0,31}$"},
+    "date": {"type": "string", "pattern": "^[0-9]{4}-(?:0[1-9]|1[0-2])-(?:0[1-9]|[12][0-9]|3[01])$"}
+  }
+}

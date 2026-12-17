@@ -1,0 +1,659 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Formosa UX 檢查報告 v0.1.0",
+  "description": "檢查器輸出的 JSON 報告（camelCase）。所有欄位都必填，沒有值時寫 null；不用 oneOf。v0 沒有相容性承諾。",
+  "$comment": "本檔不列舉規則 ID，也不放例句。說明見 docs/planning/schemas-v0.md。",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "tool",
+    "ruleData",
+    "profile",
+    "columnKind",
+    "input",
+    "findings",
+    "stats",
+    "exit"
+  ],
+  "properties": {
+    "schemaVersion": {"description": "本報告依據的 schema 版本。", "const": "0.1.0"},
+    "tool": {
+      "description": "產生報告的工具名稱與版本。",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "version"],
+      "properties": {
+        "name": {"type": "string", "pattern": "^[a-z][a-z0-9-]{0,63}$"},
+        "version": {"$ref": "#/$defs/semver"}
+      }
+    },
+    "ruleData": {
+      "description": "規則資料的版本與 SHA-256，讓結果可以追溯到規則資料。",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["version", "sha256"],
+      "properties": {"version": {"$ref": "#/$defs/semver"}, "sha256": {"$ref": "#/$defs/sha256"}}
+    },
+    "profile": {
+      "description": "這次檢查實際使用的 profile：id、延伸的基礎 profile，以及 8 個開關合併後的狀態與值。",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "extends", "switches"],
+      "properties": {
+        "id": {"$ref": "#/$defs/profileId"},
+        "extends": {"type": ["string", "null"], "pattern": "^[a-z][a-z0-9-]{0,31}$"},
+        "switches": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "address",
+            "please",
+            "colon",
+            "exclamation",
+            "zhi",
+            "confirm_title_question",
+            "cjk_latin_space",
+            "generic_cta"
+          ],
+          "properties": {
+            "address": {
+              "$ref": "#/$defs/switchState",
+              "properties": {"value": {"enum": ["你", "您", "omit", null]}}
+            },
+            "please": {
+              "$ref": "#/$defs/switchState",
+              "properties": {"value": {"enum": ["prefer", "avoid", null]}}
+            },
+            "colon": {
+              "$ref": "#/$defs/switchState",
+              "properties": {"value": {"enum": ["fullwidth", "halfwidth", null]}}
+            },
+            "exclamation": {
+              "$ref": "#/$defs/switchState",
+              "properties": {"value": {"enum": ["allow", "flag", null]}}
+            },
+            "zhi": {
+              "$ref": "#/$defs/switchState",
+              "properties": {"value": {"enum": ["allow", "flag", null]}}
+            },
+            "confirm_title_question": {
+              "$ref": "#/$defs/switchState",
+              "properties": {"value": {"enum": ["allow", "flag", null]}}
+            },
+            "cjk_latin_space": {
+              "$ref": "#/$defs/switchState",
+              "properties": {"value": {"enum": ["require", "forbid", null]}}
+            },
+            "generic_cta": {
+              "$ref": "#/$defs/switchState",
+              "properties": {"value": {"enum": ["allow", "flag", null]}}
+            }
+          }
+        }
+      }
+    },
+    "columnKind": {
+      "description": "位置單位，整份報告只有這一種：行與欄都從 1 起算；欄以 Unicode code point 計；endColumn 指向區段之後的那一欄（不含）；斷行只認 LF、CRLF、CR。path 不是 null 時，位置指檔案中儲存的文字，跳脫序列不先解開；path 是 null 時，指輸入的字串本身。",
+      "const": "unicodeCodePoints"
+    },
+    "input": {
+      "description": "輸入摘要。files：讀取並檢查的檔案數；strings：各擷取層級與直接輸入的字串數；excluded：依排除規則略過的檔案數與字串數。",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["files", "strings", "excluded"],
+      "properties": {
+        "files": {"$ref": "#/$defs/count"},
+        "strings": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["T1", "T2", "T3", "direct"],
+          "properties": {
+            "T1": {"$ref": "#/$defs/count"},
+            "T2": {"$ref": "#/$defs/count"},
+            "T3": {"$ref": "#/$defs/count"},
+            "direct": {"$ref": "#/$defs/count"}
+          }
+        },
+        "excluded": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["files", "strings"],
+          "properties": {"files": {"$ref": "#/$defs/count"}, "strings": {"$ref": "#/$defs/count"}}
+        }
+      }
+    },
+    "findings": {
+      "description": "全部發現，含 info。不含被掃描字串的原文。",
+      "type": "array",
+      "items": {"$ref": "#/$defs/finding"}
+    },
+    "stats": {
+      "description": "findings 的統計。JSON Schema 無法檢查它與 findings 相符，由產生報告的程式負責。",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["findings", "bySeverity", "byLayer", "byFixClass"],
+      "properties": {
+        "findings": {"$ref": "#/$defs/count"},
+        "bySeverity": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["error", "warning", "info"],
+          "properties": {
+            "error": {"$ref": "#/$defs/count"},
+            "warning": {"$ref": "#/$defs/count"},
+            "info": {"$ref": "#/$defs/count"}
+          }
+        },
+        "byLayer": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["character", "lexical", "role", "missing_info", "profile"],
+          "properties": {
+            "character": {"$ref": "#/$defs/count"},
+            "lexical": {"$ref": "#/$defs/count"},
+            "role": {"$ref": "#/$defs/count"},
+            "missing_info": {"$ref": "#/$defs/count"},
+            "profile": {"$ref": "#/$defs/count"}
+          }
+        },
+        "byFixClass": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "safe_autofix",
+            "suggest",
+            "semantic_review",
+            "human_confirm",
+            "do_not_modify"
+          ],
+          "properties": {
+            "safe_autofix": {"$ref": "#/$defs/count"},
+            "suggest": {"$ref": "#/$defs/count"},
+            "semantic_review": {"$ref": "#/$defs/count"},
+            "human_confirm": {"$ref": "#/$defs/count"},
+            "do_not_modify": {"$ref": "#/$defs/count"}
+          }
+        }
+      }
+    },
+    "exit": {"$ref": "#/$defs/exit"}
+  },
+  "allOf": [
+    {
+      "$comment": "AC-04：exit.status 要與 findings 相符。",
+      "if": {
+        "required": ["exit"],
+        "properties": {
+          "exit": {
+            "required": ["status", "failOn"],
+            "properties": {
+              "status": {"const": "no_blocking_findings"},
+              "failOn": {"const": "error"}
+            }
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "findings": {"items": {"properties": {"severity": {"enum": ["warning", "info"]}}}}
+        }
+      }
+    },
+    {
+      "$comment": "AC-04：exit.status 要與 findings 相符。",
+      "if": {
+        "required": ["exit"],
+        "properties": {
+          "exit": {
+            "required": ["status", "failOn"],
+            "properties": {
+              "status": {"const": "no_blocking_findings"},
+              "failOn": {"const": "warning"}
+            }
+          }
+        }
+      },
+      "then": {
+        "properties": {"findings": {"items": {"properties": {"severity": {"const": "info"}}}}}
+      }
+    },
+    {
+      "$comment": "AC-04：exit.status 要與 findings 相符。",
+      "if": {
+        "required": ["exit"],
+        "properties": {
+          "exit": {
+            "required": ["status", "failOn"],
+            "properties": {"status": {"const": "no_blocking_findings"}, "failOn": {"const": "info"}}
+          }
+        }
+      },
+      "then": {"properties": {"findings": {"maxItems": 0}}}
+    },
+    {
+      "$comment": "AC-04：exit.status 要與 findings 相符。",
+      "if": {
+        "required": ["exit"],
+        "properties": {
+          "exit": {
+            "required": ["status", "failOn"],
+            "properties": {"status": {"const": "blocking_findings"}, "failOn": {"const": "error"}}
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "findings": {
+            "contains": {"required": ["severity"], "properties": {"severity": {"const": "error"}}}
+          }
+        }
+      }
+    },
+    {
+      "$comment": "AC-04：exit.status 要與 findings 相符。",
+      "if": {
+        "required": ["exit"],
+        "properties": {
+          "exit": {
+            "required": ["status", "failOn"],
+            "properties": {"status": {"const": "blocking_findings"}, "failOn": {"const": "warning"}}
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "findings": {
+            "contains": {
+              "required": ["severity"],
+              "properties": {"severity": {"enum": ["error", "warning"]}}
+            }
+          }
+        }
+      }
+    },
+    {
+      "$comment": "AC-04：exit.status 要與 findings 相符。",
+      "if": {
+        "required": ["exit"],
+        "properties": {
+          "exit": {
+            "required": ["status", "failOn"],
+            "properties": {"status": {"const": "blocking_findings"}, "failOn": {"const": "info"}}
+          }
+        }
+      },
+      "then": {"properties": {"findings": {"minItems": 1}}}
+    }
+  ],
+  "$defs": {
+    "finding": {
+      "description": "一筆發現。所有欄位都必填，沒有值時寫 null。",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "ruleId",
+        "severity",
+        "layer",
+        "path",
+        "line",
+        "column",
+        "endLine",
+        "endColumn",
+        "key",
+        "locale",
+        "tier",
+        "message",
+        "suggestion",
+        "fixClass",
+        "needsHumanReview",
+        "fingerprint",
+        "role",
+        "roleSource",
+        "profileSwitch",
+        "facts"
+      ],
+      "properties": {
+        "ruleId": {
+          "$ref": "#/$defs/ruleId",
+          "description": "規則 ID，格式 FUX-<規則族>-<三位數>。schema 只規定格式，不列舉 ID。"
+        },
+        "severity": {"$ref": "#/$defs/severity"},
+        "layer": {"$ref": "#/$defs/layer"},
+        "path": {
+          "description": "相對於 repo 根目錄、以 / 分隔的路徑，不含 . 與 .. 這兩種路徑段。來自被掃描的 repo：最多 4,096 個 code point，控制字元改寫成可見的 \\uXXXX。直接輸入且沒有檔名時為 null。",
+          "type": ["string", "null"],
+          "maxLength": 4096,
+          "pattern": "^[^/\\u0000-\\u001f\\u007f-\\u009f\\u2028\\u2029\\u202a-\\u202e\\u2066-\\u2069]+(?:/[^/\\u0000-\\u001f\\u007f-\\u009f\\u2028\\u2029\\u202a-\\u202e\\u2066-\\u2069]+)*$",
+          "not": {"type": "string", "pattern": "^(?:[^/]*/)*\\.\\.?(?:/[^/]*)*$"}
+        },
+        "line": {
+          "$ref": "#/$defs/position",
+          "description": "起始行。位置的單位見 columnKind；四個位置欄位同時為 null 表示沒有位置。"
+        },
+        "column": {"$ref": "#/$defs/position", "description": "起始欄。"},
+        "endLine": {"$ref": "#/$defs/position", "description": "結束行。"},
+        "endColumn": {"$ref": "#/$defs/position", "description": "區段之後的那一欄（不含）。"},
+        "key": {
+          "$ref": "#/$defs/noControlChars",
+          "description": "語系 key，或 JSONL 項目的 id。來自被掃描的 repo：超過 256 個 code point 時截斷並以「…」結尾，控制字元改寫成可見的 \\uXXXX。沒有 key 時為 null。",
+          "type": ["string", "null"],
+          "maxLength": 256
+        },
+        "locale": {
+          "description": "語系標籤，例如 zh-TW；不知道時為 null。",
+          "type": ["string", "null"],
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,34}$"
+        },
+        "tier": {
+          "description": "擷取層級（ADR 0007）：T1 語系檔、T2 框架感知擷取、T3 通用字面值；直接輸入（JSONL）時為 null。",
+          "enum": ["T1", "T2", "T3", null]
+        },
+        "message": {
+          "$ref": "#/$defs/noControlChars",
+          "description": "zh-TW 訊息，來自規則資料，不嵌入被掃描的文字。",
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 500
+        },
+        "suggestion": {
+          "$ref": "#/$defs/noControlChars",
+          "description": "局部替換的建議文字；沒有建議時為 null。由被掃描的文字推出，視為不受信任：最多 500 個 code point，不得含控制字元。",
+          "type": ["string", "null"],
+          "maxLength": 500
+        },
+        "fixClass": {
+          "$ref": "#/$defs/fixClass",
+          "description": "修正類別（ADR 0008）。可以比規則資料中的 fix_class 保守，不能比它寬鬆。"
+        },
+        "needsHumanReview": {
+          "description": "處理前是否要有人看過。fixClass 為 semantic_review、human_confirm、do_not_modify 時一定是 true；safe_autofix 時一定是 false。",
+          "type": "boolean"
+        },
+        "fingerprint": {
+          "description": "基準（baseline）比對用的指紋。計算方式還沒決定（mvp.md 6.8），可以是 null。",
+          "type": ["string", "null"],
+          "pattern": "^[A-Za-z0-9._:-]{1,128}$"
+        },
+        "role": {
+          "description": "觸發這個發現時使用的 UI 角色；規則不讀角色時為 null。",
+          "type": ["string", "null"],
+          "pattern": "^[a-z][a-z0-9_]{0,31}$"
+        },
+        "roleSource": {
+          "description": "角色來源等級（ADR 0006）；role 為 null 時也為 null。",
+          "enum": ["declared", "framework", "key", "heuristic", null]
+        },
+        "profileSwitch": {
+          "description": "profile 層的發現所依據的開關與值；其他層為 null。value 限該開關的值，與 profile.switches 中同一開關的值相同。",
+          "type": ["object", "null"],
+          "additionalProperties": false,
+          "required": ["switch", "value"],
+          "properties": {
+            "switch": {"$ref": "#/$defs/switchKey"},
+            "value": {"type": "string", "minLength": 1, "maxLength": 32}
+          },
+          "allOf": [
+            {
+              "if": {"required": ["switch"], "properties": {"switch": {"const": "address"}}},
+              "then": {"properties": {"value": {"enum": ["你", "您", "omit"]}}}
+            },
+            {
+              "if": {"required": ["switch"], "properties": {"switch": {"const": "please"}}},
+              "then": {"properties": {"value": {"enum": ["prefer", "avoid"]}}}
+            },
+            {
+              "if": {"required": ["switch"], "properties": {"switch": {"const": "colon"}}},
+              "then": {"properties": {"value": {"enum": ["fullwidth", "halfwidth"]}}}
+            },
+            {
+              "if": {"required": ["switch"], "properties": {"switch": {"const": "exclamation"}}},
+              "then": {"properties": {"value": {"enum": ["allow", "flag"]}}}
+            },
+            {
+              "if": {"required": ["switch"], "properties": {"switch": {"const": "zhi"}}},
+              "then": {"properties": {"value": {"enum": ["allow", "flag"]}}}
+            },
+            {
+              "if": {
+                "required": ["switch"],
+                "properties": {"switch": {"const": "confirm_title_question"}}
+              },
+              "then": {"properties": {"value": {"enum": ["allow", "flag"]}}}
+            },
+            {
+              "if": {"required": ["switch"], "properties": {"switch": {"const": "cjk_latin_space"}}},
+              "then": {"properties": {"value": {"enum": ["require", "forbid"]}}}
+            },
+            {
+              "if": {"required": ["switch"], "properties": {"switch": {"const": "generic_cta"}}},
+              "then": {"properties": {"value": {"enum": ["allow", "flag"]}}}
+            }
+          ]
+        },
+        "facts": {
+          "description": "發現所依據的情境事實（事實名稱對值）。缺少資訊層一定要有；值為 null 表示沒有宣告。值由專案宣告，視為不受信任。v0 只回顯字串、數字與布林；結構化的事實（清單或物件）不放進來。",
+          "type": ["object", "null"],
+          "maxProperties": 32,
+          "propertyNames": {"$ref": "#/$defs/factName"},
+          "additionalProperties": {
+            "$ref": "#/$defs/noControlChars",
+            "type": ["string", "number", "boolean", "null"],
+            "maxLength": 200
+          }
+        }
+      },
+      "allOf": [
+        {
+          "$comment": "ADR 0006 第 2 點：由 key 推斷或啟發式的角色不能觸發 error。",
+          "if": {"required": ["severity"], "properties": {"severity": {"const": "error"}}},
+          "then": {"properties": {"roleSource": {"enum": ["declared", "framework", null]}}}
+        },
+        {
+          "$comment": "ADR 0006：role 層的 error 要有宣告或框架來源的角色。",
+          "if": {
+            "required": ["severity", "layer"],
+            "properties": {"severity": {"const": "error"}, "layer": {"const": "role"}}
+          },
+          "then": {"properties": {"roleSource": {"enum": ["declared", "framework"]}}}
+        },
+        {
+          "$comment": "ADR 0008 第 2 點：safe_autofix 只限字元層與排版開關，而且要有替換文字。",
+          "if": {"required": ["fixClass"], "properties": {"fixClass": {"const": "safe_autofix"}}},
+          "then": {
+            "properties": {
+              "layer": {"enum": ["character", "profile"]},
+              "needsHumanReview": {"const": false},
+              "suggestion": {"type": "string"}
+            }
+          }
+        },
+        {
+          "$comment": "ADR 0008：profile 開關中只有排版開關可以 safe_autofix。",
+          "if": {
+            "required": ["fixClass", "layer"],
+            "properties": {"fixClass": {"const": "safe_autofix"}, "layer": {"const": "profile"}}
+          },
+          "then": {
+            "properties": {
+              "profileSwitch": {"properties": {"switch": {"enum": ["colon", "cjk_latin_space"]}}}
+            }
+          }
+        },
+        {
+          "if": {
+            "required": ["fixClass"],
+            "properties": {
+              "fixClass": {"enum": ["semantic_review", "human_confirm", "do_not_modify"]}
+            }
+          },
+          "then": {"properties": {"needsHumanReview": {"const": true}}}
+        },
+        {
+          "$comment": "suggest 卻沒有替換文字時，要由人改寫，所以要有人看過。",
+          "if": {
+            "required": ["fixClass", "suggestion"],
+            "properties": {"fixClass": {"const": "suggest"}, "suggestion": {"type": "null"}}
+          },
+          "then": {"properties": {"needsHumanReview": {"const": true}}}
+        },
+        {
+          "if": {"required": ["layer"], "properties": {"layer": {"const": "profile"}}},
+          "then": {"properties": {"profileSwitch": {"type": "object"}}},
+          "else": {"properties": {"profileSwitch": {"type": "null"}}}
+        },
+        {
+          "$comment": "ADR 0006 第 3 點、ADR 0008 第 2 點：缺少資訊的發現依據已宣告的事實，修正要人確認。",
+          "if": {"required": ["layer"], "properties": {"layer": {"const": "missing_info"}}},
+          "then": {
+            "properties": {
+              "facts": {"type": "object", "minProperties": 1},
+              "fixClass": {"enum": ["human_confirm", "do_not_modify"]}
+            }
+          }
+        },
+        {
+          "$comment": "ADR 0006 第 3 點：需要的事實沒有宣告（值為 null）時，只能回報 info 並請人確認。修正類別照上一條（human_confirm 或 do_not_modify）；T3 的字面值照下一條，是 do_not_modify。",
+          "if": {
+            "required": ["layer", "facts"],
+            "properties": {
+              "layer": {"const": "missing_info"},
+              "facts": {
+                "type": "object",
+                "not": {"additionalProperties": {"not": {"type": "null"}}}
+              }
+            }
+          },
+          "then": {"properties": {"severity": {"const": "info"}}}
+        },
+        {
+          "$comment": "ADR 0007 第 3 點：T3 只回報、只當建議，不出 error；ADR 0008 第 2 點：T3 的程式碼字面值不得自動修改。",
+          "if": {"required": ["tier"], "properties": {"tier": {"const": "T3"}}},
+          "then": {
+            "properties": {
+              "severity": {"enum": ["warning", "info"]},
+              "fixClass": {"const": "do_not_modify"}
+            }
+          }
+        },
+        {
+          "if": {"required": ["role"], "properties": {"role": {"type": "null"}}},
+          "then": {"properties": {"roleSource": {"type": "null"}}},
+          "else": {"properties": {"roleSource": {"type": "string"}}}
+        },
+        {
+          "if": {"required": ["line"], "properties": {"line": {"type": "null"}}},
+          "then": {
+            "properties": {
+              "column": {"type": "null"},
+              "endLine": {"type": "null"},
+              "endColumn": {"type": "null"}
+            }
+          },
+          "else": {
+            "properties": {
+              "column": {"type": "integer"},
+              "endLine": {"type": "integer"},
+              "endColumn": {"type": "integer"}
+            }
+          }
+        }
+      ]
+    },
+    "switchState": {
+      "description": "一個開關在這次檢查中的狀態。pending 表示還沒決定，value 為 null，依這個開關的規則不執行。各開關的值由 profile.switches 限定，與 profile.schema.json 相同。",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["status", "value"],
+      "properties": {
+        "status": {"enum": ["decided", "pending"]},
+        "value": {"type": ["string", "null"], "minLength": 1, "maxLength": 32}
+      },
+      "allOf": [
+        {
+          "if": {"required": ["status"], "properties": {"status": {"const": "pending"}}},
+          "then": {"properties": {"value": {"type": "null"}}}
+        },
+        {
+          "if": {"required": ["status"], "properties": {"status": {"const": "decided"}}},
+          "then": {"properties": {"value": {"type": "string"}}}
+        }
+      ]
+    },
+    "exit": {
+      "description": "結束狀態（AC-04）。code 0：沒有阻擋級發現；1：有阻擋級發現；2：設定、輸入或規則資料載入錯誤。",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["code", "status", "failOn", "errors"],
+      "properties": {
+        "code": {"enum": [0, 1, 2]},
+        "status": {"enum": ["no_blocking_findings", "blocking_findings", "run_error"]},
+        "failOn": {"$ref": "#/$defs/severity", "description": "達到這個嚴重度的發現算阻擋級。預設 error。"},
+        "errors": {
+          "description": "status 為 run_error 時的錯誤說明；其他狀態為空陣列。可能含路徑，視為不受信任。",
+          "type": "array",
+          "maxItems": 50,
+          "items": {
+            "$ref": "#/$defs/noControlChars",
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 500
+          }
+        }
+      },
+      "allOf": [
+        {
+          "if": {"required": ["code"], "properties": {"code": {"const": 0}}},
+          "then": {"properties": {"status": {"const": "no_blocking_findings"}}}
+        },
+        {
+          "if": {"required": ["code"], "properties": {"code": {"const": 1}}},
+          "then": {"properties": {"status": {"const": "blocking_findings"}}}
+        },
+        {
+          "if": {"required": ["code"], "properties": {"code": {"const": 2}}},
+          "then": {"properties": {"status": {"const": "run_error"}}}
+        },
+        {
+          "if": {"required": ["status"], "properties": {"status": {"const": "run_error"}}},
+          "then": {"properties": {"errors": {"minItems": 1}}},
+          "else": {"properties": {"errors": {"maxItems": 0}}}
+        }
+      ]
+    },
+    "ruleId": {"type": "string", "pattern": "^FUX-[A-Z]{2,8}-[0-9]{3}$"},
+    "severity": {"enum": ["error", "warning", "info"]},
+    "layer": {
+      "description": "規則所在的層（ADR 0005、0006、0010）。",
+      "enum": ["character", "lexical", "role", "missing_info", "profile"]
+    },
+    "fixClass": {
+      "enum": ["safe_autofix", "suggest", "semantic_review", "human_confirm", "do_not_modify"]
+    },
+    "switchKey": {
+      "enum": [
+        "address",
+        "please",
+        "colon",
+        "exclamation",
+        "zhi",
+        "confirm_title_question",
+        "cjk_latin_space",
+        "generic_cta"
+      ]
+    },
+    "profileId": {"type": "string", "pattern": "^[a-z][a-z0-9-]{0,31}$"},
+    "factName": {"type": "string", "pattern": "^[a-z][a-z0-9_]{0,63}$"},
+    "semver": {
+      "type": "string",
+      "pattern": "^(?:0|[1-9][0-9]*)\\.(?:0|[1-9][0-9]*)\\.(?:0|[1-9][0-9]*)(?:-[0-9A-Za-z-]+(?:\\.[0-9A-Za-z-]+)*)?(?:\\+[0-9A-Za-z-]+(?:\\.[0-9A-Za-z-]+)*)?$"
+    },
+    "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "count": {"type": "integer", "minimum": 0},
+    "position": {"type": ["integer", "null"], "minimum": 1},
+    "noControlChars": {
+      "$comment": "C0、DEL、C1 控制字元，U+2028、U+2029 與雙向控制字元都不允許（AC-14）。",
+      "pattern": "^[^\\u0000-\\u001f\\u007f-\\u009f\\u2028\\u2029\\u202a-\\u202e\\u2066-\\u2069]*$"
+    }
+  }
+}

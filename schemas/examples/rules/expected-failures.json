@@ -1,0 +1,104 @@
+{
+  "cases": {
+    "draft-autofix-field.json": {
+      "reason": "v0 以 fix_class 取代 mvp.md 6.1 草稿的 autofix 欄位。",
+      "keyword": "additionalProperties",
+      "instancePath": "/rules/0/autofix"
+    },
+    "error-accepts-key-role.json": {
+      "reason": "讀角色的 error 規則不接受由 key 推斷的角色（ADR 0006 第 2 點）。",
+      "keyword": "enum",
+      "instancePath": "/rules/0/min_role_source"
+    },
+    "error-below-299-opportunities.json": {
+      "reason": "error 的量測要有 ≥ 299 個正確用法機會（ADR 0005 第 4 點）。",
+      "keyword": "minimum",
+      "instancePath": "/rules/0/evidence/opportunities"
+    },
+    "error-runs-on-unknown-role.json": {
+      "reason": "讀角色的 error 規則在角色未知時不能照常執行（ADR 0006 第 2 點）。",
+      "keyword": "enum",
+      "instancePath": "/rules/0/when_role_unknown"
+    },
+    "error-with-false-positive.json": {
+      "reason": "error 的量測要 0 誤報（ADR 0005 第 4 點）。",
+      "keyword": "const",
+      "instancePath": "/rules/0/evidence/false_positives"
+    },
+    "error-with-in-sample-evidence.json": {
+      "reason": "樣本內或污染的數字不當估計，不能當 error 的依據（ADR 0011 第 3 點）。",
+      "keyword": "const",
+      "instancePath": "/rules/0/evidence/in_sample"
+    },
+    "error-with-undecidable-units.json": {
+      "reason": "error 的量測中，規則可能觸發的單位不能有標為無法判斷的（評估計畫第 7 節 (a)）。",
+      "keyword": "const",
+      "instancePath": "/rules/0/evidence/undecidable"
+    },
+    "error-without-evidence.json": {
+      "reason": "字元層以外的 error 要有量測紀錄（ADR 0005 第 4 點）。",
+      "keyword": "required",
+      "instancePath": "/rules/0/evidence"
+    },
+    "error-without-plan-hash.json": {
+      "reason": "沒有依凍結的評估計畫登錄的量測，不能當 error 的依據（ADR 0011 第 3 點）。",
+      "keyword": "type",
+      "instancePath": "/rules/0/evidence/plan_sha256"
+    },
+    "missing-info-with-suggest.json": {
+      "reason": "缺少資訊層的修正類別是 human_confirm（ADR 0008 第 2 點）。",
+      "keyword": "const",
+      "instancePath": "/rules/0/fix_class"
+    },
+    "missing-info-without-facts.json": {
+      "reason": "缺少資訊層的規則要列出需要的情境事實（ADR 0006 第 3 點）。",
+      "keyword": "minItems",
+      "instancePath": "/rules/0/needs_facts"
+    },
+    "no-pass-example.json": {
+      "reason": "範例至少要有一個 expect 為 pass。",
+      "keyword": "contains",
+      "instancePath": "/rules/0/examples"
+    },
+    "pass-example-with-severity.json": {
+      "reason": "預期的嚴重度只用於 expect 為 flag 的範例。",
+      "keyword": "const",
+      "instancePath": "/rules/0/examples/1/expect"
+    },
+    "positive-example-expects-pass.json": {
+      "reason": "positive 範例的預期一定是 flag。",
+      "keyword": "const",
+      "instancePath": "/rules/0/examples/2/expect"
+    },
+    "profile-value-outside-enum.json": {
+      "reason": "colon 開關只有 fullwidth 與 halfwidth 兩個值。",
+      "keyword": "propertyNames",
+      "instancePath": "/rules/0/profile/values/wide"
+    },
+    "role-layer-without-roles.json": {
+      "reason": "role 層的規則要列出適用的角色。",
+      "keyword": "type",
+      "instancePath": "/rules/0/roles"
+    },
+    "rule-id-lowercase.json": {
+      "reason": "規則 ID 的規則族要大寫。",
+      "keyword": "pattern",
+      "instancePath": "/rules/0/id"
+    },
+    "safe-autofix-on-please-switch.json": {
+      "reason": "「請」不是排版開關，不能 safe_autofix（ADR 0008）。",
+      "keyword": "enum",
+      "instancePath": "/rules/0/profile/switch"
+    },
+    "safe-autofix-on-role-layer.json": {
+      "reason": "safe_autofix 只限字元層與排版開關（ADR 0008 第 2 點）。",
+      "keyword": "enum",
+      "instancePath": "/rules/0/layer"
+    },
+    "unverified-outside-missing-info.json": {
+      "reason": "report_unverified 只用於缺少資訊層（ADR 0006 第 3 點）。",
+      "keyword": "const",
+      "instancePath": "/rules/0/layer"
+    }
+  }
+}

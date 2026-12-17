@@ -1,7 +1,7 @@
 # 分階段計畫（Phase 1–6）
 
-- 狀態：提案（Proposed）。2026-12-17 依擁有者的決定更新（見第 1 節）。Phase 1 還沒開始，等擁有者通知才開始。
-- 證據日期：2026-12-16。決定日期：2026-12-17。
+- 狀態：提案（Proposed）。2026-12-17 依擁有者的決定更新（見第 1 節）。Phase 1 的閘門已達成。
+- 證據日期：Phase 0 為 2026-12-16，Phase 1 補記為 2026-12-17。
 - 相關文件：[MVP 範圍](mvp.md)、[擁有者的決定與待決事項](decisions-needed.md)、[ADR 索引](../adr/README.md)、[風險清單](../research/risks.md)、[假設清單](../research/assumptions.md)、[進度](../PROGRESS.md)。
 
 > 引用說明：文中的 `verify/…`、`experiments/…`、`gaps/…`、`dossiers/…`，以及專案需求文件 REQUIREMENTS，都是 Phase 0 工作筆記（未公開），不在本 repo。REQUIREMENTS 各節的摘要見 [requirements-summary.md](requirements-summary.md)。方括號內是 95% 信賴區間。D1–D9、O1–O4 是 [decisions-needed.md](decisions-needed.md) 的編號。
@@ -24,7 +24,7 @@
 | 階段 | 重點 | 本階段內要做的擁有者決定（最晚時點見 decisions-needed 總表） | 閘門摘要 |
 |---|---|---|---|
 | Phase 0 研究與現況分析 | 研究已完成，見 [PROGRESS.md](../PROGRESS.md) | O3（推送允許清單）：Phase 0 部分已依實際做法定案 | 已達成：研究文件依允許清單併入 repo（commit a624fa3） |
-| Phase 1 產品定義與架構設計 | 情境事實試行、內部開發集計畫、Schema v0。還沒開始，等擁有者說開始 | 已決定（2026-12-17）：D1、D2、D3、D6、O4。仍待決：D5；O1 的一部分（樂詞網臺灣欄能否當可接受用法的權威）；O2 的一部分（缺資訊規則是否進 MVP、CI 原生格式放在哪個階段） | ADR 0012 為 Accepted、全部 ADR 有結論（2026-12-17 已達成）；內部開發集計畫凍結；事實試行有書面結果 |
+| Phase 1 產品定義與架構設計 | 試行、設計與重標已完成 | O1、O2、編譯核心門檻與治理提案，見 [待決事項](decisions-needed.md) 第 13 節 | 第 4 節的 5/5 項已達成 |
 | Phase 2 核心規範與資料 | 書面規範、規則、字集、用語、profile、Schema、測試 | `formal` 其他五個開關的預設值（Phase 2 依證據提出） | 每條規則有理由、來源、正反例與測試；error 規則都有誤報量測 |
 | Phase 3 最小可執行核心（MVP） | CLI、擷取、報告、有限的安全修正 | —（D6 已決定做法；是否做編譯核心依閘門量測） | [mvp.md](mvp.md) 第 5 節的驗收條件全部通過；編譯核心的閘門量測完成 |
 | Phase 4 既有 repo 與 AI 整合 | CI 格式、skill、其他擷取、選用的轉接器 | O3（線上測試 repo） | CI 格式在測試 repo 驗證過；跳脫測試通過 |
@@ -42,43 +42,34 @@
 
 **目的**：把 Phase 0 的提案變成擁有者接受的決定，並補上會改變 MVP 範圍的小型試行。
 
-**狀態**：還沒開始，等擁有者通知才開始（2026-12-17）。下面第 1、2 項，以及第 3 項的決定，是擁有者在 2026-12-17 做的；其他項目都還沒動。
+**狀態**：2026-12-17，5/5 項閘門條件已達成。下列量測只供內部參考，標籤來自單一模型家族，沒有母語人工標註（D3）。
 
 §十七 列的產出（使命、問題定義、目標使用者、使用情境、功能與非功能需求、範圍、Non-goals、MVP 定義、核心資料模型、技術棧比較、系統架構、整合策略、測試策略、開源治理策略、Roadmap、Acceptance Criteria），Phase 0 已經有草稿：[mvp.md](mvp.md)、本文件、ADR 0001–0012。
 
 **主要工作**
 
 1. **ADR 審查：已完成（2026-12-17）。** 擁有者接受了全部 12 份 ADR（O4）。0004、0010、0012 依 D6、D2、D1 的決定接受；其他 9 份照提案接受，擁有者的話是「照提案先接受，之後有意見再改」。ADR 列了替代方案、擁有者沒有明確選的地方，接受的是該 ADR 自己的建議。之後要改決策，依 [ADR 索引](../adr/README.md) 的規則寫一份新的 ADR 取代舊的。
-2. **授權（D1）：已完成（2026-12-17）。** 擁有者選方案 C，ADR 0012 改為 Accepted：程式碼維持 MIT；書面規範與規則、用語資料用 CC BY 4.0；評估語料只在 100% 原創時用 CC0 1.0；用 REUSE 3.3 管理。`LICENSES/` 與 `REUSE.toml` 已加上；`reuse lint` 現在在本機執行，有 CI 之後放進 CI。這個決定在接受任何外部 PR 之前做出；之後若要把 MIT 改成 Apache-2.0，仍要所有既有貢獻者同意（`verify/licences.md` C13）。細節見 [licensing.md](../research/licensing.md) 第 2.4、2.5 節。
-3. **預設 profile（D2）：已決定（2026-12-17），重標還沒做。**
+2. **授權（D1）：已完成（2026-12-17）。** 擁有者選方案 C，ADR 0012 改為 Accepted：程式碼與 JSON Schema 檔採 MIT。書面規範與規則、用語資料用 CC BY 4.0；評估語料只在 100% 原創時用 CC0 1.0；用 REUSE 3.3 管理。`LICENSES/` 與 `REUSE.toml` 已加上；`reuse lint` 現在在本機執行，有 CI 之後放進 CI。這個決定在接受任何外部 PR 之前做出；之後若要把 MIT 改成 Apache-2.0，仍要所有既有貢獻者同意（`verify/licences.md` C13）。細節見 [licensing.md](../research/licensing.md) 第 2.4、2.5 節。
+3. **預設 profile（D2）：已決定（2026-12-17），已重標。**
    - 擁有者選 ADR 0010 的方案 B（一個具名的預設）。預設 profile 是 `formal`（顯示名稱「正式」）：稱謂用「您」；祈使句前多半加「請」；UI 冒號用全形。名稱取自慣例，不取自任何公司。證據見 ADR 0010；擁有者的理由是平台上的文字要讀起來專業、正式。
    - 其他五個開關（「！」、「之」、確認框標題用問句、中英空格、「繼續／開始使用」這類泛用按鈕）的預設值，Phase 2 寫 profile 資料時依證據提出，現在不選。
    - `formal` 不是「臺灣標準」，也不代表 Formosa 認定的對錯。專案可以換 profile；「你」或省略主詞的一側也保留為 profile。
-   - 待做：依 `formal` 重標 held-out 中依 profile 而定的 40 題與受影響的正確題，再用模型標籤重算 E1 與 UIMC 的比較。結果只供內部參考（D3；`verify/critic.md` G2）。其中中英間距的 18 題與 UIMC 標記的 16 題問句標題，要等 Phase 2 提出對應開關的預設值（ADR 0010）。
-4. 情境事實 schema v0 與試行（`verify/critic.md` G3）：
-   - 選 3–5 個不同技術棧的真實 repo，試著從元件 props、設計系統元件、API 名稱推出事實，量涵蓋率與精確度；
-   - 或定出標註格式，找 1–2 個團隊試填。
-   - 結果決定缺資訊規則是否進 MVP（O2）。
-5. 內部開發集計畫（ADR 0011）。D3 選 (c) 之後，原本的評估計畫改成這一項：
-   - 用途只限迴歸測試與規則開發。量出來的數字只當內部參考，在摘要中標明，不寫成對外的品質宣稱。
-   - 每個數字寫明標籤來源。沒有母語標註者，標籤會來自同一個模型家族，κ 只是重測一致度。
-   - 寫規則用的資料與量測用的資料分開；用同一份資料校正又量測的數字標為「樣本內」（ADR 0011）。
-   - 樣本數照 ADR 0011 的表規劃，用在內部判斷，例如規則能不能升為 error。每類召回要報 ±10pp，至少 104 個正例；某條規則的誤報率要說 ≤ 1%，要 299 個正確用法機會且 0 誤報（`verify/integration-evaluation.md` C1、C2）。
-   - 評估程式的標籤要與規則定義分開。round 1 的評估腳本曾把某個詞的標籤寫死，讓該列的精確率與召回率依構造等於 1.000（`verify/integration-evaluation.md` D1）。
-   - 母語撰寫與標註的新 held-out（500 則以上，至少兩位臺灣母語內容設計師，`experiments/e1-eval.md` §14）不在計畫內，移到第 11 節。
-6. **第二位標註者重查：先不排。** 原本要請第二位標註者盲標重查 G12 的擷取標籤與 key 角色標籤。這要另一位人類標註者。D3 只決定了母語標註的預算，沒有提到這一項；比照 D3 選 (c)，先不排，要做時先問擁有者（推論）。用同一模型家族再標一次，量到的仍是重測一致度，不能取代第二位標註者。所以 G12 的這些標籤仍只有一位標註者，κ 不是不同標註者之間的一致度，相關數字只當內部參考（`gaps/g12-census.md`、`verify/engines-extraction.md`）。這一項列在第 11 節的未排期項目。
-7. 報告 JSON Schema v0 與規則資料 Schema v0（[mvp.md](mvp.md) 第 6 節）。JSON Schema 檔的授權還沒定（D1 留下的邊界問題）；第一個 Schema 檔加進 repo 時決定，記在 ADR 0012。
-8. 寫下 Phase 3 結束時「是否做編譯核心」的量測項目與門檻：安裝摩擦、速度、擷取需求（ADR 0004）。D6 已採用這個做法（2026-12-17）；門檻的數字由擁有者在這一步確認（ADR 0004）。
-9. 使用者需求：擁有者同意的話，訪談 5–8 個臺灣產品團隊，或做一份簡短問卷（`verify/critic.md` G15）。
-10. 開源治理策略：列出 §十五 的文件與流程（CONTRIBUTING、CODE_OF_CONDUCT、GOVERNANCE、SECURITY、SOURCES、CHANGELOG、ROADMAP、RFC、規則與術語提案、誤報回報、版本更新、相容性政策），決定 Phase 6 前要先有哪些。
+   - [E1 第 11 節](../research/experiments/e1-ui-role-rules.md)記錄依 `formal` 重標與重算的過程。兩份標籤都觸發 prereg 第 4.2 節的作廢規則。擁有者[事後決定保留](internal-eval-plan-freeze.md)，只供內部參考。待定開關在 Phase 2 決定後另算。
+4. **情境事實試行已查核。** [CF1](../research/experiments/cf1-context-facts-trial.md) 在 5 個 repo 試用[情境事實 schema](schemas-v0.md)（第 14 節）。兩個 repo 的技術棧重疊。O2 涉及的三種事實都要人工宣告，建議缺資訊規則延後到 MVP 之後。團隊是否願意手填仍未知。
+5. **內部開發集計畫已凍結。** [計畫](internal-eval-plan.md)與[凍結紀錄](internal-eval-plan-freeze.md)規定資料隔離、標籤來源、樣本數、判定與預先登錄。只用於規則開發與迴歸測試（D3、ADR 0011）。
+6. **G12、V11 已依擁有者決定做同模型盲重標。** [G12 第 11 節](../research/experiments/g12-extraction-census.md)只報重測一致度。EXCL 的非 UI 比例不穩。第二位人類標註者仍未排期。跨模型重標尚未執行，須先核准計畫修訂並另寫 prereg。
+7. **[Schema v0](schemas-v0.md) 已加入。** 報告、規則資料、profile、情境事實都有範例與標準函式庫驗證工具。擁有者已確認 JSON Schema 檔採 MIT，範例及 profile 資料採 CC BY 4.0。
+8. **[編譯核心閘門](compiled-core-gate.md)已提案。** 安裝阻力、速度與擷取需求的門檻待擁有者確認，Phase 3 結束時量測（ADR 0004）。
+9. **使用者需求（G15）未執行。** 是否訪談 5–8 個臺灣產品團隊或做問卷，待擁有者同意。
+10. **[治理清單](governance.md)已完成。** 列出 §十五 各文件與流程的先後順序。貢獻者條款仍是提案。
 11. codex 題目的處理（D5，仍待決）。D3 選 (c) 之後，公開 E1 題目已經不是任何對外品質宣稱的前提，這一項的優先度因此降低。推送允許清單（O3）的 Phase 0 部分已定案，見第 3 節；線上測試 repo 仍待決定（第 7 節）。
 
 **閘門**
 
 - ADR 0012（授權）為 Accepted。2026-12-17 已達成。
 - ADR 0001–0011 都有結論：Accepted、修改後 Accepted，或 Rejected 並寫明理由。2026-12-17 已達成：全部 Accepted。
-- 內部開發集計畫凍結並記錄雜湊。原本的「評估計畫凍結」假設有母語標註的新 held-out，D3 選 (c) 之後改成這一條。
-- 情境事實試行有書面結果。
+- 已達成。[凍結紀錄](internal-eval-plan-freeze.md)已記下 SHA-256 `daa4652a…c8b8`（commit `7c4bbac`）。
+- 已達成。[CF1 書面結果](../research/experiments/cf1-context-facts-trial.md)列出判定、偏離與查核結果。
 - 推送允許清單（O3）：Phase 0 部分已依 commit a624fa3 的實際做法定案（第 3 節）。
 
 ## 5. Phase 2：核心規範與資料
@@ -120,7 +111,7 @@
 
 1. 規則載入與 Schema 驗證。
 2. 確定性檢查：字元層、詞彙層 warning／info、語氣與文字規則、profile 開關。
-3. 情境輸入：JSONL 直接輸入；角色來源分級（ADR 0006）。缺資訊規則是否在內，依 Phase 1 試行的結果。
+3. 情境輸入：JSONL 直接輸入；角色來源分級（ADR 0006）。CF1 建議延後缺資訊規則，待擁有者決定（O2）。
 4. 擷取：T1 依序做 JSON、Rails YAML、Android `strings.xml`、Laravel `lang/` PHP、`.xcstrings`／`.strings`；接著 T2 範本文字節點；T3 只回報。預設排除測試路徑，位移統一單位（ADR 0007）。
 5. 結構化診斷：JSON 報告、JSON Schema、結束碼、`--changed`、字串消失的偵測（ADR 0008、0009）。
 6. 安全修正：只限字元層與排版開關；parser 定位的區段替換，加獨立的結構比對器（ADR 0008）。
@@ -230,7 +221,7 @@
 | 項目 | 為什麼沒排 | 什麼時候重新打開 |
 |---|---|---|
 | 母語 benchmark：500 則以上的新 held-out，由至少兩位臺灣母語內容設計師各自撰寫與標註，裁決後報 κ 或 α（`experiments/e1-eval.md` §14）；用母語標註重標既有材料：held-out 360 題、E2 的 100 筆乾淨層樣本、E1 真實語料的 100 筆、UIMC 比較的爭議題（`verify/critic.md` G1） | D3 選 (c)，不出預算 | 有預算時 |
-| 第二位標註者重查 G12 的擷取標籤與 key 角色標籤 | 要另一位人類標註者；比照 D3 先不排（推論，擁有者沒有另外決定） | 有預算或人力時，先問擁有者 |
+| 第二位標註者重查 G12 的擷取標籤與 key 角色標籤 | 同模型盲重標已做，仍缺獨立的人類標註者（D3） | 有預算或人力時，先問擁有者 |
 | P5 的母語抽查（`verify/critic.md` G10） | D3 選 (c)，不出預算 | 有預算時 |
 | 對外的品質宣稱 | D3 選 (c)；沒有母語 benchmark | 母語 benchmark 有結果之後 |
 | G4、G6、G7 外部 LLM 實驗（`verify/critic.md`） | D4 選 (c) | 擁有者另外明確同意時 |

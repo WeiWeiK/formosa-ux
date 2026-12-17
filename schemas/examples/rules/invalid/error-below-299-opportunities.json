@@ -1,0 +1,53 @@
+{
+  "schema_version": "0.1.0",
+  "rule_data_version": "0.1.0",
+  "rules": [
+    {
+      "id": "FUX-DEMO-005",
+      "title": "技術語境的「支持」",
+      "description": "示意用規則，不是 Formosa 的實際規則；evidence 的數字是虛構的，不是量測結果。用來說明：詞彙層的規則要有 ≥ 299 個正確用法機會且 0 誤報的量測，才能是 error（ADR 0005）。",
+      "rationale": "「支持」在臺灣也常用來表示贊同或鼓勵，例如「謝謝大家的支持」，所以規則只在有技術語境線索時標記。這類正確用法就是量測時的「正確用法機會」。詞彙層的規則預設最高到 warning；這筆示意的 evidence 剛好達到門檻，所以 schema 允許 error。",
+      "message": "技術語境中的「支持」，請改用「支援」。",
+      "layer": "lexical",
+      "category": "terminology",
+      "severity": "error",
+      "roles": null,
+      "when_role_unknown": null,
+      "min_role_source": null,
+      "detection": {
+        "type": "term",
+        "params": {"term_id": "demo-term-001", "context_any": ["格式", "瀏覽器", "裝置", "印表機", "列印"]}
+      },
+      "needs_facts": [],
+      "exceptions": [{"description": "沒有技術語境線索時不報，例如表示贊同或鼓勵的「支持」。"}],
+      "examples": [
+        {"kind": "positive", "expect": "flag", "text": "這台印表機不支持雙面列印"},
+        {"kind": "negative", "expect": "pass", "text": "這台印表機不支援雙面列印"},
+        {"kind": "boundary", "expect": "pass", "text": "謝謝大家的支持與鼓勵", "note": "表示贊同或鼓勵，不是技術語境。"}
+      ],
+      "sources": [{"id": "mcbopomofo-phrase-occ"}],
+      "fix_class": "suggest",
+      "evidence": {
+        "corpus_id": "demo-corpus",
+        "corpus_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+        "opportunities": 120,
+        "false_positives": 0,
+        "undecidable": 0,
+        "positives": 12,
+        "true_positives": 12,
+        "ci_method": "clopper_pearson",
+        "ci95": [0.0, 0.0303],
+        "label_source": {
+          "model_family": "claude",
+          "independent_annotators": 1,
+          "native_human": false
+        },
+        "in_sample": false,
+        "measured_on": "2026-12-17",
+        "plan_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+        "opportunity_unit": "「支持」被標為臺灣正確用法的每個出現位置"
+      },
+      "since": "0.1.0"
+    }
+  ]
+}
