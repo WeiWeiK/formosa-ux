@@ -1,5 +1,5 @@
 {
-  "schema_version": "0.1.0",
+  "schema_version": "0.2.0",
   "id": "formal",
   "name": "正式",
   "description": "Formosa 的出廠預設 profile（ADR 0010；擁有者的決定 D2，2026-12-17）。formal 是出廠預設，不是 Formosa 對「什麼才正確」的主張；專案可以換 profile 或覆寫個別開關，「你」或省略主詞的一側也以 profile 提供。各開關兩邊的出處見 ADR 0010。前三個開關已決定；其他五個開關的預設值在 Phase 2 附證據提出，決定之前依這些開關的規則不執行。",

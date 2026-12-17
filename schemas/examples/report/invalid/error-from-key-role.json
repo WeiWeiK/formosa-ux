@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "0.1.0",
+  "schemaVersion": "0.2.0",
   "tool": {"name": "formosa-ux", "version": "0.0.1"},
   "ruleData": {
     "version": "0.1.0",

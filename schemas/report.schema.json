@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "title": "Formosa UX 檢查報告 v0.1.0",
+  "title": "Formosa UX 檢查報告 v0.2.0",
   "description": "檢查器輸出的 JSON 報告（camelCase）。所有欄位都必填，沒有值時寫 null；不用 oneOf。v0 沒有相容性承諾。",
   "$comment": "本檔不列舉規則 ID，也不放例句。說明見 docs/planning/schemas-v0.md。",
   "type": "object",
@@ -17,7 +17,7 @@
     "exit"
   ],
   "properties": {
-    "schemaVersion": {"description": "本報告依據的 schema 版本。", "const": "0.1.0"},
+    "schemaVersion": {"description": "本報告依據的 schema 版本。", "const": "0.2.0"},
     "tool": {
       "description": "產生報告的工具名稱與版本。",
       "type": "object",

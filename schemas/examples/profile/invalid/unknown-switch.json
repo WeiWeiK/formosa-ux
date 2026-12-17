@@ -1,5 +1,5 @@
 {
-  "schema_version": "0.1.0",
+  "schema_version": "0.2.0",
   "id": "example-invalid",
   "name": "示意",
   "description": "示意用，內容與 formal 相同；每個 invalid 範例只改一處。",

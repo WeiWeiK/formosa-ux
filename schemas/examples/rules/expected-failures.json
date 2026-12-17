@@ -45,6 +45,26 @@
       "keyword": "type",
       "instancePath": "/rules/0/evidence/plan_sha256"
     },
+    "first-check-bad-id.json": {
+      "reason": "組內成員沿用規則 ID 格式。",
+      "keyword": "pattern",
+      "instancePath": "/first_check_only/0/1"
+    },
+    "first-check-boolean.json": {
+      "reason": "規則拆開後須列出各組 ID 與順序，不能只寫布林值。",
+      "keyword": "type",
+      "instancePath": "/first_check_only"
+    },
+    "first-check-duplicate.json": {
+      "reason": "同一組不能重複引用同一條規則。",
+      "keyword": "uniqueItems",
+      "instancePath": "/first_check_only/0"
+    },
+    "first-check-singleton.json": {
+      "reason": "同組至少要有兩條規則。",
+      "keyword": "minItems",
+      "instancePath": "/first_check_only/0"
+    },
     "missing-info-with-suggest.json": {
       "reason": "缺少資訊層的修正類別是 human_confirm（ADR 0008 第 2 點）。",
       "keyword": "const",

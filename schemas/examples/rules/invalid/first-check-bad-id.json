@@ -1,0 +1,56 @@
+{
+  "schema_version": "0.2.0",
+  "rule_data_version": "0.1.0",
+  "first_check_only": [["FUX-DEMO-012", "demo"]],
+  "rules": [
+    {
+      "id": "FUX-DEMO-012",
+      "title": "標籤冒號",
+      "description": "示範同一開關下的檢查順序。只查已宣告的標籤末尾的冒號。",
+      "rationale": "依 ADR 0010，formal 的 UI 冒號用全形。專案可覆寫 colon，同一組標籤沿用同一設定。",
+      "message": "標籤冒號寬度與設定不符。",
+      "layer": "profile",
+      "category": "punctuation",
+      "severity": "warning",
+      "roles": ["label"],
+      "when_role_unknown": "skip",
+      "min_role_source": "declared",
+      "detection": {"type": "profile", "params": {"target": "label_colon"}},
+      "needs_facts": [],
+      "exceptions": [],
+      "examples": [
+        {
+          "kind": "positive",
+          "expect": "flag",
+          "text": "格位 7:",
+          "role": "label",
+          "profile": {"colon": "fullwidth"}
+        },
+        {
+          "kind": "negative",
+          "expect": "pass",
+          "text": "格位 7：",
+          "role": "label",
+          "profile": {"colon": "fullwidth"}
+        },
+        {
+          "kind": "boundary",
+          "expect": "flag",
+          "text": "格位:",
+          "role": "label",
+          "profile": {"colon": "fullwidth"}
+        }
+      ],
+      "sources": [{"id": "aosp-zh-rtw-strings"}, {"id": "microsoft-zh-tw-styleguide", "locator": "p31"}],
+      "fix_class": "suggest",
+      "profile": {
+        "switch": "colon",
+        "values": {
+          "fullwidth": {"action": "check", "sources": [{"id": "aosp-zh-rtw-strings"}]},
+          "halfwidth": {"action": "check", "sources": [{"id": "microsoft-zh-tw-styleguide", "locator": "p31"}]}
+        }
+      },
+      "since": "0.1.0"
+    }
+  ]
+}

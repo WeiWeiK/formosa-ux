@@ -1,14 +1,26 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "title": "Formosa UX 規則資料 v0.1.0",
+  "title": "Formosa UX 規則資料 v0.2.0",
   "description": "規則資料（snake_case）。規則資料是單一事實來源（ADR 0002）；人可以用 YAML 編寫，轉成 JSON 後以本 schema 驗證。v0 沒有相容性承諾。",
   "$comment": "本檔不列舉規則 ID，也不放例句。說明見 docs/planning/schemas-v0.md。",
   "type": "object",
   "additionalProperties": false,
   "required": ["schema_version", "rule_data_version", "rules"],
   "properties": {
-    "schema_version": {"description": "本檔依據的 schema 版本。", "const": "0.1.0"},
+    "schema_version": {"description": "本檔依據的 schema 版本。", "const": "0.2.0"},
     "rule_data_version": {"$ref": "#/$defs/semver", "description": "規則資料本身的版本。"},
+    "first_check_only": {
+      "description": "ADR 0013。各組依列出的 ID 順序，對每個字串只保留第一條有發現的規則。省略時各規則獨立。ID 必須存在、不得跨組重複，組內後面規則的 severity 不得高於前面的；這些由載入端檢查。report_unverified 的 info 發現不算有發現。",
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "type": "array",
+        "minItems": 2,
+        "uniqueItems": true,
+        "items": {"$ref": "#/$defs/rule_id"}
+      }
+    },
     "rules": {
       "description": "規則。ID 不得重複；JSON Schema 無法檢查這一點，由載入規則的程式負責。",
       "type": "array",
