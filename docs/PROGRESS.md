@@ -2,7 +2,7 @@
 
 - 最後更新：2026-12-26
 - 目前狀態：Phase 2 進行中，閘門還沒過。Phase 1 的 5/5 項閘門條件已達成（[路線圖](planning/roadmap.md)第 4 節）。2026-12-26 先做了 Phase 3 的一部分：[檢查器預覽版](planning/engine-preview.md)，執行首批 8 條規則，2026-12-26 加上語氣規則 5 條與中國用語 1 條，可從 git 安裝，未發布。這不是 MVP：mvp.md 第 5 節的驗收條件只有一部分做到（該文件第 5 節）。
-- 下一步：請擁有者決定 O1、O2 與其他提案，見[待決事項](planning/decisions-needed.md)第 13 節。Phase 2 第 1 步已合併（Schema 0.2.0，[ADR 0013](adr/0013-first-check-only-and-rule-suppression.md)）。第 2 步：[首批規則](planning/phase2-first-rules.md) 8 條（`FUX-CHAR-001`–`003`、`FUX-LEX-001`、`FUX-PROF-001`–`004`），擁有者已審閱；8 個產品角色待補，formal 五個開關仍 pending（該文件第 6 節）。第 3 步前半：[字元層字集](planning/charsets-unihan.md)由 Unihan 18.0.0 產生（R1 1,903、S2′ 281、R3 1,002 字加 2 個部首區塊），5 個問題擁有者已決定，都照建議（該文件第 6 節）。下一步是第 3 步後半：用預覽版的引擎在 P5 上量字元層誤報，再做詞彙層資料，另開 PR。預覽版的 3 個技術選擇，擁有者 2026-12-26 照建議決定（[engine-preview.md](planning/engine-preview.md) 第 8 節）。同日擁有者選了語氣規則當下一步：[語氣規則第一批](planning/tone-rules.md) 4 條（行銷腔 2 條、道歉 2 條，info），擁有者同日同意合併，7 題都照建議（該文件第 7 節）。接著選了中國用語：[中國用語第一批](planning/china-terms.md) `FUX-LEX-002`，49 個用正體字寫出的中國大陸用語，info，附臺灣詞界保護；擁有者同日同意合併，7 題都照建議（該文件第 7 節）。再來是[語氣規則第二批](planning/tone-rules.md)（該文件第 8 節）：擴充 `FUX-MKT-001`、`002`，新增 `FUX-MKT-003`（空泛的商業術語，例如「賦能」「一站式解決方案」），info；5 個問題待擁有者決定（第 8.6 節）。
+- 下一步：請擁有者決定 O1、O2 與其他提案，見[待決事項](planning/decisions-needed.md)第 13 節。Phase 2 第 1 步已合併（Schema 0.2.0，[ADR 0013](adr/0013-first-check-only-and-rule-suppression.md)）。第 2 步：[首批規則](planning/phase2-first-rules.md) 8 條（`FUX-CHAR-001`–`003`、`FUX-LEX-001`、`FUX-PROF-001`–`004`），擁有者已審閱；8 個產品角色待補，formal 五個開關仍 pending（該文件第 6 節）。第 3 步前半：[字元層字集](planning/charsets-unihan.md)由 Unihan 18.0.0 產生（R1 1,903、S2′ 281、R3 1,002 字加 2 個部首區塊），5 個問題擁有者已決定，都照建議（該文件第 6 節）。下一步是第 3 步後半：用預覽版的引擎在 P5 上量字元層誤報，再做詞彙層資料，另開 PR。預覽版的 3 個技術選擇，擁有者 2026-12-26 照建議決定（[engine-preview.md](planning/engine-preview.md) 第 8 節）。同日擁有者選了語氣規則當下一步：[語氣規則第一批](planning/tone-rules.md) 4 條（行銷腔 2 條、道歉 2 條，info），擁有者同日同意合併，7 題都照建議（該文件第 7 節）。接著選了中國用語：[中國用語第一批](planning/china-terms.md) `FUX-LEX-002`，49 個用正體字寫出的中國大陸用語，info，附臺灣詞界保護；擁有者同日同意合併，7 題都照建議（該文件第 7 節）。再來是[語氣規則第二批](planning/tone-rules.md)（該文件第 8 節）：擴充 `FUX-MKT-001`、`002`，新增 `FUX-MKT-003`（空泛的商業術語，例如「賦能」「一站式解決方案」），info；擁有者同日同意，5 題都照建議（第 8.6 節）。之後擁有者選了拿其他專案量誤報：[開源語料量測](research/experiments/oss-fp-measurement.md)在重建的 P5 與 5 個開源專案上跑 14 條規則，字元層 0 誤報；5 個問題待擁有者決定（該文件第 7 節）。
 
 > 引用說明：文中的 `verify/…`、`experiments/…`、`gaps/…`、`dossiers/…`、`spikes/…`，以及專案需求文件 REQUIREMENTS，都是 Phase 0 工作筆記（未公開），不在本 repo。REQUIREMENTS 各節的摘要見 [requirements-summary.md](planning/requirements-summary.md)。方括號內是 95% 信賴區間。
 
@@ -138,8 +138,8 @@ Phase 0 做了三輪研究，再做一次綜合，把結論寫進本 repo 的 `d
 
 ## 6. 下一步
 
-0. 語氣規則第二批（2026-12-26）：請擁有者審閱 [tone-rules.md](planning/tone-rules.md) 第 8.6 節的 5 個問題，主要是新增 `FUX-MKT-003`、詞表的取捨與「一站式」的放法。語氣規則第一批與中國用語第一批的 7 題擁有者都已決定（[tone-rules.md](planning/tone-rules.md) 第 7 節、[china-terms.md](planning/china-terms.md) 第 7 節）。
-1. 順序調整（2026-12-26）：路線圖要 Phase 2 閘門過了才進 Phase 3。字元層在 P5 上的誤報量測需要能執行規則的引擎，首批規則的範例也還沒被引擎跑過，所以先做了[檢查器預覽版](planning/engine-preview.md)。接下來依序：P5 量測（用預覽版的引擎）、詞彙層擴充，各自另開 PR。Phase 2 與 MVP 都還沒完成。
+0. 開源語料量測（2026-12-26）：請擁有者決定 [oss-fp-measurement.md](research/experiments/oss-fp-measurement.md) 第 7 節的 5 個問題，主要是「字符」（glyph）怎麼處理，以及稱謂與語氣規則要不要只在介面語系檔上量。語氣規則兩批與中國用語第一批的問題擁有者都已決定（[tone-rules.md](planning/tone-rules.md) 第 7、8.6 節、[china-terms.md](planning/china-terms.md) 第 7 節）。
+1. 順序調整（2026-12-26）：路線圖要 Phase 2 閘門過了才進 Phase 3。字元層在 P5 上的誤報量測需要能執行規則的引擎，首批規則的範例也還沒被引擎跑過，所以先做了[檢查器預覽版](planning/engine-preview.md)。P5 量測已做（見第 0 項）；接下來是詞彙層擴充，另開 PR。Phase 2 與 MVP 都還沒完成：Phase 2 閘門還要每條規則都有測試與證據欄位，error 規則要有機會數。
 2. 請擁有者決定 O1、O2、編譯核心門檻與 G15，並依[待決事項](planning/decisions-needed.md)第 13 節安排治理與 Schema 問題。Phase 2 寫規則前先處理規則 ID 與證據欄位。
 3. Phase 2 依證據提出其餘五個開關的預設值，再另寫 prereg 重算。新的盲標要把工作目錄與凍結輸出分開。
 4. 跨模型重標須經擁有者核准計畫修訂並另寫 prereg。本次未做。母語標註與外部 LLM 實驗仍未排期。
@@ -170,6 +170,7 @@ Phase 0 做了三輪研究，再做一次綜合，把結論寫進本 repo 的 `d
 | [字元層字集](planning/charsets-unihan.md)、[data/charsets/](../data/charsets/)、[產生工具](../tools/build_charsets.py)、[NOTICE](../NOTICE) | Phase 2 第 3 步前半：Unihan 版本、雜湊、定義、排除與重現方式 |
 | [檢查器預覽版](planning/engine-preview.md)、[src/formosa_ux/](../src/formosa_ux/)、[tests/](../tests/)、[pyproject.toml](../pyproject.toml)、[CI](../.github/workflows/ci.yml) | Phase 3 提前的一部分：14 條規則的引擎、CLI、安裝方式、驗證與限制 |
 | [語氣規則](planning/tone-rules.md) | 行銷腔與不必要的道歉 5 條：來源與本專案自己的判斷、`pattern` 參數、之後再做的項目、擁有者的決定；第二批（第 8 節）的空泛商業術語、刻意不收的詞與待決問題 |
+| [開源語料量測](research/experiments/oss-fp-measurement.md) | 14 條規則在重建的 P5 與 5 個開源專案上的誤報：語料與 commit、抽樣與分隔、每條規則的 TP／FP／UN、修正前後、限制與待決問題 |
 | [中國用語第一批](planning/china-terms.md) | 用正體字寫出的中國大陸用語 49 個：詞表與詞界保護、刻意不收的詞與原因、`marketing_copy` 與 `legal_text` 兩個角色、待決問題 |
 | [編譯核心閘門](planning/compiled-core-gate.md)、[治理清單](planning/governance.md) | 待確認的門檻、文件與貢獻流程 |
 | [docs/planning/requirements-summary.md](planning/requirements-summary.md) | 專案需求文件各節的摘要與對應文件 |
@@ -203,3 +204,5 @@ Phase 0 做了三輪研究，再做一次綜合，把結論寫進本 repo 的 `d
 - 2026-12-26：[中國用語第一批](planning/china-terms.md)。規則資料升為 0.3.0，加 `FUX-LEX-002`（詞彙層，info，49 個詞、32 個詞界保護詞、30 個範例）；`term` 偵測加 `skip_quoted`。依擁有者的決定補上非產品角色 `marketing_copy`、`legal_text`，宣告後語氣規則不執行（語氣規則加 2 個範例）。200/200 個範例符合；單元測試 49 個。詞表自編，選詞後用 OpenCC TWPhrases 交叉核對，沒有複製；沒有量測；在擁有者的兩個未公開專案上試跑過，結果只回報給擁有者。
 - 2026-12-26：記錄擁有者對中國用語第一批的決定：同意合併，7 題都照建議；ADR 0005 第 9 點不套用在這份只提示的小詞表，之後再補量（[china-terms.md](planning/china-terms.md) 第 7 節、[待決事項](planning/decisions-needed.md)第 13 節）。
 - 2026-12-26：[語氣規則第二批](planning/tone-rules.md)（第 8 節）。規則資料升為 0.4.0。`FUX-MKT-001` 加 18 個詞（例如「劃時代」「引領未來」「駕馭未來」「您的最佳選擇」），`FUX-MKT-002` 加 6 個（例如「輕鬆駕馭」「一手掌握」），新增 `FUX-MKT-003` 空泛的商業術語 13 個詞（例如「賦能」「一站式解決方案」「無縫整合」），三條都是 info。「一站式服務」「無縫」「解決方案」單獨出現等有事實性用法的詞不收。範例加 89 個，289/289 個符合；單元測試 50 個。詞表自編，沒有量測；在擁有者的兩個未公開專案上試跑過，結果只回報給擁有者。
+- 2026-12-26：記錄擁有者對語氣規則第二批的決定：5 題都照建議（[tone-rules.md](planning/tone-rules.md) 第 8.6 節、[待決事項](planning/decisions-needed.md)第 13 節）。
+- 2026-12-26：[開源語料量測](research/experiments/oss-fp-measurement.md)。用 G5 的 commit 重建 P5，另加 Saleor、Ghost、Excalidraw、Hoppscotch、Jitsi Meet（都是寬鬆授權），共 59,229 個去重字串，跑 14 條規則，先做 prereg，以種子 20261226 分 dev 與 test。字元層 30 次命中全是真問題，P5 部分 0 誤報（每萬字串單尾上界 0.53）。`FUX-PROF-001` 抽樣 32/80 是誤報，全在 Common Voice 的一般句子；`FUX-LEX-002` 32 筆中 TP 9、FP 1、UN 22。依 dev 修正 1 筆：`FUX-LEX-002` 加詞界保護「公民黑客」，規則資料升為 0.4.1，範例 290 個，單元測試照舊 50 個（擴充 1 個）。修正前後分開報。單一模型家族的單次標註，只當內部參考。在擁有者的一個未公開專案上也跑過，結果只回報給擁有者。

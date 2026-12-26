@@ -99,7 +99,7 @@ Schema v0 沒有定專案設定（第 1 節）。預覽版用根目錄的 `.form
 | AC-02 離線 | 有測試；CI 另在無網路容器內跑 |
 | AC-03 Schema | 規則資料與 profile 載入時驗證；測試驗證報告 |
 | AC-04 結束碼 | 有測試 |
-| AC-05 字元層在 P5 上 0 誤報 | 沒做，下一個 PR |
+| AC-05 字元層在 P5 上 0 誤報 | 2026-12-26 量過：重建的 P5 上 0 誤報（[開源語料量測](../research/experiments/oss-fp-measurement.md)第 4.1 節） |
 | AC-06 詞彙層不出 error | 規則資料符合（FUX-LEX-001 是 warning） |
 | AC-07 key 角色不出 error | 有測試 |
 | AC-08 缺資訊規則 | 不適用：預覽版不執行需要事實的規則 |
