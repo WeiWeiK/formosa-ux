@@ -4,6 +4,7 @@
 - 狀態：預覽版，未發布。可以從 git 安裝來試用，不上 PyPI 或 npm，不建 release 或 tag。
 - 程式：[src/formosa_ux/](../../src/formosa_ux/)；測試：[tests/](../../tests/)；CI：[.github/workflows/ci.yml](../../.github/workflows/ci.yml)。
 - 規則資料：[data/rules/first-batch.json](../../data/rules/first-batch.json)（8 條）、[data/charsets/](../../data/charsets/)、[data/profiles/formal.json](../../data/profiles/formal.json)，都沒有改。
+- 2026-12-26 補記：規則資料加了[語氣規則第一批](tone-rules.md) 4 條，現在共 12 條；引擎加了 `pattern` 偵測（該文件第 3.2 節）。本文件其餘部分描述的是首批 8 條時的狀態。
 
 ## 1. 為什麼先做
 
@@ -126,6 +127,8 @@ Schema v0 沒有定專案設定（第 1 節）。預覽版用根目錄的 `.form
 - 沒有量測。字元層的 error 依據仍是 ADR 0005 的 Phase 0 數字，分母小。
 
 ## 8. 請擁有者決定
+
+擁有者 2026-12-26 決定：3 題都照建議。記錄在[待決事項](decisions-needed.md)第 13 節。
 
 | # | 問題 | 建議 |
 |---|---|---|

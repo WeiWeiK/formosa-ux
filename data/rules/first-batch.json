@@ -1,6 +1,6 @@
 {
   "schema_version": "0.2.0",
-  "rule_data_version": "0.1.0",
+  "rule_data_version": "0.2.0",
   "first_check_only": [
     [
       "FUX-CHAR-001",
@@ -9,6 +9,10 @@
     [
       "FUX-PROF-003",
       "FUX-PROF-004"
+    ],
+    [
+      "FUX-EMO-001",
+      "FUX-EMO-002"
     ]
   ],
   "rules": [
@@ -1267,6 +1271,758 @@
         }
       },
       "since": "0.1.0"
+    },
+    {
+      "id": "FUX-MKT-001",
+      "title": "浮誇形容與最高級",
+      "description": "語氣規則第一批。字串中有行銷式的浮誇形容或最高級說法，例如「極致」「前所未有」「業界領先」「完美」。只比對固定詞（detection.params.phrases），不用正規表示式。",
+      "rationale": "介面文字要讓使用者知道狀況與下一步，浮誇形容不增加資訊（G16 原則 #8「刪掉不增加意義的字」，5 個組織支持）。WordPress 的 zh-TW 在地化指南要求避免最高級；GOV.UK 的介面寫作指南要語氣平實。詞表是本專案自編的，沒有任何來源列出這些詞；挑的是在介面中幾乎只有行銷用法的詞。「最佳」「頂級」「最強」「獨一無二」有正當用法（最佳化、頂級網域、密碼強度、名稱不可重複），所以不收。沒有在產品語料上量過，嚴重度為 info，只提醒，不讓檢查失敗。",
+      "message": "這是行銷式的浮誇形容或最高級說法，在介面文字中不增加資訊。請改成具體、可以查證的描述，或刪掉。",
+      "layer": "role",
+      "category": "marketing",
+      "severity": "info",
+      "roles": [
+        "button",
+        "page_title",
+        "navigation",
+        "form_label_help",
+        "inline_validation",
+        "error_message",
+        "success_toast",
+        "empty_state",
+        "destructive_confirm",
+        "permission_denied"
+      ],
+      "when_role_unknown": "run",
+      "min_role_source": "heuristic",
+      "detection": {
+        "type": "pattern",
+        "params": {
+          "phrases": [
+            "極致",
+            "無與倫比",
+            "前所未有",
+            "革命性",
+            "顛覆性",
+            "史上最",
+            "業界最",
+            "業界領先",
+            "領先業界",
+            "全球領先",
+            "領先全球",
+            "世界級",
+            "超乎想像",
+            "令人驚豔",
+            "令人驚艷",
+            "震撼",
+            "驚人的",
+            "完美",
+            "絕佳",
+            "頂尖"
+          ],
+          "protect": [
+            "不完美",
+            "未必完美",
+            "並非完美",
+            "不夠完美",
+            "完美主義"
+          ],
+          "skip_quoted": true,
+          "skip_sentence_with": [
+            "不保證",
+            "無法保證",
+            "不能保證",
+            "不擔保",
+            "不代表",
+            "不構成"
+          ]
+        }
+      },
+      "needs_facts": [],
+      "exceptions": [
+        {
+          "description": "引號與書名號內的文字不檢查（「」『』“”《》〈〉），例如搜尋關鍵字、作品名稱、使用者輸入的引述。"
+        },
+        {
+          "description": "同一個子句中有「不保證」「不代表」「不構成」等否定或免責字眼時不檢查，例如法律聲明。"
+        },
+        {
+          "description": "「不完美」「完美主義」等較長的詞不算。"
+        },
+        {
+          "description": "宣告為非產品角色（user_content、code）的字串永不檢查。行銷頁或法律文字還沒有角色名稱，要排除時用設定檔的 exclude、disable_rules 或 ignore。"
+        }
+      ],
+      "examples": [
+        {
+          "kind": "positive",
+          "expect": "flag",
+          "text": "全新編輯器帶來極致流暢的寫作體驗。",
+          "severity": "info",
+          "role": null
+        },
+        {
+          "kind": "positive",
+          "expect": "flag",
+          "text": "這是業界領先的雲端備份服務。",
+          "role": null
+        },
+        {
+          "kind": "positive",
+          "expect": "flag",
+          "text": "匯出速度提升到前所未有的水準。",
+          "role": null
+        },
+        {
+          "kind": "positive",
+          "expect": "flag",
+          "text": "完美支援所有裝置。",
+          "role": null
+        },
+        {
+          "kind": "positive",
+          "expect": "flag",
+          "text": "體驗超乎想像的拍照效果。",
+          "role": "empty_state"
+        },
+        {
+          "kind": "positive",
+          "expect": "flag",
+          "text": "立即體驗革命性的新功能",
+          "role": "button"
+        },
+        {
+          "kind": "negative",
+          "expect": "pass",
+          "text": "備份已完成。",
+          "role": null
+        },
+        {
+          "kind": "negative",
+          "expect": "pass",
+          "text": "匯出速度比上一版快約 30%。",
+          "role": null
+        },
+        {
+          "kind": "negative",
+          "expect": "pass",
+          "text": "這個功能支援 iOS 與 Android。",
+          "role": null
+        },
+        {
+          "kind": "negative",
+          "expect": "pass",
+          "text": "請選擇要套用的範本。",
+          "role": null
+        },
+        {
+          "kind": "negative",
+          "expect": "pass",
+          "text": "已將檔案移到垃圾桶。",
+          "role": "success_toast"
+        },
+        {
+          "kind": "boundary",
+          "expect": "pass",
+          "text": "本服務不保證提供完美無誤的結果。",
+          "role": null,
+          "note": "法律或免責聲明：同一子句有「不保證」，不檢查。"
+        },
+        {
+          "kind": "boundary",
+          "expect": "pass",
+          "text": "找不到「極致」的相關結果。",
+          "role": null,
+          "note": "引號內是使用者輸入的關鍵字，不檢查。"
+        },
+        {
+          "kind": "boundary",
+          "expect": "pass",
+          "text": "《史上最強的料理》已加入書櫃。",
+          "role": null,
+          "note": "書名號內是作品名稱，不檢查。"
+        },
+        {
+          "kind": "boundary",
+          "expect": "pass",
+          "text": "翻譯可能不完美，請以原文為準。",
+          "role": null,
+          "note": "「不完美」是誠實的限制說明，不算浮誇。"
+        },
+        {
+          "kind": "boundary",
+          "expect": "pass",
+          "text": "這是史上最棒的 App！",
+          "role": "user_content",
+          "note": "使用者內容永不檢查。"
+        },
+        {
+          "kind": "boundary",
+          "expect": "flag",
+          "text": "立即體驗前所未有的速度",
+          "severity": "info",
+          "role": "button",
+          "role_source": "key",
+          "note": "角色由 key 推得也照常執行；這條規則不需要宣告角色。"
+        }
+      ],
+      "sources": [
+        {
+          "id": "wordpress-zh-tw-styleguide",
+          "locator": "#句型語氣修正"
+        },
+        {
+          "id": "govuk-service-manual-ui-writing",
+          "locator": "#tone"
+        },
+        {
+          "id": "govuk-service-manual-ui-writing",
+          "locator": "#keep-copy-short-and-direct"
+        }
+      ],
+      "fix_class": "suggest",
+      "since": "0.2.0"
+    },
+    {
+      "id": "FUX-MKT-002",
+      "title": "空泛或絕對化的承諾",
+      "description": "語氣規則第一批。字串中有介面無法兌現的絕對化承諾或空泛的「很簡單」說法，例如「絕對安全」「零風險」「永不遺失」「一鍵搞定」「輕鬆上手」。只比對固定詞。",
+      "rationale": "這條是本專案自己的選擇，沒有來源直接談絕對化承諾。理由：介面文字是產品對使用者的說明，「絕對安全」「永不遺失」這類說法無法查證，出事時與事實不符；「輕鬆上手」「一鍵搞定」沒有告訴使用者要做什麼。相關的來源只有一般原則：GOV.UK 要語氣平實（#tone），G16 原則 #8 要刪掉不增加意義的字。「保證」單獨出現不收，因為「保證在 24 小時內回覆」這類具體承諾是正當的。這條只檢查文字，不代表符合任何廣告或消費者保護法規。嚴重度為 info，只提醒。",
+      "message": "這是空泛或絕對化的承諾，介面無法保證。請改成具體、可以查證的說明（例如用了什麼保護方式、需要幾個步驟），或刪掉。",
+      "layer": "role",
+      "category": "marketing",
+      "severity": "info",
+      "roles": [
+        "button",
+        "page_title",
+        "navigation",
+        "form_label_help",
+        "inline_validation",
+        "error_message",
+        "success_toast",
+        "empty_state",
+        "destructive_confirm",
+        "permission_denied"
+      ],
+      "when_role_unknown": "run",
+      "min_role_source": "heuristic",
+      "detection": {
+        "type": "pattern",
+        "params": {
+          "phrases": [
+            "絕對安全",
+            "百分之百安全",
+            "100%安全",
+            "100% 安全",
+            "100％安全",
+            "100％ 安全",
+            "零風險",
+            "萬無一失",
+            "永不出錯",
+            "永不當機",
+            "永不遺失",
+            "保證成功",
+            "保證有效",
+            "保證滿意",
+            "穩賺",
+            "輕鬆搞定",
+            "一鍵搞定",
+            "輕鬆上手",
+            "輕而易舉",
+            "毫不費力",
+            "立即見效"
+          ],
+          "skip_quoted": true,
+          "skip_sentence_with": [
+            "不保證",
+            "無法保證",
+            "不能保證",
+            "不擔保",
+            "不代表",
+            "不構成",
+            "並非"
+          ]
+        }
+      },
+      "needs_facts": [],
+      "exceptions": [
+        {
+          "description": "引號與書名號內的文字不檢查。"
+        },
+        {
+          "description": "同一個子句中有「不保證」「並非」「不構成」等否定或免責字眼時不檢查，例如「本公司不保證投資零風險」。"
+        },
+        {
+          "description": "「保證」「安全」「簡單」單獨出現不檢查；只收固定的絕對化說法。"
+        },
+        {
+          "description": "宣告為非產品角色（user_content、code）的字串永不檢查。"
+        }
+      ],
+      "examples": [
+        {
+          "kind": "positive",
+          "expect": "flag",
+          "text": "您的資料絕對安全。",
+          "severity": "info",
+          "role": null
+        },
+        {
+          "kind": "positive",
+          "expect": "flag",
+          "text": "一鍵搞定所有設定。",
+          "role": null
+        },
+        {
+          "kind": "positive",
+          "expect": "flag",
+          "text": "三分鐘輕鬆上手。",
+          "role": "empty_state"
+        },
+        {
+          "kind": "positive",
+          "expect": "flag",
+          "text": "採用加密技術，100% 安全。",
+          "role": null
+        },
+        {
+          "kind": "positive",
+          "expect": "flag",
+          "text": "照片永不遺失。",
+          "role": null
+        },
+        {
+          "kind": "positive",
+          "expect": "flag",
+          "text": "投資零風險，穩賺不賠。",
+          "role": null
+        },
+        {
+          "kind": "negative",
+          "expect": "pass",
+          "text": "您的資料以 AES-256 加密後儲存。",
+          "role": null
+        },
+        {
+          "kind": "negative",
+          "expect": "pass",
+          "text": "設定約需 3 分鐘。",
+          "role": null
+        },
+        {
+          "kind": "negative",
+          "expect": "pass",
+          "text": "照片會備份到雲端，刪除後 30 天內可以復原。",
+          "role": null
+        },
+        {
+          "kind": "negative",
+          "expect": "pass",
+          "text": "已啟用兩步驟驗證。",
+          "role": "success_toast"
+        },
+        {
+          "kind": "negative",
+          "expect": "pass",
+          "text": "請按「完成」套用設定。",
+          "role": null
+        },
+        {
+          "kind": "boundary",
+          "expect": "pass",
+          "text": "本公司不保證投資零風險。",
+          "role": null,
+          "note": "免責聲明：同一子句有「不保證」，不檢查。"
+        },
+        {
+          "kind": "boundary",
+          "expect": "pass",
+          "text": "任何投資都並非零風險，請審慎評估。",
+          "role": null,
+          "note": "否定句，不檢查。"
+        },
+        {
+          "kind": "boundary",
+          "expect": "pass",
+          "text": "搜尋「零風險」沒有結果。",
+          "role": null,
+          "note": "引號內是使用者輸入，不檢查。"
+        },
+        {
+          "kind": "boundary",
+          "expect": "pass",
+          "text": "我們保證在 24 小時內回覆。",
+          "role": null,
+          "note": "具體、可以查證的承諾；「保證」單獨出現不收。"
+        },
+        {
+          "kind": "boundary",
+          "expect": "pass",
+          "text": "這個 App 輕鬆上手",
+          "role": "user_content",
+          "note": "使用者內容永不檢查。"
+        }
+      ],
+      "sources": [
+        {
+          "id": "govuk-service-manual-ui-writing",
+          "locator": "#tone"
+        },
+        {
+          "id": "govuk-service-manual-ui-writing",
+          "locator": "#keep-copy-short-and-direct"
+        }
+      ],
+      "fix_class": "suggest",
+      "since": "0.2.0"
+    },
+    {
+      "id": "FUX-EMO-001",
+      "title": "驗證、說明、成功與空狀態訊息中的道歉",
+      "description": "語氣規則第一批。已宣告為欄位驗證、欄位說明、成功提示、空狀態、按鈕、導覽或頁面標題的字串中出現道歉用語（抱歉、對不起、不好意思、很遺憾、請見諒、歉意、致歉）。錯誤訊息與權限訊息不在適用角色內。",
+      "rationale": "不是每個錯誤都要道歉，只在嚴重或系統造成的問題才道歉（G16 原則 #3，Adobe、Ant Design、GOV.UK、Microsoft 4 個組織支持）。驗證錯誤不道歉只有 GOV.UK 明文，另外兩個組織是由原則推導。欄位說明、成功提示、空狀態、按鈕、導覽與頁面標題也不需要道歉，這是本專案由同一原則推出的延伸，沒有來源逐一列出這些角色。錯誤訊息可能是系統造成的嚴重問題（例如付款失敗），道歉可能是對的，要看情境，所以不檢查。角色未知時不執行，避免在真正的系統錯誤上誤報（ADR 0006 第 4 點）。嚴重度為 info。",
+      "message": "這類訊息不需要道歉。請直接說明狀況與下一步。",
+      "layer": "role",
+      "category": "emotion",
+      "severity": "info",
+      "roles": [
+        "inline_validation",
+        "form_label_help",
+        "success_toast",
+        "empty_state",
+        "button",
+        "navigation",
+        "page_title"
+      ],
+      "when_role_unknown": "skip",
+      "min_role_source": "declared",
+      "detection": {
+        "type": "pattern",
+        "params": {
+          "phrases": [
+            "抱歉",
+            "對不起",
+            "不好意思",
+            "很遺憾",
+            "請見諒",
+            "歉意",
+            "致歉"
+          ],
+          "skip_quoted": true
+        }
+      },
+      "needs_facts": [],
+      "exceptions": [
+        {
+          "description": "錯誤訊息（error_message）、權限訊息（permission_denied）與破壞性確認（destructive_confirm）不檢查：系統造成的嚴重問題可以道歉。"
+        },
+        {
+          "description": "角色未知，或角色不是宣告的（由 key 或啟發式推得）時不執行。"
+        },
+        {
+          "description": "引號與書名號內的文字不檢查，例如歌名或使用者輸入。"
+        }
+      ],
+      "examples": [
+        {
+          "kind": "positive",
+          "expect": "flag",
+          "text": "抱歉，電子郵件格式不正確。",
+          "severity": "info",
+          "role": "inline_validation"
+        },
+        {
+          "kind": "positive",
+          "expect": "flag",
+          "text": "很抱歉，此欄位為必填。",
+          "role": "inline_validation"
+        },
+        {
+          "kind": "positive",
+          "expect": "flag",
+          "text": "不好意思，密碼至少需要 8 個字元。",
+          "role": "form_label_help"
+        },
+        {
+          "kind": "positive",
+          "expect": "flag",
+          "text": "抱歉，目前沒有任何通知。",
+          "role": "empty_state"
+        },
+        {
+          "kind": "positive",
+          "expect": "flag",
+          "text": "對不起，找不到符合的結果。",
+          "role": "empty_state"
+        },
+        {
+          "kind": "positive",
+          "expect": "flag",
+          "text": "抱歉，已儲存您的變更。",
+          "role": "success_toast"
+        },
+        {
+          "kind": "negative",
+          "expect": "pass",
+          "text": "電子郵件格式不正確，請輸入像 name@example.com 的地址。",
+          "role": "inline_validation"
+        },
+        {
+          "kind": "negative",
+          "expect": "pass",
+          "text": "此欄位為必填。",
+          "role": "inline_validation"
+        },
+        {
+          "kind": "negative",
+          "expect": "pass",
+          "text": "目前沒有任何通知。",
+          "role": "empty_state"
+        },
+        {
+          "kind": "negative",
+          "expect": "pass",
+          "text": "已儲存變更。",
+          "role": "success_toast"
+        },
+        {
+          "kind": "negative",
+          "expect": "pass",
+          "text": "密碼至少需要 8 個字元。",
+          "role": "form_label_help"
+        },
+        {
+          "kind": "boundary",
+          "expect": "pass",
+          "text": "很抱歉，系統發生錯誤，您的付款沒有完成。款項會在 3 個工作天內退回。",
+          "role": "error_message",
+          "note": "系統造成、使用者有損失的錯誤，道歉是合理的；錯誤訊息不在適用角色內。"
+        },
+        {
+          "kind": "boundary",
+          "expect": "pass",
+          "text": "抱歉，您沒有檢視這個專案的權限。",
+          "role": "permission_denied",
+          "note": "權限訊息不在適用角色內。"
+        },
+        {
+          "kind": "boundary",
+          "expect": "pass",
+          "text": "抱歉，電子郵件格式不正確。",
+          "role": null,
+          "note": "角色未知時不執行。"
+        },
+        {
+          "kind": "boundary",
+          "expect": "pass",
+          "text": "抱歉，電子郵件格式不正確。",
+          "role": "inline_validation",
+          "role_source": "key",
+          "note": "由 key 推得的角色低於 declared，不執行。"
+        },
+        {
+          "kind": "boundary",
+          "expect": "pass",
+          "text": "找不到「對不起我愛你」的相關結果。",
+          "role": "empty_state",
+          "note": "引號內是使用者輸入的關鍵字，不檢查。"
+        }
+      ],
+      "sources": [
+        {
+          "id": "govuk-service-manual-ui-writing",
+          "locator": "#tone"
+        },
+        {
+          "id": "ant-design-copywriting-zh-cn",
+          "locator": "docs/spec/copywriting.zh-CN.md:136-138"
+        },
+        {
+          "id": "adobe-spectrum-content",
+          "locator": "#size-l-writing-the-error-message"
+        },
+        {
+          "id": "material-3-content-design",
+          "locator": "global-writing/word-choice"
+        }
+      ],
+      "fix_class": "suggest",
+      "since": "0.2.0"
+    },
+    {
+      "id": "FUX-EMO-002",
+      "title": "道歉後要使用者修改輸入",
+      "description": "語氣規則第一批。字串中「抱歉」「對不起」「不好意思」後面（中間只隔標點或空白）緊接著要使用者修改輸入的固定句型，例如「抱歉，請輸入…」「很抱歉，您輸入的密碼不正確」。不需要宣告角色。",
+      "rationale": "道歉後緊接「請輸入」「您輸入的」「格式不正確」這類句型，文字本身就表示問題出在輸入，不是系統造成的嚴重問題，依 G16 原則 #3 不需要道歉（GOV.UK：驗證錯誤不道歉；Ant Design：只在系統造成問題時道歉）。因為判斷靠的是道歉後面的句型，角色未知時也照常執行。後續句型的清單是本專案自編的，只收幾乎只用在輸入錯誤的句型；「請稍後再試」「請重新整理」這類系統錯誤常用的句型不收。嚴重度為 info。",
+      "message": "要使用者修改輸入時不需要道歉。請直接說明哪裡要改、怎麼改。",
+      "layer": "role",
+      "category": "emotion",
+      "severity": "info",
+      "roles": [
+        "button",
+        "page_title",
+        "navigation",
+        "form_label_help",
+        "inline_validation",
+        "error_message",
+        "success_toast",
+        "empty_state",
+        "destructive_confirm",
+        "permission_denied"
+      ],
+      "when_role_unknown": "run",
+      "min_role_source": "heuristic",
+      "detection": {
+        "type": "pattern",
+        "params": {
+          "phrases": [
+            "抱歉",
+            "對不起",
+            "不好意思"
+          ],
+          "followed_by": [
+            "請輸入",
+            "請重新輸入",
+            "請填寫",
+            "請選擇",
+            "請勾選",
+            "您輸入的",
+            "您填寫的",
+            "此欄位",
+            "這個欄位",
+            "密碼錯誤",
+            "密碼不正確",
+            "格式不正確",
+            "格式錯誤"
+          ],
+          "skip_chars": "，,、。.！! 　",
+          "skip_quoted": true
+        }
+      },
+      "needs_facts": [],
+      "exceptions": [
+        {
+          "description": "道歉後面不是清單中的輸入錯誤句型時不檢查，例如「很抱歉，系統暫時無法處理，請稍後再試」。"
+        },
+        {
+          "description": "道歉與後續句型之間有其他文字時不檢查，例如「很抱歉，因為系統錯誤…」。"
+        },
+        {
+          "description": "引號與書名號內的文字不檢查。"
+        },
+        {
+          "description": "宣告為非產品角色（user_content、code）的字串永不檢查。"
+        }
+      ],
+      "examples": [
+        {
+          "kind": "positive",
+          "expect": "flag",
+          "text": "抱歉，請輸入有效的電話號碼。",
+          "severity": "info",
+          "role": null
+        },
+        {
+          "kind": "positive",
+          "expect": "flag",
+          "text": "很抱歉，您輸入的密碼不正確。",
+          "role": null
+        },
+        {
+          "kind": "positive",
+          "expect": "flag",
+          "text": "對不起，此欄位不能空白。",
+          "role": null
+        },
+        {
+          "kind": "positive",
+          "expect": "flag",
+          "text": "不好意思，請選擇付款方式。",
+          "role": null
+        },
+        {
+          "kind": "positive",
+          "expect": "flag",
+          "text": "抱歉！密碼錯誤。",
+          "role": "error_message"
+        },
+        {
+          "kind": "positive",
+          "expect": "flag",
+          "text": "非常抱歉，格式不正確。",
+          "role": null
+        },
+        {
+          "kind": "negative",
+          "expect": "pass",
+          "text": "請輸入有效的電話號碼。",
+          "role": null
+        },
+        {
+          "kind": "negative",
+          "expect": "pass",
+          "text": "您輸入的密碼不正確。",
+          "role": null
+        },
+        {
+          "kind": "negative",
+          "expect": "pass",
+          "text": "很抱歉，系統暫時無法處理您的要求，請稍後再試。",
+          "role": "error_message"
+        },
+        {
+          "kind": "negative",
+          "expect": "pass",
+          "text": "抱歉，服務暫時中斷，我們正在修復。",
+          "role": null
+        },
+        {
+          "kind": "negative",
+          "expect": "pass",
+          "text": "此欄位不能空白。",
+          "role": null
+        },
+        {
+          "kind": "boundary",
+          "expect": "pass",
+          "text": "很抱歉，因為我們的系統錯誤，您的訂單被重複扣款。我們已經退款，請選擇是否保留訂單。",
+          "role": "error_message",
+          "note": "系統造成的損失，道歉是合理的；道歉後面不是輸入錯誤句型。"
+        },
+        {
+          "kind": "boundary",
+          "expect": "pass",
+          "text": "抱歉，您選擇的時段已額滿，請改選其他時段。",
+          "role": null,
+          "note": "壞消息，不是輸入錯誤；「您選擇的」不在清單內。"
+        },
+        {
+          "kind": "boundary",
+          "expect": "pass",
+          "text": "使用者回報「抱歉，請輸入密碼」這句話不清楚。",
+          "role": null,
+          "note": "引號內是引述，不檢查。"
+        },
+        {
+          "kind": "boundary",
+          "expect": "pass",
+          "text": "對不起，請選擇我",
+          "role": "user_content",
+          "note": "使用者內容永不檢查。"
+        }
+      ],
+      "sources": [
+        {
+          "id": "govuk-service-manual-ui-writing",
+          "locator": "#tone"
+        },
+        {
+          "id": "ant-design-copywriting-zh-cn",
+          "locator": "docs/spec/copywriting.zh-CN.md:136-138"
+        }
+      ],
+      "fix_class": "suggest",
+      "since": "0.2.0"
     }
   ]
 }

@@ -24,6 +24,16 @@ class ExitCodes(CliCase):
         self.assertEqual(report['findings'], [])
         self.assertEqual(report['input']['strings']['T1'], 2)
 
+    def test_tone_findings_do_not_fail_by_default(self):
+        self.write(LOCALE, '{"a": "極致體驗，一鍵搞定", "b": "抱歉，請輸入密碼。"}')
+        res, report = self.check_json('.')
+        self.assertEqual(res.code, 0)
+        self.assertEqual(sorted({(f['ruleId'], f['severity']) for f in report['findings']}),
+                         [('FUX-EMO-002', 'info'), ('FUX-MKT-001', 'info'),
+                          ('FUX-MKT-002', 'info')])
+        self.assertEqual(self.check_json('.', '--fail-on', 'warning')[0].code, 0)
+        self.assertEqual(self.check_json('.', '--fail-on', 'info')[0].code, 1)
+
     def test_error_blocks_and_fail_on(self):
         self.write(LOCALE, '{"a": "设定"}')
         self.assertEqual(self.check_json('.')[0].code, 1)
@@ -99,7 +109,7 @@ class ExitCodes(CliCase):
             rule(d, 'FUX-CHAR-001')['severity'] = 'fatal'
 
         def unknown_detection(d):
-            rule(d, 'FUX-LEX-001')['detection']['type'] = 'pattern'
+            rule(d, 'FUX-LEX-001')['detection']['type'] = 'residue'
 
         def duplicate_id(d):
             rule(d, 'FUX-LEX-001')['id'] = 'FUX-CHAR-001'
@@ -110,7 +120,14 @@ class ExitCodes(CliCase):
         def bad_params(d):
             rule(d, 'FUX-PROF-004')['detection']['params']['target'] = 'colon_anywhere'
 
-        for change in (bad_severity, unknown_detection, duplicate_id, rising_group, bad_params):
+        def bad_pattern_params(d):
+            rule(d, 'FUX-MKT-001')['detection']['params']['regex'] = '.*'
+
+        def skip_chars_without_follow(d):
+            del rule(d, 'FUX-EMO-002')['detection']['params']['followed_by']
+
+        for change in (bad_severity, unknown_detection, duplicate_id, rising_group, bad_params,
+                       bad_pattern_params, skip_chars_without_follow):
             with self.subTest(change=change.__name__):
                 path = self.edit_rules(change)
                 report = self.assertRunError('.', '--rules', path)
@@ -216,7 +233,7 @@ class Report(CliCase):
     def test_self_test_command(self):
         res = self.cli('self-test')
         self.assertEqual(res.code, 0, res.text)
-        self.assertIn('104 個範例：104 個符合、0 個不符', res.text)
+        self.assertIn('168 個範例：168 個符合、0 個不符', res.text)
 
 
 class Positions(CliCase):

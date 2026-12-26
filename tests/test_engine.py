@@ -31,7 +31,7 @@ class Examples(unittest.TestCase):
                     self.assertEqual(bool(got), ex['expect'] == 'flag')
                     if 'severity' in ex:
                         self.assertEqual({r.severity for r in got}, {ex['severity']})
-        self.assertEqual(total, 104)
+        self.assertEqual(total, 168)
 
     def test_at_least_five_positive_and_negative_per_rule(self):
         for rule in RULES.rules:
@@ -87,6 +87,45 @@ class Behaviour(unittest.TestCase):
     def test_lexical_protect_and_overlap(self):
         self.assertEqual(run('皇后來訪'), [])
         self.assertEqual(run('之后來'), [('FUX-LEX-001', 'warning')])
+
+
+class ToneRules(unittest.TestCase):
+    """Tone rules (tone-rules.md): info only, quotes and disclaimers skipped."""
+
+    def spans(self, text, role=None, source=None):
+        return [(r.rule.id, text[r.start:r.end]) for r in check_text(
+            RULES, FORMAL, text, role, source)]
+
+    def test_tone_rules_are_info_and_never_error(self):
+        for rule in RULES.rules:
+            if rule.raw['category'] in ('marketing', 'emotion'):
+                self.assertEqual(rule.severity, 'info', rule.id)
+        for tier in (None, 'T3'):
+            self.assertEqual({r.severity for r in check_text(
+                RULES, FORMAL, '極致體驗，絕對安全。抱歉，請輸入密碼。', tier=tier)}, {'info'})
+
+    def test_spans_cover_phrase_and_following_pattern(self):
+        self.assertEqual(self.spans('很抱歉，您輸入的密碼不正確。'),
+                         [('FUX-EMO-002', '抱歉，您輸入的')])
+        self.assertEqual(self.spans('極致的體驗，一鍵搞定'),
+                         [('FUX-MKT-001', '極致'), ('FUX-MKT-002', '一鍵搞定')])
+
+    def test_quotes_and_titles_are_skipped_but_unclosed_quotes_are_not(self):
+        self.assertEqual(self.spans('『極致』與〈完美〉與“震撼”'), [])
+        self.assertEqual(self.spans('「極致體驗'), [('FUX-MKT-001', '極致')])
+
+    def test_disclaimer_guard_is_per_clause(self):
+        self.assertEqual(self.spans('本公司不保證零風險。'), [])
+        self.assertEqual(self.spans('本公司不保證任何結果；投資零風險。'),
+                         [('FUX-MKT-002', '零風險')])
+
+    def test_apology_group_keeps_the_role_rule(self):
+        text = '抱歉，此欄位為必填。'
+        self.assertEqual([i for i, _ in self.spans(text, 'inline_validation', 'declared')],
+                         ['FUX-EMO-001'])
+        self.assertEqual([i for i, _ in self.spans(text)], ['FUX-EMO-002'])
+        self.assertEqual(self.spans('很抱歉，系統發生錯誤，請稍後再試。', 'error_message',
+                                    'declared'), [])
 
 
 class Positions(unittest.TestCase):

@@ -3,7 +3,7 @@
 """Load and check rule data, charsets and profiles.
 
 Everything a finding says (rule ID, severity, layer, message, fix class) comes from the data
-files; this module only knows how to run three detection types (charset, term, profile). A rule
+files; this module only knows how to run four detection types (charset, term, pattern, profile). A rule
 it cannot run is a load error, never a silent skip (AC-04).
 """
 
@@ -21,6 +21,10 @@ SWITCHES = ['address', 'please', 'colon', 'exclamation', 'zhi', 'confirm_title_q
 NON_PRODUCT_ROLES = frozenset({'user_content', 'code'})
 COLONS = {'halfwidth_colon': (':', '：'), 'fullwidth_colon': ('：', ':')}
 SENTENCE_ENDS = frozenset('。？?')
+# Quotation and title marks whose content the pattern detector can skip (tone-rules.md 3.2).
+QUOTE_PAIRS = {'「': '」', '『': '』', '“': '”', '《': '》', '〈': '〉'}
+# Sentence breaks for skip_sentence_with: wider than SENTENCE_ENDS on purpose.
+CLAUSE_ENDS = frozenset('。？?！!；;\n\r')
 
 
 class LoadError(Exception):
@@ -181,6 +185,107 @@ def _spans(text, words):
     return spans
 
 
+def _str_list(value):
+    return isinstance(value, list) and all(isinstance(v, str) and v for v in value)
+
+
+def _quoted_spans(text):
+    """Spans strictly inside a quotation or title mark pair, outermost pairs only."""
+    spans = []
+    i = 0
+    while i < len(text):
+        close = QUOTE_PAIRS.get(text[i])
+        if close is not None:
+            end = text.find(close, i + 1)
+            if end > i:
+                spans.append((i + 1, end))
+                i = end
+        i += 1
+    return spans
+
+
+def _clause_of(text, pos):
+    start = pos
+    while start > 0 and text[start - 1] not in CLAUSE_ENDS:
+        start -= 1
+    end = pos
+    while end < len(text) and text[end] not in CLAUSE_ENDS:
+        end += 1
+    return text[start:end]
+
+
+class PatternDetector:
+    """Literal phrases, no regular expressions (tone-rules.md section 3.2).
+
+    phrases: flag each occurrence (longest first, no overlaps).
+    followed_by, skip_chars: only flag a phrase when, after any characters from skip_chars, the
+    text continues with one of followed_by; the hit then covers both.
+    protect: no hit that overlaps one of these longer phrases.
+    skip_quoted: no hit inside 「」『』“”《》〈〉.
+    skip_sentence_with: no hit in a clause (split at 。？！；? ! ; and line breaks) that contains
+    one of these phrases, for negations and disclaimers.
+    """
+
+    PARAMS = {'phrases', 'followed_by', 'skip_chars', 'protect', 'skip_quoted',
+              'skip_sentence_with'}
+
+    def __init__(self, rule_id, params):
+        unknown = set(params) - self.PARAMS
+        if unknown:
+            raise LoadError('%s 的 detection.params 有不認得的欄位：%s' % (rule_id, sorted(unknown)))
+        phrases = params.get('phrases')
+        if not (_str_list(phrases) and phrases):
+            raise LoadError('%s 的 detection.params.phrases 要是非空的字串清單' % rule_id)
+        follow = params.get('followed_by')
+        if follow is not None and not (_str_list(follow) and follow):
+            raise LoadError('%s 的 detection.params.followed_by 要是非空的字串清單' % rule_id)
+        skip_chars = params.get('skip_chars', '')
+        if not isinstance(skip_chars, str) or (skip_chars and follow is None):
+            raise LoadError('%s 的 skip_chars 要是字串，而且只能和 followed_by 一起用' % rule_id)
+        for name in ('protect', 'skip_sentence_with'):
+            if not _str_list(params.get(name, [])):
+                raise LoadError('%s 的 detection.params.%s 要是字串清單' % (rule_id, name))
+        if not isinstance(params.get('skip_quoted', False), bool):
+            raise LoadError('%s 的 detection.params.skip_quoted 要是 true 或 false' % rule_id)
+        self.phrases = sorted(set(phrases), key=lambda p: (-len(p), p))
+        self.follow = sorted(set(follow), key=lambda p: (-len(p), p)) if follow else None
+        self.skip_chars = frozenset(skip_chars)
+        self.protect = params.get('protect', [])
+        self.skip_quoted = params.get('skip_quoted', False)
+        self.sentence_guards = params.get('skip_sentence_with', [])
+
+    def _end(self, text, end):
+        if self.follow is None:
+            return end
+        while end < len(text) and text[end] in self.skip_chars:
+            end += 1
+        for word in self.follow:
+            if text.startswith(word, end):
+                return end + len(word)
+        return None
+
+    def hits(self, text, _value):
+        guarded = _spans(text, self.protect)
+        if self.skip_quoted:
+            guarded += _quoted_spans(text)
+        out = []
+        i = 0
+        while i < len(text):
+            for phrase in self.phrases:
+                if text.startswith(phrase, i):
+                    end = self._end(text, i + len(phrase))
+                    if end is None:
+                        continue
+                    clause = _clause_of(text, i)
+                    if not any(s < i + len(phrase) and i < e for s, e in guarded) and \
+                            not any(g in clause for g in self.sentence_guards):
+                        out.append(Hit(i, end, None, 'suggest', True))
+                        i = end - 1
+                    break
+            i += 1
+        return out
+
+
 class AddressDetector:
     def __init__(self, rule_id, params, values):
         compounds = params.get('exclude_compounds', [])
@@ -305,6 +410,8 @@ class Rule:
             self.detector = CharsetDetector(self.id, params, root)
         elif kind == 'term':
             self.detector = TermDetector(self.id, params)
+        elif kind == 'pattern':
+            self.detector = PatternDetector(self.id, params)
         elif kind == 'profile':
             binding = raw['profile']
             self.switch = binding['switch']
