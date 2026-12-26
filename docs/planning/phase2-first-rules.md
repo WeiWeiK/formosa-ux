@@ -63,7 +63,7 @@
 | 標點寬度（問號、驚嘆號、逗號等）、刪節號形式 | 不在 8 個開關內，要不要加開關未定 | schemas-v0.md 第 13 節第 4 項 |
 | 全形英數、零寬字元、雙向控制字元 | ADR 0010 提到共同核心有「異常碼位等」，但沒有定範圍與嚴重度；S1 的全形英數是 warning | 需要擁有者確認範圍 |
 | 同一專案內混用你／您（S1 CONS-001） | 跨字串一致性要引擎支援，ADR 0010 列為後續 | Phase 3 |
-| 中國大陸用語詞表（G5 的 195 詞） | 詞表不進 repo；v2 要先在 P5 上重量（ADR 0005 第 9 點） | 用語資料工作 |
+| 中國大陸用語詞表（G5 的 195 詞） | 詞表不進 repo；v2 要先在 P5 上重量（ADR 0005 第 9 點） | 用語資料工作。2026-12-26 補記：另寫了一份自編的小詞表（49 詞，info），與 G5 詞表無關，見 [china-terms.md](china-terms.md) |
 | A 類詞（R2） | 不能當 error；當 warning 也要先做詞義規則或詞界保護 | ADR 0005 第 5 點 |
 
 ## 4. 角色詞彙
@@ -74,8 +74,9 @@ S1 原型有 24 個標準角色，其中 18 個是產品介面角色（ADR 0006�
 |---|---|---|
 | `button`、`page_title`、`navigation`、`form_label_help`、`inline_validation`、`error_message`、`success_toast`、`empty_state`、`destructive_confirm`、`permission_denied` | 產品介面角色（10/18） | [E1](../research/experiments/e1-ui-role-rules.md) 第 3.1 節；S1 接受 held-out 的角色原樣傳入（第 3.4 節 R1） |
 | `user_content`、`code` | 非產品角色，永不檢查（2/6） | E1 第 3.3 節 |
+| `marketing_copy`、`legal_text` | 非產品角色，語氣規則不執行，其他規則照常（2/6；2026-12-26 補上） | 擁有者決定（[tone-rules.md](tone-rules.md) 第 7 節第 2 題）；名稱是本專案取的，見 [china-terms.md](china-terms.md) 第 3.5 節 |
 
-- 待補：另外 8 個產品角色與 4 個非產品角色，repo 中沒有名稱，之後補上。
+- 待補：另外 8 個產品角色與 4 個非產品角色，repo 中沒有名稱，之後補上。2026-12-26 補記：非產品角色補上 2 個，還有 2 個待補。
 - 這 10 個名稱是 S1 的正式名稱還是別名，repo 中查不到（S1 有 243 個別名）。
 - 本文件只用其中 4 個：`error_message`、`inline_validation`、`form_label_help`、`button`（最後一個只出現在邊界範例）。
 

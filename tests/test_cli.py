@@ -34,6 +34,15 @@ class ExitCodes(CliCase):
         self.assertEqual(self.check_json('.', '--fail-on', 'warning')[0].code, 0)
         self.assertEqual(self.check_json('.', '--fail-on', 'info')[0].code, 1)
 
+    def test_china_terms_do_not_fail_by_default(self):
+        self.write(LOCALE, '{"a": "請重新啟動服務器", "b": "轉到電視頻道"}')
+        res, report = self.check_json('.')
+        self.assertEqual(res.code, 0)
+        self.assertEqual([(f['key'], f['ruleId'], f['severity']) for f in report['findings']],
+                         [('a', 'FUX-LEX-002', 'info')])
+        self.assertEqual(self.check_json('.', '--fail-on', 'warning')[0].code, 0)
+        self.assertEqual(self.check_json('.', '--fail-on', 'info')[0].code, 1)
+
     def test_error_blocks_and_fail_on(self):
         self.write(LOCALE, '{"a": "设定"}')
         self.assertEqual(self.check_json('.')[0].code, 1)
@@ -126,8 +135,11 @@ class ExitCodes(CliCase):
         def skip_chars_without_follow(d):
             del rule(d, 'FUX-EMO-002')['detection']['params']['followed_by']
 
+        def bad_skip_quoted(d):
+            rule(d, 'FUX-LEX-002')['detection']['params']['skip_quoted'] = 'yes'
+
         for change in (bad_severity, unknown_detection, duplicate_id, rising_group, bad_params,
-                       bad_pattern_params, skip_chars_without_follow):
+                       bad_pattern_params, skip_chars_without_follow, bad_skip_quoted):
             with self.subTest(change=change.__name__):
                 path = self.edit_rules(change)
                 report = self.assertRunError('.', '--rules', path)
@@ -233,7 +245,7 @@ class Report(CliCase):
     def test_self_test_command(self):
         res = self.cli('self-test')
         self.assertEqual(res.code, 0, res.text)
-        self.assertIn('168 個範例：168 個符合、0 個不符', res.text)
+        self.assertIn('200 個範例：200 個符合、0 個不符', res.text)
 
 
 class Positions(CliCase):

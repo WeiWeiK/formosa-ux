@@ -31,7 +31,7 @@ class Examples(unittest.TestCase):
                     self.assertEqual(bool(got), ex['expect'] == 'flag')
                     if 'severity' in ex:
                         self.assertEqual({r.severity for r in got}, {ex['severity']})
-        self.assertEqual(total, 168)
+        self.assertEqual(total, 200)
 
     def test_at_least_five_positive_and_negative_per_rule(self):
         for rule in RULES.rules:
@@ -126,6 +126,39 @@ class ToneRules(unittest.TestCase):
         self.assertEqual([i for i, _ in self.spans(text)], ['FUX-EMO-002'])
         self.assertEqual(self.spans('很抱歉，系統發生錯誤，請稍後再試。', 'error_message',
                                     'declared'), [])
+
+
+class RegionalTerms(unittest.TestCase):
+    """China terms written in Traditional characters (china-terms.md): info, word guards, quotes."""
+
+    def found(self, text, role=None, source=None, tier=None):
+        return [(r.rule.id, text[r.start:r.end], r.suggestion, r.severity) for r in check_text(
+            RULES, FORMAL, text, role, source, tier) if r.rule.id == 'FUX-LEX-002']
+
+    def test_info_with_suggestion_longest_term_first(self):
+        self.assertEqual(self.found('開始視頻通話'),
+                         [('FUX-LEX-002', '視頻通話', '視訊通話', 'info')])
+        self.assertEqual(self.found('切換全屏幕'), [('FUX-LEX-002', '全屏幕', '全螢幕', 'info')])
+        self.assertEqual(self.found('重新啟動服務器', tier='T3'),
+                         [('FUX-LEX-002', '服務器', '伺服器', 'info')])
+        rule = RULES.by_id['FUX-LEX-002']
+        self.assertEqual((rule.layer, rule.severity, rule.fix_class), ('lexical', 'info', 'suggest'))
+
+    def test_word_guards_and_quotes(self):
+        for text in ('電視頻道', '全屏東縣', '文字符合', '黑客松', '頻帶寬度', '「視頻」', '《軟件》'):
+            with self.subTest(text=text):
+                self.assertEqual(self.found(text), [])
+        self.assertEqual([h[1] for h in self.found('「視頻')], ['視頻'])
+        self.assertEqual([h[1] for h in self.found('電視上看視頻')], ['視頻'])
+
+    def test_marketing_and_legal_roles_skip_tone_rules_only(self):
+        text = '業界領先，一鍵搞定的軟件'
+        self.assertEqual(sorted({i for i, _ in run(text)}),
+                         ['FUX-LEX-002', 'FUX-MKT-001', 'FUX-MKT-002'])
+        for role in ('marketing_copy', 'legal_text'):
+            with self.subTest(role=role):
+                self.assertEqual(run(text, role, 'declared'), [('FUX-LEX-002', 'info')])
+                self.assertEqual(run('抱歉，請輸入密碼。', role, 'declared'), [])
 
 
 class Positions(unittest.TestCase):
