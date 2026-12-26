@@ -60,3 +60,11 @@ SPDX-License-Identifier = "Unicode-3.0"
 path = ["tools/**"]
 SPDX-FileCopyrightText = "2026 LambertWayne Tech Ltd."
 SPDX-License-Identifier = "MIT"
+
+# 預覽版引擎、測試、CI 與打包設定：MIT（程式碼，ADR 0012）。Python 檔與 YAML 也有檔頭的
+# SPDX 標籤；這一條補上 .gitignore 這類沒有檔頭的檔案。測試的輸入字串寫在測試程式裡，
+# 執行時才寫到暫存目錄，不另存語料檔。
+[[annotations]]
+path = ["src/**", "tests/**", ".github/**", "pyproject.toml", ".gitignore"]
+SPDX-FileCopyrightText = "2026 LambertWayne Tech Ltd."
+SPDX-License-Identifier = "MIT"

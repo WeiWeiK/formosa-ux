@@ -1,0 +1,57 @@
+# SPDX-FileCopyrightText: 2026 LambertWayne Tech Ltd.
+# SPDX-License-Identifier: MIT
+#
+# Minimal CI for the preview checker: unit tests, the rule-data self-test, schema validation,
+# the same tests in a container without network (AC-02), and reuse lint (AC-17).
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python: ["3.11", "3.12", "3.13"]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0  # v7.1.0
+        with:
+          python-version: ${{ matrix.python }}
+      - name: Unit tests
+        run: python -m unittest discover -s tests -t tests -v
+      - name: Rule examples through the engine
+        run: PYTHONPATH=src python -m formosa_ux self-test
+      - name: Schema validation
+        run: |
+          python3 -I tools/validate_schemas.py
+          python3 -I tools/validate_schemas.py --self-test
+
+  offline:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Unit tests in a container with --network none
+        run: |
+          docker pull python:3.12-slim
+          docker run --rm --network none -v "$PWD":/repo:ro -w /repo \
+            -e PYTHONDONTWRITEBYTECODE=1 python:3.12-slim \
+            python -m unittest discover -s tests -t tests
+
+  reuse:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: fsfe/reuse-action@676e2d560c9a403aa252096d99fcab3e1132b0f5  # v6.0.0

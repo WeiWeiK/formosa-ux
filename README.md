@@ -1,9 +1,51 @@
 # formosa-ux
 專為台灣打造的開源產品語言引擎，提供繁體中文介面規範、術語管理、在地化與文案品質檢查。不限模型、框架與程式碼庫。
 
-> 狀態：Phase 1 設計與試行已完成，尚無可安裝的產品文字檢查器。
+> 狀態：Phase 2 進行中。有一個可以從 git 安裝的檢查器預覽版，只有 8 條規則，還不是 MVP，也沒有發布到任何套件庫。
 
-目前可用 [Schema v0](docs/planning/schemas-v0.md) 和驗證工具檢查資料格式。
+## 怎麼用（預覽版）
+
+需要 Python 3.11 以上。不用 clone，也不用發布套件，在專案根目錄執行：
+
+```sh
+uvx --from git+https://github.com/WeiWeiK/formosa-ux formosa-ux check .
+# 或
+pipx run --spec git+https://github.com/WeiWeiK/formosa-ux formosa-ux check .
+```
+
+在 CI 中建議用 `@<commit>` 固定版本，例如 `git+https://github.com/WeiWeiK/formosa-ux@<commit>`。
+
+- 讀的檔案：路徑中有 `zh-TW`、`zh_TW`、`zh-Hant` 的 JSON 語系檔；JSONL（每行一個物件：`text`，可加 `id`、`role`、`role_source`、`locale`）；`.ts` `.tsx` `.js` `.jsx` `.mjs` `.vue` `.astro` `.html` 裡的字串與文字節點。註解不讀。測試、fixture、`node_modules`、`dist` 等路徑預設略過。
+- 不讀的格式：YAML、PO、Android XML、PHP、`.xcstrings`／`.strings` 等。目錄中有這類 zh-TW 語系檔時，檢查以錯誤結束，不算通過；不需要檢查時，在設定檔的 `exclude` 排除。
+- 結束碼：0 沒有達到 `--fail-on`（預設 error）的發現；1 有；2 設定、輸入或規則資料錯誤。
+- `--format json` 輸出符合 [report.schema.json](schemas/report.schema.json) 的報告；`--output FILE` 另存一份。`--profile` 換 profile，`--fail-on warning` 讓 warning 也擋。
+- 專案設定放在根目錄的 `.formosa-ux.json`：排除路徑、換 profile、停用規則、忽略特定 key 或行。原始碼中可用 `// formosa-ux-ignore-line FUX-PROF-004 -- 理由` 忽略一行，一定要寫規則 ID。格式見 [engine-preview.md](docs/planning/engine-preview.md) 第 3.3 節。
+- 預設 profile 是 `formal`：稱謂用「您」、指示句前加「請」、UI 冒號用全形。專案用「你」時，寫一個延伸 `formal` 的專案 profile。
+
+預覽版只有 8 條規則：
+
+- error：只有字元層，也就是簡體專用字、GB2312 有而 Big5 沒有的字、相容表意字與部首碼位。
+- warning／info：「么」「后」「于」寫出的 12 個詞、稱謂、「請」、冒號寬度。「請」與標籤冒號只在角色已宣告時（目前只有 JSONL）檢查。
+- 原始碼中的字串（T3）只回報，最高 warning，不會擋 CI。
+- 抓不到的：語氣、公文腔、行銷用語、非臺灣用詞（字元層以外）、冒號以外的標點寬度、中英空格、缺少資訊。沒有發現不代表沒有問題。
+- 不做自動修正。
+
+### 可以貼進別的專案 AGENTS.md 的片段
+
+```markdown
+## zh-TW 介面文字檢查（Formosa UX 預覽版）
+- 改了使用者看得到的 zh-TW 文字（語系檔 JSON、.ts .tsx .js .jsx .mjs .vue .astro .html 中的字串）後，在 repo 根目錄執行：
+  `uvx --from git+https://github.com/WeiWeiK/formosa-ux@<commit> formosa-ux check .`
+- 結束碼 0：沒有 error；1：有 error，要修；2：設定或輸入錯誤，不算通過。
+- 要給程式讀時加 `--format json`。
+- error 只來自字元層（簡體字、Big5 以外的字、相容字與部首），改成對應的臺灣用字。
+- warning／info 是建議：依情境判斷，不確定就保留原文並說明。原始碼字面值只回報，不自動修改。
+- 不得為了消除發現而刪除、隱藏或改寫使用者看得到的文字的意思；不得修改 Formosa 的規則資料。
+- 要忽略時，寫 `formosa-ux-ignore-line <規則 ID> -- 理由`，或在 .formosa-ux.json 的 ignore 寫明理由。
+- 這是預覽版，只有 8 條規則，抓不到語氣、用詞與缺少資訊；沒有發現不代表沒有問題。
+```
+
+規格與資料格式見 [Schema v0](docs/planning/schemas-v0.md)；預覽版的設計與限制見 [engine-preview.md](docs/planning/engine-preview.md)。
 
 ## 這個專案要做什麼
 
@@ -51,6 +93,7 @@ Formosa UX 的方向是一個離線、確定性、授權開放的品質層，檢
 | [docs/research/assumptions.md](docs/research/assumptions.md) | 尚未確認的假設 |
 | [docs/research/experiments/README.md](docs/research/experiments/README.md) | 實驗紀錄（E1、E2、G5、G12、G16） |
 | [docs/adr/README.md](docs/adr/README.md) | 架構決策紀錄（ADR，12 份都已 Accepted） |
+| [docs/planning/engine-preview.md](docs/planning/engine-preview.md) | 檢查器預覽版的設計、驗證與限制 |
 | [docs/planning/mvp.md](docs/planning/mvp.md) | MVP 範圍與驗收條件 |
 | [docs/planning/roadmap.md](docs/planning/roadmap.md) | 分階段計畫 |
 | [docs/planning/decisions-needed.md](docs/planning/decisions-needed.md) | 擁有者的決定與待決事項 |
@@ -75,7 +118,16 @@ Formosa UX 的方向是一個離線、確定性、授權開放的品質層，檢
 
 ## English summary
 
-**Status:** Phase 1 design and trials are complete. The repository includes schemas and a validator for developers. There is no installable UI copy checker yet.
+**Status:** Phase 2 is in progress. A preview checker with 8 rules can be installed from git. It is not the MVP and is not published to any package index.
+
+**How to use the preview** (Python 3.11 or later), from the root of your project:
+
+```sh
+uvx --from git+https://github.com/WeiWeiK/formosa-ux formosa-ux check .
+pipx run --spec git+https://github.com/WeiWeiK/formosa-ux formosa-ux check .
+```
+
+It reads JSON locale files whose path contains `zh-TW`, `zh_TW` or `zh-Hant`, JSONL input, and strings in `.ts` `.tsx` `.js` `.jsx` `.mjs` `.vue` `.astro` `.html` files (comments, tests, fixtures and `node_modules` are skipped). It does not read YAML, PO, Android XML or other formats; a zh-TW locale file in one of those formats makes the run fail instead of pass. Exit status 0 means no finding at `--fail-on` (default `error`), 1 means at least one, 2 means a settings, input or rule-data error. `--format json` prints a report that follows [report.schema.json](schemas/report.schema.json). Only character-level rules (simplified-only characters, characters outside Big5, compatibility ideographs and radicals) produce errors; 12 lexical variants, forms of address, 請 and colon width are warnings or info, and strings found in source code are report-only. Tone, wording, missing information and most punctuation are not checked, so no findings does not mean no problems. The AGENTS.md snippet above (in Traditional Chinese) tells an agent when to run it and how to read the result. Design notes and limits: [engine-preview.md](docs/planning/engine-preview.md).
 
 **What Formosa UX aims to be:** an offline, deterministic, openly licensed quality layer for user-visible Traditional Chinese (Taiwan, zh-TW) product UI text. It is planned as four parts: a versioned written specification with stable rule IDs and switchable style profiles; structured rule and term data; a checker that does not depend on any model; and an evaluation corpus. It is not a humanizer, a script converter, a translation tool, a prompt pack or a design system. It is not an official or industry standard, and it does not claim to be the first tool of its kind.
 
