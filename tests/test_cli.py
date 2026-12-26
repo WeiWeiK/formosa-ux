@@ -245,7 +245,7 @@ class Report(CliCase):
     def test_self_test_command(self):
         res = self.cli('self-test')
         self.assertEqual(res.code, 0, res.text)
-        self.assertIn('289 個範例：289 個符合、0 個不符', res.text)
+        self.assertIn('290 個範例：290 個符合、0 個不符', res.text)
 
 
 class Positions(CliCase):

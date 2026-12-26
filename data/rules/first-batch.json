@@ -1,6 +1,6 @@
 {
   "schema_version": "0.2.0",
-  "rule_data_version": "0.4.0",
+  "rule_data_version": "0.4.1",
   "first_check_only": [
     [
       "FUX-CHAR-001",
@@ -523,6 +523,7 @@
             "屏東",
             "屏蔽",
             "黑客松",
+            "公民黑客",
             "博客來",
             "簡短信",
             "沉默認",
@@ -689,6 +690,12 @@
           "expect": "pass",
           "text": "週末的黑客松開放報名。",
           "note": "「黑客松」是臺灣常用的 hackathon 譯名。"
+        },
+        {
+          "kind": "boundary",
+          "expect": "pass",
+          "text": "這個專案由一群公民黑客共同維護。",
+          "note": "「公民黑客」是臺灣公民科技社群的固定說法，與「黑客松」同類。2026-12-26 開源語料量測時加入（oss-fp-measurement.md 第 5 節）。"
         },
         {
           "kind": "boundary",
