@@ -1,7 +1,7 @@
 # formosa-ux
 專為台灣打造的開源產品語言引擎，提供繁體中文介面規範、術語管理、在地化與文案品質檢查。不限模型、框架與程式碼庫。
 
-> 狀態：Phase 2 進行中。有一個可以從 git 安裝的檢查器預覽版，只有 13 條規則，還不是 MVP，也沒有發布到任何套件庫。
+> 狀態：Phase 2 進行中。有一個可以從 git 安裝的檢查器預覽版，只有 14 條規則，還不是 MVP，也沒有發布到任何套件庫。
 
 ## 怎麼用（預覽版）
 
@@ -22,18 +22,18 @@ pipx run --spec git+https://github.com/WeiWeiK/formosa-ux formosa-ux check .
 - 專案設定放在根目錄的 `.formosa-ux.json`：排除路徑、換 profile、停用規則、忽略特定 key 或行。原始碼中可用 `// formosa-ux-ignore-line FUX-PROF-004 -- 理由` 忽略一行，一定要寫規則 ID。格式見 [engine-preview.md](docs/planning/engine-preview.md) 第 3.3 節。
 - 預設 profile 是 `formal`：稱謂用「您」、指示句前加「請」、UI 冒號用全形。專案用「你」時，寫一個延伸 `formal` 的專案 profile。
 
-預覽版只有 13 條規則：
+預覽版只有 14 條規則：
 
 | 嚴重度 | 規則 |
 |---|---|
 | error | 字元層 3 條：簡體專用字（`FUX-CHAR-001`）、GB2312 有而 Big5 沒有的字（`FUX-CHAR-002`）、相容表意字與部首碼位（`FUX-CHAR-003`） |
 | warning | 「么」「后」「于」寫出的 12 個詞（`FUX-LEX-001`）、稱謂（`FUX-PROF-001`）、標籤冒號與中文後的冒號寬度（`FUX-PROF-003`、`004`） |
-| info | 用正體字寫出的 49 個中國大陸用語，例如「軟件」「視頻」「服務器」（`FUX-LEX-002`）；指示句前的「請」（`FUX-PROF-002`）；語氣 4 條：浮誇形容與最高級（`FUX-MKT-001`）、空泛或絕對化的承諾（`FUX-MKT-002`）、驗證與說明等訊息中的道歉（`FUX-EMO-001`）、道歉後要使用者修改輸入（`FUX-EMO-002`） |
+| info | 用正體字寫出的 49 個中國大陸用語，例如「軟件」「視頻」「服務器」（`FUX-LEX-002`）；指示句前的「請」（`FUX-PROF-002`）；語氣 5 條：浮誇形容與最高級（`FUX-MKT-001`）、空泛或絕對化的承諾（`FUX-MKT-002`）、空泛的商業術語，例如「賦能」「一站式解決方案」（`FUX-MKT-003`）、驗證與說明等訊息中的道歉（`FUX-EMO-001`）、道歉後要使用者修改輸入（`FUX-EMO-002`） |
 
 - 中國用語只收在臺灣介面文字中幾乎沒有別的意思的詞，每個詞附一個建議詞。「項目」「文件」「信息」「程序」「數據」「支持」「通過」「質量」「打印」這類在臺灣有正當用法的詞不報。跨在兩個詞之間的命中（例如「電視頻道」中的「視頻」）、引號與書名號內的文字不報；沒有引號的產品名稱會被標記，要放過時用 `ignore`。預設只提醒，不讓檢查失敗。說明見 [china-terms.md](docs/planning/china-terms.md)。
-- 語氣規則只比對固定詞句，預設只提醒，不讓檢查失敗；`--fail-on info` 時才會擋。引號與書名號內的文字、含「不保證」「不代表」等字眼的子句不檢查。說明見 [tone-rules.md](docs/planning/tone-rules.md)。
+- 語氣規則只比對固定詞句，預設只提醒，不讓檢查失敗；`--fail-on info` 時才會擋。單獨出現時常有正當用法的詞只收固定搭配：「輕鬆」「立即」「最佳」「保證」「無縫」「解決方案」單獨出現不報，「一站式」只報「一站式解決方案」「一站式平台」「一站式體驗」，所以「一站式服務窗口」不報，行銷頁上的「一站式服務」也不報。引號與書名號內的文字、含「不保證」「不代表」等字眼的子句不檢查。說明見 [tone-rules.md](docs/planning/tone-rules.md)。
 - 「請」、標籤冒號與 `FUX-EMO-001` 只在角色已宣告時（目前只有 JSONL）檢查。
-- 行銷頁本來就會大量命中行銷兩條。JSONL 可以宣告角色 `marketing_copy`（行銷文案）或 `legal_text`（法律文字），語氣規則就不執行，其他規則照常；語系檔與原始碼中的字串，在設定檔用 `exclude` 或 `disable_rules` 排除。
+- 行銷頁本來就會大量命中行銷三條。JSONL 可以宣告角色 `marketing_copy`（行銷文案）或 `legal_text`（法律文字），語氣規則就不執行，其他規則照常；語系檔與原始碼中的字串，在設定檔用 `exclude` 或 `disable_rules` 排除。
 - 原始碼中的字串（T3）只回報，最高 warning，不會擋 CI。
 - 抓不到的：詞表以外的中國用語、要看英文原文才能判斷的多義詞（例如「文件」是 file 還是 document）、詞表以外的行銷說法與道歉、需要上下文才能判斷的語氣（例如錯誤訊息該不該道歉）、公文腔、冗詞、冒號以外的標點寬度、中英空格、缺少資訊。中國用語與語氣規則都沒有在產品語料上量過誤報。沒有發現不代表沒有問題。
 - 不做自動修正。
@@ -50,7 +50,7 @@ pipx run --spec git+https://github.com/WeiWeiK/formosa-ux formosa-ux check .
 - warning／info 是建議：依情境判斷，不確定就保留原文並說明。中國用語、語氣類的 info（行銷用語、道歉）也一樣：引述、專有名詞、系統造成使用者損失時的道歉與法律聲明可以保留。原始碼字面值只回報，不自動修改。
 - 不得為了消除發現而刪除、隱藏或改寫使用者看得到的文字的意思；不得修改 Formosa 的規則資料。
 - 要忽略時，寫 `formosa-ux-ignore-line <規則 ID> -- 理由`，或在 .formosa-ux.json 的 ignore 寫明理由。
-- 這是預覽版，只有 13 條規則；中國用語只查 49 個詞，語氣只查少數固定詞句，缺少資訊抓不到。沒有發現不代表沒有問題。
+- 這是預覽版，只有 14 條規則；中國用語只查 49 個詞，語氣只查少數固定詞句，缺少資訊抓不到。沒有發現不代表沒有問題。
 ```
 
 規格與資料格式見 [Schema v0](docs/planning/schemas-v0.md)；預覽版的設計與限制見 [engine-preview.md](docs/planning/engine-preview.md)。
@@ -126,7 +126,7 @@ Formosa UX 的方向是一個離線、確定性、授權開放的品質層，檢
 
 ## English summary
 
-**Status:** Phase 2 is in progress. A preview checker with 13 rules can be installed from git. It is not the MVP and is not published to any package index.
+**Status:** Phase 2 is in progress. A preview checker with 14 rules can be installed from git. It is not the MVP and is not published to any package index.
 
 **How to use the preview** (Python 3.11 or later), from the root of your project:
 
@@ -135,7 +135,7 @@ uvx --from git+https://github.com/WeiWeiK/formosa-ux formosa-ux check .
 pipx run --spec git+https://github.com/WeiWeiK/formosa-ux formosa-ux check .
 ```
 
-It reads JSON locale files whose path contains `zh-TW`, `zh_TW` or `zh-Hant`, JSONL input, and strings in `.ts` `.tsx` `.js` `.jsx` `.mjs` `.vue` `.astro` `.html` files (comments, tests, fixtures and `node_modules` are skipped). It does not read YAML, PO, Android XML or other formats; a zh-TW locale file in one of those formats makes the run fail instead of pass. Exit status 0 means no finding at `--fail-on` (default `error`), 1 means at least one, 2 means a settings, input or rule-data error. `--format json` prints a report that follows [report.schema.json](schemas/report.schema.json). Only character-level rules (simplified-only characters, characters outside Big5, compatibility ideographs and radicals) produce errors; 12 lexical variants, forms of address, 請 and colon width are warnings or info, and strings found in source code are report-only. One lexical rule flags 49 Mainland China terms written in Traditional characters (such as 軟件, 視頻 and 服務器) and suggests the Taiwan term; ambiguous words such as 項目, 文件 or 信息 are left out, a Taiwan word-boundary list skips hits that straddle two words, and quoted text is skipped ([china-terms.md](docs/planning/china-terms.md)). Four tone rules match fixed phrases for marketing hype, empty promises and unneeded apologies. JSONL input can declare the roles `marketing_copy` or `legal_text` to turn the tone rules off for that string. The China-terms and tone rules are info only, so they never fail a run unless you pass `--fail-on info`. The tone rules skip text inside quotation marks and clauses with disclaimers such as 不保證 ([tone-rules.md](docs/planning/tone-rules.md)). Neither has been measured for false positives on product text. China terms outside the list, words whose meaning depends on the English source, tone that needs context, missing information and most punctuation are not checked, so no findings does not mean no problems. The AGENTS.md snippet above (in Traditional Chinese) tells an agent when to run it and how to read the result. Design notes and limits: [engine-preview.md](docs/planning/engine-preview.md).
+It reads JSON locale files whose path contains `zh-TW`, `zh_TW` or `zh-Hant`, JSONL input, and strings in `.ts` `.tsx` `.js` `.jsx` `.mjs` `.vue` `.astro` `.html` files (comments, tests, fixtures and `node_modules` are skipped). It does not read YAML, PO, Android XML or other formats; a zh-TW locale file in one of those formats makes the run fail instead of pass. Exit status 0 means no finding at `--fail-on` (default `error`), 1 means at least one, 2 means a settings, input or rule-data error. `--format json` prints a report that follows [report.schema.json](schemas/report.schema.json). Only character-level rules (simplified-only characters, characters outside Big5, compatibility ideographs and radicals) produce errors; 12 lexical variants, forms of address, 請 and colon width are warnings or info, and strings found in source code are report-only. One lexical rule flags 49 Mainland China terms written in Traditional characters (such as 軟件, 視頻 and 服務器) and suggests the Taiwan term; ambiguous words such as 項目, 文件 or 信息 are left out, a Taiwan word-boundary list skips hits that straddle two words, and quoted text is skipped ([china-terms.md](docs/planning/china-terms.md)). Five tone rules match fixed phrases for marketing hype, empty promises, empty business jargon (such as 賦能 and 一站式解決方案) and unneeded apologies. Words with common legitimate uses, such as 輕鬆, 立即, 最佳 or 一站式服務 (a government service counter), are only flagged in fixed combinations. JSONL input can declare the roles `marketing_copy` or `legal_text` to turn the tone rules off for that string. The China-terms and tone rules are info only, so they never fail a run unless you pass `--fail-on info`. The tone rules skip text inside quotation marks and clauses with disclaimers such as 不保證 ([tone-rules.md](docs/planning/tone-rules.md)). Neither has been measured for false positives on product text. China terms outside the list, words whose meaning depends on the English source, tone that needs context, missing information and most punctuation are not checked, so no findings does not mean no problems. The AGENTS.md snippet above (in Traditional Chinese) tells an agent when to run it and how to read the result. Design notes and limits: [engine-preview.md](docs/planning/engine-preview.md).
 
 **What Formosa UX aims to be:** an offline, deterministic, openly licensed quality layer for user-visible Traditional Chinese (Taiwan, zh-TW) product UI text. It is planned as four parts: a versioned written specification with stable rule IDs and switchable style profiles; structured rule and term data; a checker that does not depend on any model; and an evaluation corpus. It is not a humanizer, a script converter, a translation tool, a prompt pack or a design system. It is not an official or industry standard, and it does not claim to be the first tool of its kind.
 

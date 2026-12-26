@@ -10,7 +10,7 @@ Formosa UX 要做的是離線、確定性、開放授權的臺灣繁體中文（
 
 ## 目前狀態
 
-Phase 1 設計與試行已完成；Phase 2 進行中。已有 Schema 驗證工具，以及執行 13 條規則（首批 8 條、[語氣規則](docs/planning/tone-rules.md) 4 條、[中國用語](docs/planning/china-terms.md) 1 條）的[檢查器預覽版](docs/planning/engine-preview.md)（從 git 安裝，未發布，不是 MVP）。ADR 0001–0013 已 Accepted。
+Phase 1 設計與試行已完成；Phase 2 進行中。已有 Schema 驗證工具，以及執行 14 條規則（首批 8 條、[語氣規則](docs/planning/tone-rules.md) 5 條、[中國用語](docs/planning/china-terms.md) 1 條）的[檢查器預覽版](docs/planning/engine-preview.md)（從 git 安裝，未發布，不是 MVP）。ADR 0001–0013 已 Accepted。
 
 ## 先讀
 
