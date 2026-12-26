@@ -177,6 +177,6 @@ def to_text(report, excerpts, notes):
         lines.append('設定或輸入錯誤：%s' % err)
     code = report['exit']['code']
     verdict = {0: '沒有阻擋級發現', 1: '有阻擋級發現', 2: '設定、輸入或規則資料錯誤，這次檢查不算通過'}[code]
-    lines.append('結果：%s（--fail-on %s，結束碼 %d）。沒有發現不代表沒有問題：預覽版只檢查字元層、少數詞與 3 個 profile 開關。' % (
+    lines.append('結果：%s（--fail-on %s，結束碼 %d）。沒有發現不代表沒有問題：預覽版只檢查字元層、少數詞、3 個 profile 開關，以及少數行銷與道歉用語。' % (
         verdict, report['exit']['failOn'], code))
     return '\n'.join(lines) + '\n'
