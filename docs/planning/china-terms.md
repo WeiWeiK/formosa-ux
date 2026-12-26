@@ -192,7 +192,7 @@ G5 的誤報中，37% 是跨詞界湊出來的命中（[G5](../research/experime
 - `formosa-ux self-test`：200 個範例（首批 104、語氣規則 66、這條 30），200 個符合；各條規則單獨跑也是 0 個不符。語氣規則的 66 個是原本的 64 個加兩個角色名稱的邊界範例。
 - FUX-LEX-002 的 30 個範例：正例 9、反例 7、邊界 14。邊界中 11 個預期 pass（跨詞界 6、專有名詞 2、引號與書名號 2、使用者內容 1），3 個預期 flag（沒有成對的引號、保護只對較長的詞有效、「默認」的臺灣義）。
 - 單元測試 49 個，新增 4 個：最長詞先比對、建議詞正確、T3 也是 info；詞界保護與引號；宣告 `marketing_copy`、`legal_text` 時語氣規則不執行，詞彙層照常；只有中國用語的發現時，預設與 `--fail-on warning` 的結束碼是 0，`--fail-on info` 是 1。另在壞規則資料的測試加一種：`skip_quoted` 不是布林值時結束碼是 2。
-- `python3 -I tools/validate_schemas.py`（87 個檔案、0 個失敗）、`--self-test`、`--schema rules data/rules/first-batch.json` 通過；`reuse lint` 通過。
+- `python3 -I tools/validate_schemas.py`（87 個檔案、0 個失敗）、`--self-test`、`--schema rules data/rules/first-batch.json` 通過；`reuse lint` 在 CI 通過（本機沒有安裝）。
 - 在擁有者的兩個未公開專案上試跑過，結果只回報給擁有者，不寫進本 repo。
 
 ## 6. 已知限制
