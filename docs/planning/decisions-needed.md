@@ -366,6 +366,8 @@ Phase 1 的補充決定、提案與期限見第 13 節。
 - Phase 2 首批規則（2026-12-17）：正式 rule ID 在進入預設分支前指派，已指派的 ID 永不重用；先核准 10 個產品角色，其餘 8 個待補；formal 另外五個開關維持 pending。見 [phase2-first-rules.md](phase2-first-rules.md) 第 6 節。
 - 檢查器預覽版（2026-12-26，3 題都照建議，見 [engine-preview.md](engine-preview.md) 第 8 節）：(1) 建置後端 hatchling 只在安裝時使用，不算 ADR 0004 的「其他套件」，記在該文件，不另寫 ADR；(2) T3 的發現最高到 warning；(3) 目錄中遇到不支援格式的 zh-TW 語系檔時，整次檢查以結束碼 2 失敗，不需要時用 `exclude` 排除。
 - 下一步（2026-12-26）：擁有者選了語氣規則，第一批只做行銷腔與不必要的道歉，預設只提醒、不讓檢查失敗。見 [tone-rules.md](tone-rules.md)。
+- 語氣規則第一批（2026-12-26，同意合併，7 題都照建議，見 [tone-rules.md](tone-rules.md) 第 7 節）：(1) 四條維持 info；(2) 補「行銷文案」「法律文字」兩個非產品角色名稱，改動小，已在中國用語的變更中一起補上（`marketing_copy`、`legal_text`，[china-terms.md](china-terms.md) 第 3.5 節）；(3) 暫不寫 ADR；(4) FUX-EMO-001 的角色延伸照文件；(5) FUX-MKT-002 保留；(6) 規則資料檔名等分檔時處理；(7) `pattern` 參數格式照文件。
+- 下一步（2026-12-26）：擁有者選了中國用語，抓用正體字寫出的中國大陸用語。第一批要準，不求多；有歧義的詞不直接報；沒有量過的不讓檢查失敗。見 [china-terms.md](china-terms.md)。
 - 字元層字集（2026-12-17，5 題都照建議，見[字元層字集](charsets-unihan.md)第 6 節）：(1) R1 中唯一對應字不在 Big5 的 70 字先只給建議、不自動修正，等臺灣字形覆寫表；(2) 部首碼位先只標記、不替換，`EquivalentUnifiedIdeograph.txt` 之後再加進來源；(3) S2′ 定義外的 193 字等 P5 量測記錄命中數再決定；(4) NOTICE 先手寫，收錄 OGDL 資料時改由程式產生；(5) `data/charsets/` 整份維持 Unicode-3.0（比較過拆檔與改標 CC0／MIT）。
 
 ### 待擁有者確認
@@ -376,7 +378,7 @@ Phase 1 的補充決定、提案與期限見第 13 節。
 | Phase 1 | [編譯核心閘門](compiled-core-gate.md)的 G-1 到 G-17 是否採用？是否進行 G15 訪談或問卷？未取得直接回饋時，建議安裝阻力列為無法判定。 |
 | Phase 2 寫資料前 | O1 的樂詞網臺灣欄地位、error 證據門檻、事實表範圍與 ADR 0002 的試寫結果，見 [Schema v0](schemas-v0.md) 第 13、14.7 節。 |
 | Phase 3 前與實作時 | AC-08 是否容許未經佐證的系統行為宣稱只報 info？T3 是否最高到 warning？另見 Schema v0 的 `--changed`、推出值呈現、無操作時的輸出等問題。 |
-| 語氣規則第一批（2026-12-26） | 4 條的嚴重度（建議維持 info）；行銷文案與法律文字的非產品角色名稱；這批的政策要不要寫成 ADR；FUX-EMO-001 的角色延伸；FUX-MKT-002 沒有直接來源；規則資料檔名；`pattern` 參數格式。見 [tone-rules.md](tone-rules.md) 第 7 節。 |
+| 中國用語第一批（2026-12-26） | 嚴重度（建議 info）；49 個詞與不收的詞；樂詞網 OGDL 能不能當逐詞來源（建議先不用，先決定 O1 並寫顯名產生程式）；OpenCC 只當交叉核對；`marketing_copy`、`legal_text` 只停用語氣規則；`term` 的 `skip_quoted`。見 [china-terms.md](china-terms.md) 第 7 節。 |
 | 接受外部貢獻前 | 建議 DCO 1.1 加 CC0 原創聲明。請決定另寫 ADR 或補記在 ADR 0012，並確認開放時機與聯絡人。[治理清單](governance.md)第 5 節另列安全回報、版本號、名稱與相容政策的時點。 |
 
 D5、D7、D8、D9 與 O3 的線上測試 repo 仍依第 2 節處理。

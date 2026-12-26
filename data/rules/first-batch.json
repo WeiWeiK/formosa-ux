@@ -1,6 +1,6 @@
 {
   "schema_version": "0.2.0",
-  "rule_data_version": "0.2.0",
+  "rule_data_version": "0.3.0",
   "first_check_only": [
     [
       "FUX-CHAR-001",
@@ -447,6 +447,302 @@
       ],
       "fix_class": "suggest",
       "since": "0.1.0"
+    },
+    {
+      "id": "FUX-LEX-002",
+      "title": "以正體字寫出的中國大陸用語",
+      "description": "中國用語第一批。字串中出現用正體字寫出的中國大陸用語，例如「軟件」「視頻」「服務器」。這些字都在 Big5 內，字元層抓不到。只比對固定詞（detection.params.terms），每個詞附一個臺灣常用的建議詞；命中落在臺灣詞界保護清單（protect）的較長詞內時不報；引號與書名號內的文字不檢查（skip_quoted）。",
+      "rationale": "用正體字寫出的中國大陸用語是字元層抓不到的漏字（ADR 0005 第 2 點；G5 第 9 節）。詞表是本專案自編的，只收在臺灣介面文字中幾乎沒有別的意思的詞；「質量」「信息」「程序」「項目」「支持」「通過」「打印」「文件」「數據」這類在臺灣有正當用法的詞不收（china-terms.md 第 4 節）。選好詞之後才用 OpenCC 的 TWPhrases 交叉核對，沒有從它或其他第三方詞表複製。沒有在 P5 或產品語料上量過誤報，也沒有英文原文可以判斷詞義，所以是 info：只提醒、建議審閱，不讓檢查失敗。",
+      "message": "這是中國大陸常用的說法，臺灣的介面文字多半用建議的詞。引述、專有名詞與產品名稱、使用者輸入的內容，或寫給中國大陸讀者的文字，可以保留。沒有英文原文可對照，請人工確認。",
+      "layer": "lexical",
+      "category": "regional_term",
+      "severity": "info",
+      "roles": null,
+      "when_role_unknown": null,
+      "min_role_source": null,
+      "detection": {
+        "type": "term",
+        "params": {
+          "terms": {
+            "軟件": "軟體",
+            "硬件": "硬體",
+            "固件": "韌體",
+            "芯片": "晶片",
+            "鼠標": "滑鼠",
+            "光標": "游標",
+            "屏幕": "螢幕",
+            "全屏": "全螢幕",
+            "全屏幕": "全螢幕",
+            "截屏": "螢幕截圖",
+            "硬盤": "硬碟",
+            "移動硬盤": "外接硬碟",
+            "U盤": "隨身碟",
+            "網盤": "雲端硬碟",
+            "筆記本電腦": "筆記型電腦",
+            "攝像頭": "攝影機",
+            "服務器": "伺服器",
+            "緩存": "快取",
+            "數據庫": "資料庫",
+            "源代碼": "原始碼",
+            "字符串": "字串",
+            "字符": "字元",
+            "線程": "執行緒",
+            "端口": "連接埠",
+            "應用程序": "應用程式",
+            "驅動程序": "驅動程式",
+            "程序員": "程式設計師",
+            "默認": "預設",
+            "激活": "啟用",
+            "兼容": "相容",
+            "粘貼": "貼上",
+            "分辨率": "解析度",
+            "黑客": "駭客",
+            "互聯網": "網際網路",
+            "局域網": "區域網路",
+            "寬帶": "寬頻",
+            "帶寬": "頻寬",
+            "鏈接": "連結",
+            "視頻": "影片",
+            "視頻通話": "視訊通話",
+            "視頻會議": "視訊會議",
+            "博客": "部落格",
+            "短信": "簡訊",
+            "二維碼": "QR 碼",
+            "用戶名": "使用者名稱",
+            "賬號": "帳號",
+            "賬戶": "帳戶",
+            "賬單": "帳單",
+            "充值": "儲值"
+          },
+          "protect": [
+            "電視頻",
+            "視頻道",
+            "視頻率",
+            "視頻寬",
+            "視頻譜",
+            "屏東",
+            "屏蔽",
+            "黑客松",
+            "博客來",
+            "簡短信",
+            "沉默認",
+            "靜默認",
+            "緘默認",
+            "刺激活",
+            "感激活",
+            "兼容並蓄",
+            "延緩存",
+            "暫緩存",
+            "減緩存",
+            "服務器材",
+            "填充值",
+            "補充值",
+            "擴充值",
+            "字符合",
+            "字符號",
+            "線程式",
+            "線程序",
+            "帶寬度",
+            "資源代碼",
+            "來源代碼",
+            "用戶名稱",
+            "用戶名單"
+          ],
+          "skip_quoted": true
+        }
+      },
+      "needs_facts": [],
+      "exceptions": [
+        {
+          "description": "命中落在臺灣詞界保護清單的較長詞內時不報，例如「電視頻道」中的「視頻」、「全屏東」中的「全屏」、「黑客松」。保護清單只用自編詞，樂詞網臺灣欄的地位待擁有者決定（O1）。"
+        },
+        {
+          "description": "引號與書名號內的文字不檢查（「」『』“”《》〈〉），例如引述、搜尋關鍵字、作品與產品名稱。沒有成對的引號照常檢查。"
+        },
+        {
+          "description": "宣告為非產品角色（user_content、code）的字串永不檢查。"
+        },
+        {
+          "description": "臺灣也有的詞義分不出，例如「默認」的「默許」義，仍會標記；這是本條只到 info 的原因之一。"
+        }
+      ],
+      "examples": [
+        {
+          "kind": "positive",
+          "expect": "flag",
+          "text": "請先安裝最新版本的軟件。",
+          "severity": "info"
+        },
+        {
+          "kind": "positive",
+          "expect": "flag",
+          "text": "視頻上傳失敗，請稍後再試。"
+        },
+        {
+          "kind": "positive",
+          "expect": "flag",
+          "text": "請輸入用戶名與密碼。"
+        },
+        {
+          "kind": "positive",
+          "expect": "flag",
+          "text": "無法連線到服務器。"
+        },
+        {
+          "kind": "positive",
+          "expect": "flag",
+          "text": "清除緩存後重新整理頁面。"
+        },
+        {
+          "kind": "positive",
+          "expect": "flag",
+          "text": "掃描二維碼即可登入。"
+        },
+        {
+          "kind": "positive",
+          "expect": "flag",
+          "text": "此賬號已停用。"
+        },
+        {
+          "kind": "positive",
+          "expect": "flag",
+          "text": "請將檔案存到 U盤。"
+        },
+        {
+          "kind": "positive",
+          "expect": "flag",
+          "text": "已複製連結，請粘貼到瀏覽器的網址列。"
+        },
+        {
+          "kind": "negative",
+          "expect": "pass",
+          "text": "請先安裝最新版本的軟體。"
+        },
+        {
+          "kind": "negative",
+          "expect": "pass",
+          "text": "影片上傳失敗，請稍後再試。"
+        },
+        {
+          "kind": "negative",
+          "expect": "pass",
+          "text": "請輸入使用者名稱與密碼。"
+        },
+        {
+          "kind": "negative",
+          "expect": "pass",
+          "text": "無法連線到伺服器。"
+        },
+        {
+          "kind": "negative",
+          "expect": "pass",
+          "text": "清除快取後重新整理頁面。"
+        },
+        {
+          "kind": "negative",
+          "expect": "pass",
+          "text": "掃描 QR 碼即可登入。"
+        },
+        {
+          "kind": "negative",
+          "expect": "pass",
+          "text": "此帳號已停用。"
+        },
+        {
+          "kind": "boundary",
+          "expect": "pass",
+          "text": "轉到電視頻道 42。",
+          "note": "「視頻」橫跨「電視」與「頻道」，詞界保護使它不報。"
+        },
+        {
+          "kind": "boundary",
+          "expect": "pass",
+          "text": "全屏東縣的門市今天公休。",
+          "note": "「全屏」橫跨「全」與「屏東」。"
+        },
+        {
+          "kind": "boundary",
+          "expect": "pass",
+          "text": "請確認輸入的文字符合格式。",
+          "note": "「字符」橫跨「文字」與「符合」。"
+        },
+        {
+          "kind": "boundary",
+          "expect": "pass",
+          "text": "暫緩存取權限的變更。",
+          "note": "「緩存」橫跨「暫緩」與「存取」。"
+        },
+        {
+          "kind": "boundary",
+          "expect": "pass",
+          "text": "靜默認證失敗時，請改用密碼登入。",
+          "note": "「默認」橫跨「靜默」與「認證」。"
+        },
+        {
+          "kind": "boundary",
+          "expect": "pass",
+          "text": "請輸入資源代碼。",
+          "note": "「源代碼」橫跨「資源」與「代碼」。"
+        },
+        {
+          "kind": "boundary",
+          "expect": "pass",
+          "text": "週末的黑客松開放報名。",
+          "note": "「黑客松」是臺灣常用的 hackathon 譯名。"
+        },
+        {
+          "kind": "boundary",
+          "expect": "pass",
+          "text": "博客來的訂單已出貨。",
+          "note": "臺灣的專有名詞，詞界保護使它不報。"
+        },
+        {
+          "kind": "boundary",
+          "expect": "pass",
+          "text": "找不到「視頻剪輯」的相關結果。",
+          "note": "引號內是使用者輸入的關鍵字，不檢查。"
+        },
+        {
+          "kind": "boundary",
+          "expect": "pass",
+          "text": "《軟件工程導論》已加入書櫃。",
+          "note": "書名號內是作品名稱，不檢查。"
+        },
+        {
+          "kind": "boundary",
+          "expect": "pass",
+          "text": "這個視頻好好笑",
+          "role": "user_content",
+          "note": "使用者內容永不檢查。"
+        },
+        {
+          "kind": "boundary",
+          "expect": "flag",
+          "text": "「視頻上傳失敗",
+          "note": "沒有成對的引號，照常檢查。"
+        },
+        {
+          "kind": "boundary",
+          "expect": "flag",
+          "text": "請在電視上觀看視頻。",
+          "note": "保護只對較長的詞「電視頻」有效；這裡的「視頻」照常標記。"
+        },
+        {
+          "kind": "boundary",
+          "expect": "flag",
+          "text": "他默認了這項安排。",
+          "severity": "info",
+          "note": "「默認」在臺灣也有「默許」義，規則分不出，仍會標記；所以只到 info。"
+        }
+      ],
+      "sources": [
+        {
+          "id": "opencc",
+          "locator": "BYVoid/OpenCC@d2d21fd:data/dictionary/TWPhrases.txt，選詞後交叉核對（china-terms.md 第 2 節）"
+        }
+      ],
+      "fix_class": "suggest",
+      "since": "0.3.0"
     },
     {
       "id": "FUX-PROF-001",
@@ -1350,7 +1646,7 @@
           "description": "「不完美」「完美主義」等較長的詞不算。"
         },
         {
-          "description": "宣告為非產品角色（user_content、code）的字串永不檢查。行銷頁或法律文字還沒有角色名稱，要排除時用設定檔的 exclude、disable_rules 或 ignore。"
+          "description": "宣告為非產品角色（user_content、code）的字串永不檢查。宣告為行銷文案（marketing_copy）或法律文字（legal_text）時不執行。"
         }
       ],
       "examples": [
@@ -1464,6 +1760,13 @@
           "role": "button",
           "role_source": "key",
           "note": "角色由 key 推得也照常執行；這條規則不需要宣告角色。"
+        },
+        {
+          "kind": "boundary",
+          "expect": "pass",
+          "text": "業界領先的雲端備份服務，今天就開始使用。",
+          "role": "marketing_copy",
+          "note": "宣告為行銷文案，語氣規則不執行。"
         }
       ],
       "sources": [
@@ -1556,7 +1859,7 @@
           "description": "「保證」「安全」「簡單」單獨出現不檢查；只收固定的絕對化說法。"
         },
         {
-          "description": "宣告為非產品角色（user_content、code）的字串永不檢查。"
+          "description": "宣告為非產品角色（user_content、code）的字串永不檢查。宣告為行銷文案（marketing_copy）或法律文字（legal_text）時不執行。"
         }
       ],
       "examples": [
@@ -1661,6 +1964,13 @@
           "text": "這個 App 輕鬆上手",
           "role": "user_content",
           "note": "使用者內容永不檢查。"
+        },
+        {
+          "kind": "boundary",
+          "expect": "pass",
+          "text": "廣告中零風險等說法與本條款不符時，以本條款為準。",
+          "role": "legal_text",
+          "note": "宣告為法律文字，語氣規則不執行。"
         }
       ],
       "sources": [
@@ -1717,7 +2027,7 @@
           "description": "錯誤訊息（error_message）、權限訊息（permission_denied）與破壞性確認（destructive_confirm）不檢查：系統造成的嚴重問題可以道歉。"
         },
         {
-          "description": "角色未知，或角色不是宣告的（由 key 或啟發式推得）時不執行。"
+          "description": "角色未知，或角色不是宣告的（由 key 或啟發式推得）時不執行。宣告為行銷文案（marketing_copy）或法律文字（legal_text）時也不執行，因為不在 7 個角色內。"
         },
         {
           "description": "引號與書名號內的文字不檢查，例如歌名或使用者輸入。"
@@ -1911,7 +2221,7 @@
           "description": "引號與書名號內的文字不檢查。"
         },
         {
-          "description": "宣告為非產品角色（user_content、code）的字串永不檢查。"
+          "description": "宣告為非產品角色（user_content、code）的字串永不檢查。宣告為行銷文案（marketing_copy）或法律文字（legal_text）時不執行。"
         }
       ],
       "examples": [

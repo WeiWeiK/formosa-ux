@@ -21,7 +21,8 @@ SWITCHES = ['address', 'please', 'colon', 'exclamation', 'zhi', 'confirm_title_q
 NON_PRODUCT_ROLES = frozenset({'user_content', 'code'})
 COLONS = {'halfwidth_colon': (':', '：'), 'fullwidth_colon': ('：', ':')}
 SENTENCE_ENDS = frozenset('。？?')
-# Quotation and title marks whose content the pattern detector can skip (tone-rules.md 3.2).
+# Quotation and title marks whose content the term and pattern detectors can skip
+# (tone-rules.md 3.2, china-terms.md 3.2).
 QUOTE_PAIRS = {'「': '」', '『': '』', '“': '”', '《': '》', '〈': '〉'}
 # Sentence breaks for skip_sentence_with: wider than SENTENCE_ENDS on purpose.
 CLAUSE_ENDS = frozenset('。？?！!；;\n\r')
@@ -146,6 +147,13 @@ class CharsetDetector:
 
 
 class TermDetector:
+    """Literal terms with a suggestion each (phase2-first-rules.md; china-terms.md section 3.2).
+
+    terms: term -> suggested wording; longest first, no overlaps.
+    protect: no hit that overlaps one of these longer words (Taiwan word-boundary guard).
+    skip_quoted: no hit inside 「」『』“”《》〈〉, the same pairs as the pattern detector.
+    """
+
     def __init__(self, rule_id, params):
         terms, protect = params.get('terms'), params.get('protect', [])
         if not (isinstance(terms, dict) and terms and all(
@@ -153,14 +161,19 @@ class TermDetector:
             raise LoadError('%s 的 detection.params.terms 要是非空的「詞 → 建議」對照' % rule_id)
         if not (isinstance(protect, list) and all(isinstance(p, str) and p for p in protect)):
             raise LoadError('%s 的 detection.params.protect 要是字串清單' % rule_id)
-        unknown = set(params) - {'terms', 'protect'}
+        if not isinstance(params.get('skip_quoted', False), bool):
+            raise LoadError('%s 的 detection.params.skip_quoted 要是 true 或 false' % rule_id)
+        unknown = set(params) - {'terms', 'protect', 'skip_quoted'}
         if unknown:
             raise LoadError('%s 的 detection.params 有不認得的欄位：%s' % (rule_id, sorted(unknown)))
         self.terms = sorted(terms.items(), key=lambda kv: (-len(kv[0]), kv[0]))
         self.protect = protect
+        self.skip_quoted = params.get('skip_quoted', False)
 
     def hits(self, text, _value):
         guarded = _spans(text, self.protect)
+        if self.skip_quoted:
+            guarded += _quoted_spans(text)
         out = []
         i = 0
         while i < len(text):

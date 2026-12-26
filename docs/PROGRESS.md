@@ -1,8 +1,8 @@
 # 專案進度
 
 - 最後更新：2026-12-26
-- 目前狀態：Phase 2 進行中，閘門還沒過。Phase 1 的 5/5 項閘門條件已達成（[路線圖](planning/roadmap.md)第 4 節）。2026-12-26 先做了 Phase 3 的一部分：[檢查器預覽版](planning/engine-preview.md)，執行首批 8 條規則，2026-12-26 加上語氣規則 4 條，可從 git 安裝，未發布。這不是 MVP：mvp.md 第 5 節的驗收條件只有一部分做到（該文件第 5 節）。
-- 下一步：請擁有者決定 O1、O2 與其他提案，見[待決事項](planning/decisions-needed.md)第 13 節。Phase 2 第 1 步已合併（Schema 0.2.0，[ADR 0013](adr/0013-first-check-only-and-rule-suppression.md)）。第 2 步：[首批規則](planning/phase2-first-rules.md) 8 條（`FUX-CHAR-001`–`003`、`FUX-LEX-001`、`FUX-PROF-001`–`004`），擁有者已審閱；8 個產品角色待補，formal 五個開關仍 pending（該文件第 6 節）。第 3 步前半：[字元層字集](planning/charsets-unihan.md)由 Unihan 18.0.0 產生（R1 1,903、S2′ 281、R3 1,002 字加 2 個部首區塊），5 個問題擁有者已決定，都照建議（該文件第 6 節）。下一步是第 3 步後半：用預覽版的引擎在 P5 上量字元層誤報，再做詞彙層資料，另開 PR。預覽版的 3 個技術選擇，擁有者 2026-12-26 照建議決定（[engine-preview.md](planning/engine-preview.md) 第 8 節）。同日擁有者選了語氣規則當下一步：[語氣規則第一批](planning/tone-rules.md) 4 條（行銷腔 2 條、道歉 2 條，info），7 個問題待擁有者決定（該文件第 7 節）。
+- 目前狀態：Phase 2 進行中，閘門還沒過。Phase 1 的 5/5 項閘門條件已達成（[路線圖](planning/roadmap.md)第 4 節）。2026-12-26 先做了 Phase 3 的一部分：[檢查器預覽版](planning/engine-preview.md)，執行首批 8 條規則，2026-12-26 加上語氣規則 4 條與中國用語 1 條，可從 git 安裝，未發布。這不是 MVP：mvp.md 第 5 節的驗收條件只有一部分做到（該文件第 5 節）。
+- 下一步：請擁有者決定 O1、O2 與其他提案，見[待決事項](planning/decisions-needed.md)第 13 節。Phase 2 第 1 步已合併（Schema 0.2.0，[ADR 0013](adr/0013-first-check-only-and-rule-suppression.md)）。第 2 步：[首批規則](planning/phase2-first-rules.md) 8 條（`FUX-CHAR-001`–`003`、`FUX-LEX-001`、`FUX-PROF-001`–`004`），擁有者已審閱；8 個產品角色待補，formal 五個開關仍 pending（該文件第 6 節）。第 3 步前半：[字元層字集](planning/charsets-unihan.md)由 Unihan 18.0.0 產生（R1 1,903、S2′ 281、R3 1,002 字加 2 個部首區塊），5 個問題擁有者已決定，都照建議（該文件第 6 節）。下一步是第 3 步後半：用預覽版的引擎在 P5 上量字元層誤報，再做詞彙層資料，另開 PR。預覽版的 3 個技術選擇，擁有者 2026-12-26 照建議決定（[engine-preview.md](planning/engine-preview.md) 第 8 節）。同日擁有者選了語氣規則當下一步：[語氣規則第一批](planning/tone-rules.md) 4 條（行銷腔 2 條、道歉 2 條，info），擁有者同日同意合併，7 題都照建議（該文件第 7 節）。接著選了中國用語：[中國用語第一批](planning/china-terms.md) `FUX-LEX-002`，49 個用正體字寫出的中國大陸用語，info，附臺灣詞界保護；7 個問題待擁有者決定（該文件第 7 節）。
 
 > 引用說明：文中的 `verify/…`、`experiments/…`、`gaps/…`、`dossiers/…`、`spikes/…`，以及專案需求文件 REQUIREMENTS，都是 Phase 0 工作筆記（未公開），不在本 repo。REQUIREMENTS 各節的摘要見 [requirements-summary.md](planning/requirements-summary.md)。方括號內是 95% 信賴區間。
 
@@ -138,7 +138,7 @@ Phase 0 做了三輪研究，再做一次綜合，把結論寫進本 repo 的 `d
 
 ## 6. 下一步
 
-0. 語氣規則第一批（2026-12-26）：請擁有者審閱 [tone-rules.md](planning/tone-rules.md) 第 7 節的 7 個問題，主要是嚴重度、行銷與法律文字的角色名稱、要不要寫 ADR。
+0. 中國用語第一批（2026-12-26）：請擁有者審閱 [china-terms.md](planning/china-terms.md) 第 7 節的 7 個問題，主要是嚴重度、詞表的取捨、樂詞網與 OpenCC 的用法。語氣規則第一批的 7 題擁有者已決定（[tone-rules.md](planning/tone-rules.md) 第 7 節）。
 1. 順序調整（2026-12-26）：路線圖要 Phase 2 閘門過了才進 Phase 3。字元層在 P5 上的誤報量測需要能執行規則的引擎，首批規則的範例也還沒被引擎跑過，所以先做了[檢查器預覽版](planning/engine-preview.md)。接下來依序：P5 量測（用預覽版的引擎）、詞彙層擴充，各自另開 PR。Phase 2 與 MVP 都還沒完成。
 2. 請擁有者決定 O1、O2、編譯核心門檻與 G15，並依[待決事項](planning/decisions-needed.md)第 13 節安排治理與 Schema 問題。Phase 2 寫規則前先處理規則 ID 與證據欄位。
 3. Phase 2 依證據提出其餘五個開關的預設值，再另寫 prereg 重算。新的盲標要把工作目錄與凍結輸出分開。
@@ -168,8 +168,9 @@ Phase 0 做了三輪研究，再做一次綜合，把結論寫進本 repo 的 `d
 | [Schema v0](planning/schemas-v0.md)、[schemas/](../schemas/)、[預設 profile](../data/profiles/formal.json)、[驗證工具](../tools/validate_schemas.py) | 資料格式、範例與檢查方式 |
 | [首批規則](planning/phase2-first-rules.md)、[規則資料](../data/rules/first-batch.json) | Phase 2 第 2 步：8 條正式 ID 規則、角色詞彙、待決開關的雙方出處 |
 | [字元層字集](planning/charsets-unihan.md)、[data/charsets/](../data/charsets/)、[產生工具](../tools/build_charsets.py)、[NOTICE](../NOTICE) | Phase 2 第 3 步前半：Unihan 版本、雜湊、定義、排除與重現方式 |
-| [檢查器預覽版](planning/engine-preview.md)、[src/formosa_ux/](../src/formosa_ux/)、[tests/](../tests/)、[pyproject.toml](../pyproject.toml)、[CI](../.github/workflows/ci.yml) | Phase 3 提前的一部分：12 條規則的引擎、CLI、安裝方式、驗證與限制 |
-| [語氣規則第一批](planning/tone-rules.md) | 行銷腔與不必要的道歉 4 條：來源與本專案自己的判斷、`pattern` 參數、之後再做的項目、待決問題 |
+| [檢查器預覽版](planning/engine-preview.md)、[src/formosa_ux/](../src/formosa_ux/)、[tests/](../tests/)、[pyproject.toml](../pyproject.toml)、[CI](../.github/workflows/ci.yml) | Phase 3 提前的一部分：13 條規則的引擎、CLI、安裝方式、驗證與限制 |
+| [語氣規則第一批](planning/tone-rules.md) | 行銷腔與不必要的道歉 4 條：來源與本專案自己的判斷、`pattern` 參數、之後再做的項目、擁有者的決定 |
+| [中國用語第一批](planning/china-terms.md) | 用正體字寫出的中國大陸用語 49 個：詞表與詞界保護、刻意不收的詞與原因、`marketing_copy` 與 `legal_text` 兩個角色、待決問題 |
 | [編譯核心閘門](planning/compiled-core-gate.md)、[治理清單](planning/governance.md) | 待確認的門檻、文件與貢獻流程 |
 | [docs/planning/requirements-summary.md](planning/requirements-summary.md) | 專案需求文件各節的摘要與對應文件 |
 
@@ -198,3 +199,5 @@ Phase 0 做了三輪研究，再做一次綜合，把結論寫進本 repo 的 `d
 - 2026-12-26：順序調整，先做 Phase 3 的一部分：[檢查器預覽版](planning/engine-preview.md)。新增 `src/formosa_ux/`（Python 標準函式庫，載入首批 8 條規則、字集與 `formal`）、`formosa-ux check` 與 `self-test` 指令、`.formosa-ux.json` 設定檔、行內忽略、`pyproject.toml`（可用 uvx／pipx 從 git 安裝，未發布）、39 個單元測試與 GitHub Actions CI。104/104 個範例符合 `expect`。規則資料沒有改；FUX-CHAR-002 一個範例的說明有誤，列在該文件第 6 節。Phase 2 閘門與 MVP 都還沒完成；P5 量測與詞彙擴充另開 PR。
 - 2026-12-26：記錄擁有者對預覽版 3 個技術選擇的決定，都照建議：hatchling 不算 ADR 0004 的其他套件；T3 最高 warning；目錄中不支援的 zh-TW 語系檔讓整次檢查失敗（[engine-preview.md](planning/engine-preview.md) 第 8 節、[待決事項](planning/decisions-needed.md)第 13 節）。
 - 2026-12-26：[語氣規則第一批](planning/tone-rules.md)。規則資料升為 0.2.0，加 `FUX-MKT-001`、`FUX-MKT-002`、`FUX-EMO-001`、`FUX-EMO-002`（info，64 個範例）與 first_check_only 組 `FUX-EMO-001 → FUX-EMO-002`；引擎加字面比對的 `pattern` 偵測（不用正規表示式）。168/168 個範例符合；單元測試 45 個。沒有量測；在擁有者的兩個未公開專案上試跑過，結果只回報給擁有者。
+- 2026-12-26：記錄擁有者對語氣規則第一批的決定：同意合併，7 題都照建議（[tone-rules.md](planning/tone-rules.md) 第 7 節、[待決事項](planning/decisions-needed.md)第 13 節）。
+- 2026-12-26：[中國用語第一批](planning/china-terms.md)。規則資料升為 0.3.0，加 `FUX-LEX-002`（詞彙層，info，49 個詞、32 個詞界保護詞、30 個範例）；`term` 偵測加 `skip_quoted`。依擁有者的決定補上非產品角色 `marketing_copy`、`legal_text`，宣告後語氣規則不執行（語氣規則加 2 個範例）。200/200 個範例符合；單元測試 49 個。詞表自編，選詞後用 OpenCC TWPhrases 交叉核對，沒有複製；沒有量測；在擁有者的兩個未公開專案上試跑過，結果只回報給擁有者。
