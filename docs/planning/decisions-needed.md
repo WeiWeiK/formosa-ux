@@ -374,6 +374,7 @@ Phase 1 的補充決定、提案與期限見第 13 節。
 | Phase 1 | [編譯核心閘門](compiled-core-gate.md)的 G-1 到 G-17 是否採用？是否進行 G15 訪談或問卷？未取得直接回饋時，建議安裝阻力列為無法判定。 |
 | Phase 2 寫資料前 | O1 的樂詞網臺灣欄地位、error 證據門檻、事實表範圍與 ADR 0002 的試寫結果，見 [Schema v0](schemas-v0.md) 第 13、14.7 節。 |
 | Phase 3 前與實作時 | AC-08 是否容許未經佐證的系統行為宣稱只報 info？T3 是否最高到 warning？另見 Schema v0 的 `--changed`、推出值呈現、無操作時的輸出等問題。 |
+| 檢查器預覽版（2026-12-26） | 建置後端 hatchling 算不算 ADR 0004 的「其他套件」；T3 最高 warning；目錄中不支援的 zh-TW 語系檔讓整次檢查失敗。建議見 [engine-preview.md](engine-preview.md) 第 8 節。 |
 | 接受外部貢獻前 | 建議 DCO 1.1 加 CC0 原創聲明。請決定另寫 ADR 或補記在 ADR 0012，並確認開放時機與聯絡人。[治理清單](governance.md)第 5 節另列安全回報、版本號、名稱與相容政策的時點。 |
 
 D5、D7、D8、D9 與 O3 的線上測試 repo 仍依第 2 節處理。

@@ -10,7 +10,7 @@ Formosa UX 要做的是離線、確定性、開放授權的臺灣繁體中文（
 
 ## 目前狀態
 
-Phase 1 設計與試行已完成，已有 Schema 驗證工具，尚無產品文字檢查器。ADR 0001–0012 已 Accepted。
+Phase 1 設計與試行已完成；Phase 2 進行中。已有 Schema 驗證工具，以及只執行首批 8 條規則的[檢查器預覽版](docs/planning/engine-preview.md)（從 git 安裝，未發布，不是 MVP）。ADR 0001–0013 已 Accepted。
 
 ## 先讀
 
@@ -32,6 +32,7 @@ Phase 1 設計與試行已完成，已有 Schema 驗證工具，尚無產品文�
 | JSON Schema、範例與說明 | `schemas/`、[Schema v0](docs/planning/schemas-v0.md) |
 | 預設 profile | `data/profiles/formal.json` |
 | 開發用驗證工具 | `tools/validate_schemas.py` |
+| 檢查器預覽版、測試、CI | `src/formosa_ux/`、`tests/`、`.github/workflows/ci.yml`；說明見 [engine-preview.md](docs/planning/engine-preview.md) |
 | 內部評估 | [凍結計畫](docs/planning/internal-eval-plan.md)、[雜湊與修訂紀錄](docs/planning/internal-eval-plan-freeze.md) |
 | Phase 1 工作筆記 | 未公開，引用時只寫相對檔名 |
 | 各路徑的授權 | `REUSE.toml`、`LICENSES/` |
@@ -71,7 +72,7 @@ Phase 1 設計與試行已完成，已有 Schema 驗證工具，尚無產品文�
 1. 讀 `docs/PROGRESS.md` 的「下一步」。
 2. 對照 `docs/planning/decisions-needed.md`，確認要做的事沒有被未決事項擋住。
 3. 開始前列出可能影響的模組與文件，寫下可驗證的完成條件，選最小的做法。
-4. 做完後：跑相關測試（有程式之後）；檢查規則與架構是否一致、有沒有過度設計、有沒有授權或安全問題；更新 `docs/PROGRESS.md` 與 `docs/planning/roadmap.md`，需要改變決策時寫新的 ADR；寫清楚已完成、未完成、已知限制、技術債與下一步。
+4. 做完後：跑相關測試（`python3 -m unittest discover -s tests -t tests`、`PYTHONPATH=src python3 -m formosa_ux self-test`）；檢查規則與架構是否一致、有沒有過度設計、有沒有授權或安全問題；更新 `docs/PROGRESS.md` 與 `docs/planning/roadmap.md`，需要改變決策時寫新的 ADR；寫清楚已完成、未完成、已知限制、技術債與下一步。
 
 ## Claude Code
 
