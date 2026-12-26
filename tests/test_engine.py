@@ -31,7 +31,7 @@ class Examples(unittest.TestCase):
                     self.assertEqual(bool(got), ex['expect'] == 'flag')
                     if 'severity' in ex:
                         self.assertEqual({r.severity for r in got}, {ex['severity']})
-        self.assertEqual(total, 200)
+        self.assertEqual(total, 289)
 
     def test_at_least_five_positive_and_negative_per_rule(self):
         for rule in RULES.rules:
@@ -118,6 +118,22 @@ class ToneRules(unittest.TestCase):
         self.assertEqual(self.spans('本公司不保證零風險。'), [])
         self.assertEqual(self.spans('本公司不保證任何結果；投資零風險。'),
                          [('FUX-MKT-002', '零風險')])
+
+    def test_second_marketing_batch(self):
+        self.assertEqual(self.spans('賦能企業，一站式解決方案'),
+                         [('FUX-MKT-003', '賦能'), ('FUX-MKT-003', '一站式解決方案')])
+        self.assertEqual(self.spans('輕鬆駕馭未來'),
+                         [('FUX-MKT-001', '駕馭未來'), ('FUX-MKT-002', '輕鬆駕馭')])
+        for text in ('請至一站式服務窗口辦理', '天賦能力測驗', '無縫內衣', '掌握未來 7 天的天氣',
+                     '請放輕鬆', '請立即更新', '最佳畫質', '「一站式平台」', '本服務不保證無縫整合'):
+            with self.subTest(text=text):
+                self.assertEqual(self.spans(text), [])
+        rule = RULES.by_id['FUX-MKT-003']
+        self.assertEqual((rule.layer, rule.severity, rule.raw['category']),
+                         ('role', 'info', 'marketing'))
+        for role in ('marketing_copy', 'legal_text', 'user_content'):
+            with self.subTest(role=role):
+                self.assertEqual(self.spans('一站式平台，無縫整合', role, 'declared'), [])
 
     def test_apology_group_keeps_the_role_rule(self):
         text = '抱歉，此欄位為必填。'

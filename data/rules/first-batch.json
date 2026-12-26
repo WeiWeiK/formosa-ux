@@ -1,6 +1,6 @@
 {
   "schema_version": "0.2.0",
-  "rule_data_version": "0.3.0",
+  "rule_data_version": "0.4.0",
   "first_check_only": [
     [
       "FUX-CHAR-001",
@@ -1571,8 +1571,8 @@
     {
       "id": "FUX-MKT-001",
       "title": "浮誇形容與最高級",
-      "description": "語氣規則第一批。字串中有行銷式的浮誇形容或最高級說法，例如「極致」「前所未有」「業界領先」「完美」。只比對固定詞（detection.params.phrases），不用正規表示式。",
-      "rationale": "介面文字要讓使用者知道狀況與下一步，浮誇形容不增加資訊（G16 原則 #8「刪掉不增加意義的字」，5 個組織支持）。WordPress 的 zh-TW 在地化指南要求避免最高級；GOV.UK 的介面寫作指南要語氣平實。詞表是本專案自編的，沒有任何來源列出這些詞；挑的是在介面中幾乎只有行銷用法的詞。「最佳」「頂級」「最強」「獨一無二」有正當用法（最佳化、頂級網域、密碼強度、名稱不可重複），所以不收。沒有在產品語料上量過，嚴重度為 info，只提醒，不讓檢查失敗。",
+      "description": "語氣規則第一批。字串中有行銷式的浮誇形容或最高級說法，例如「極致」「前所未有」「業界領先」「完美」，以及「引領未來」「駕馭未來」這類以「未來」收尾的口號。只比對固定詞（detection.params.phrases），不用正規表示式。",
+      "rationale": "介面文字要讓使用者知道狀況與下一步，浮誇形容不增加資訊（G16 原則 #8「刪掉不增加意義的字」，5 個組織支持）。WordPress 的 zh-TW 在地化指南要求避免最高級；GOV.UK 的介面寫作指南要語氣平實。詞表是本專案自編的，沒有任何來源列出這些詞；挑的是在介面中幾乎只有行銷用法的詞。「最佳」「頂級」「最強」「獨一無二」有正當用法（最佳化、頂級網域、密碼強度、名稱不可重複），所以不收；「最佳」只收「您的最佳選擇」「您的最佳夥伴」這類固定搭配（tone-rules.md 第 8 節）。「掌握未來」「定義未來」不收，因為「掌握未來 7 天的天氣」「定義未來的排程」是正當用法。沒有在產品語料上量過，嚴重度為 info，只提醒，不讓檢查失敗。",
       "message": "這是行銷式的浮誇形容或最高級說法，在介面文字中不增加資訊。請改成具體、可以查證的描述，或刪掉。",
       "layer": "role",
       "category": "marketing",
@@ -1614,7 +1614,25 @@
             "驚人的",
             "完美",
             "絕佳",
-            "頂尖"
+            "頂尖",
+            "劃時代",
+            "首屈一指",
+            "獨步全球",
+            "傲視群雄",
+            "無可比擬",
+            "顛覆想像",
+            "超越想像",
+            "顛覆傳統",
+            "引領未來",
+            "開創未來",
+            "擁抱未來",
+            "駕馭未來",
+            "決勝未來",
+            "引領潮流",
+            "您的最佳選擇",
+            "你的最佳選擇",
+            "您的最佳夥伴",
+            "你的最佳夥伴"
           ],
           "protect": [
             "不完美",
@@ -1767,6 +1785,262 @@
           "text": "業界領先的雲端備份服務，今天就開始使用。",
           "role": "marketing_copy",
           "note": "宣告為行銷文案，語氣規則不執行。"
+        },
+        {
+          "kind": "positive",
+          "expect": "flag",
+          "text": "劃時代的筆記工具，現在免費下載。",
+          "role": null
+        },
+        {
+          "kind": "positive",
+          "expect": "flag",
+          "text": "我們的客服品質首屈一指。",
+          "role": null
+        },
+        {
+          "kind": "positive",
+          "expect": "flag",
+          "text": "獨步全球的影像辨識技術。",
+          "role": null
+        },
+        {
+          "kind": "positive",
+          "expect": "flag",
+          "text": "新版的效能傲視群雄。",
+          "role": null
+        },
+        {
+          "kind": "positive",
+          "expect": "flag",
+          "text": "帶來無可比擬的流暢度。",
+          "role": null
+        },
+        {
+          "kind": "positive",
+          "expect": "flag",
+          "text": "顛覆想像的拍照體驗。",
+          "role": "empty_state"
+        },
+        {
+          "kind": "positive",
+          "expect": "flag",
+          "text": "超越想像的續航力。",
+          "role": null
+        },
+        {
+          "kind": "positive",
+          "expect": "flag",
+          "text": "顛覆傳統的記帳方式。",
+          "role": null
+        },
+        {
+          "kind": "positive",
+          "expect": "flag",
+          "text": "AI 引領未來，從今天開始。",
+          "role": null
+        },
+        {
+          "kind": "positive",
+          "expect": "flag",
+          "text": "與我們一起開創未來。",
+          "role": null
+        },
+        {
+          "kind": "positive",
+          "expect": "flag",
+          "text": "擁抱未來的智慧生活。",
+          "role": null
+        },
+        {
+          "kind": "positive",
+          "expect": "flag",
+          "text": "智慧科技，駕馭未來。",
+          "role": null
+        },
+        {
+          "kind": "positive",
+          "expect": "flag",
+          "text": "決勝未來的關鍵工具。",
+          "role": null
+        },
+        {
+          "kind": "positive",
+          "expect": "flag",
+          "text": "引領潮流的全新介面。",
+          "role": null
+        },
+        {
+          "kind": "positive",
+          "expect": "flag",
+          "text": "雲端備份，您的最佳選擇。",
+          "role": null
+        },
+        {
+          "kind": "positive",
+          "expect": "flag",
+          "text": "想省時間？這是你的最佳選擇。",
+          "role": null
+        },
+        {
+          "kind": "positive",
+          "expect": "flag",
+          "text": "您的最佳夥伴：智慧排程助理。",
+          "role": null
+        },
+        {
+          "kind": "positive",
+          "expect": "flag",
+          "text": "記帳 App，你的最佳夥伴。",
+          "role": null
+        },
+        {
+          "kind": "boundary",
+          "expect": "pass",
+          "text": "找不到「劃時代」的相關結果。",
+          "role": null,
+          "note": "引號內是使用者輸入的關鍵字，不檢查。"
+        },
+        {
+          "kind": "boundary",
+          "expect": "pass",
+          "text": "本公司於廣告中所稱首屈一指，係指 2025 年營收排名。",
+          "role": "legal_text",
+          "note": "宣告為法律文字，語氣規則不執行。"
+        },
+        {
+          "kind": "boundary",
+          "expect": "pass",
+          "text": "獨步全球的影像辨識技術，現在就試試。",
+          "role": "marketing_copy",
+          "note": "宣告為行銷文案，語氣規則不執行。"
+        },
+        {
+          "kind": "boundary",
+          "expect": "pass",
+          "text": "《傲視群雄》第 3 集已可觀看。",
+          "role": null,
+          "note": "書名號內是作品名稱，不檢查。"
+        },
+        {
+          "kind": "boundary",
+          "expect": "pass",
+          "text": "以上評測結果不代表本產品具有無可比擬的效能。",
+          "role": null,
+          "note": "同一子句有「不代表」，不檢查。"
+        },
+        {
+          "kind": "boundary",
+          "expect": "pass",
+          "text": "這台相機真的顛覆想像！",
+          "role": "user_content",
+          "note": "使用者內容永不檢查。"
+        },
+        {
+          "kind": "boundary",
+          "expect": "pass",
+          "text": "〈超越想像〉播放清單已建立。",
+          "role": null,
+          "note": "書名號內是作品名稱，不檢查。"
+        },
+        {
+          "kind": "boundary",
+          "expect": "pass",
+          "text": "搜尋「顛覆傳統」沒有結果。",
+          "role": null,
+          "note": "引號內是使用者輸入，不檢查。"
+        },
+        {
+          "kind": "boundary",
+          "expect": "pass",
+          "text": "《引領未來》講座的報名已截止。",
+          "role": null,
+          "note": "書名號內是活動名稱，不檢查。"
+        },
+        {
+          "kind": "boundary",
+          "expect": "pass",
+          "text": "與我們一起開創未來。",
+          "role": "marketing_copy",
+          "note": "宣告為行銷文案，語氣規則不執行。"
+        },
+        {
+          "kind": "boundary",
+          "expect": "pass",
+          "text": "擁抱未來，不要怕改變",
+          "role": "user_content",
+          "note": "使用者內容永不檢查。"
+        },
+        {
+          "kind": "boundary",
+          "expect": "pass",
+          "text": "已將「駕馭未來」設為活動名稱。",
+          "role": null,
+          "note": "引號內是名稱，不檢查。"
+        },
+        {
+          "kind": "boundary",
+          "expect": "pass",
+          "text": "『決勝未來』線上課程已加入購物車。",
+          "role": null,
+          "note": "引號內是課程名稱，不檢查。"
+        },
+        {
+          "kind": "boundary",
+          "expect": "pass",
+          "text": "這雙鞋引領潮流",
+          "role": "user_content",
+          "note": "使用者內容永不檢查。"
+        },
+        {
+          "kind": "boundary",
+          "expect": "pass",
+          "text": "本建議不構成投資建議，也不代表是您的最佳選擇。",
+          "role": null,
+          "note": "同一子句有「不構成」「不代表」，不檢查。"
+        },
+        {
+          "kind": "boundary",
+          "expect": "pass",
+          "text": "你的最佳選擇真的很適合我",
+          "role": "user_content",
+          "note": "使用者內容永不檢查。"
+        },
+        {
+          "kind": "boundary",
+          "expect": "pass",
+          "text": "已將群組名稱改為「您的最佳夥伴」。",
+          "role": null,
+          "note": "引號內是名稱，不檢查。"
+        },
+        {
+          "kind": "boundary",
+          "expect": "pass",
+          "text": "廣告中你的最佳夥伴等用語，以本條款的服務範圍為準。",
+          "role": "legal_text",
+          "note": "宣告為法律文字，語氣規則不執行。"
+        },
+        {
+          "kind": "boundary",
+          "expect": "pass",
+          "text": "依網速自動挑選最佳畫質。",
+          "role": null,
+          "note": "「最佳」單獨出現不收，只收固定搭配。"
+        },
+        {
+          "kind": "boundary",
+          "expect": "pass",
+          "text": "掌握未來 7 天的天氣。",
+          "role": null,
+          "note": "「掌握未來」是正當用法，不收。"
+        },
+        {
+          "kind": "boundary",
+          "expect": "flag",
+          "text": "輕鬆駕馭未來",
+          "severity": "info",
+          "role": null,
+          "note": "「駕馭未來」由本條標記；「輕鬆駕馭」另由 FUX-MKT-002 標記，兩條各報一次。"
         }
       ],
       "sources": [
@@ -1789,8 +2063,8 @@
     {
       "id": "FUX-MKT-002",
       "title": "空泛或絕對化的承諾",
-      "description": "語氣規則第一批。字串中有介面無法兌現的絕對化承諾或空泛的「很簡單」說法，例如「絕對安全」「零風險」「永不遺失」「一鍵搞定」「輕鬆上手」。只比對固定詞。",
-      "rationale": "這條是本專案自己的選擇，沒有來源直接談絕對化承諾。理由：介面文字是產品對使用者的說明，「絕對安全」「永不遺失」這類說法無法查證，出事時與事實不符；「輕鬆上手」「一鍵搞定」沒有告訴使用者要做什麼。相關的來源只有一般原則：GOV.UK 要語氣平實（#tone），G16 原則 #8 要刪掉不增加意義的字。「保證」單獨出現不收，因為「保證在 24 小時內回覆」這類具體承諾是正當的。這條只檢查文字，不代表符合任何廣告或消費者保護法規。嚴重度為 info，只提醒。",
+      "description": "語氣規則第一批。字串中有介面無法兌現的絕對化承諾或空泛的「很簡單」說法，例如「絕對安全」「零風險」「永不遺失」「一鍵搞定」「輕鬆上手」「輕鬆駕馭」「一手掌握」。只比對固定詞。",
+      "rationale": "這條是本專案自己的選擇，沒有來源直接談絕對化承諾。理由：介面文字是產品對使用者的說明，「絕對安全」「永不遺失」這類說法無法查證，出事時與事實不符；「輕鬆上手」「一鍵搞定」沒有告訴使用者要做什麼。相關的來源只有一般原則：GOV.UK 要語氣平實（#tone），G16 原則 #8 要刪掉不增加意義的字。「保證」單獨出現不收，因為「保證在 24 小時內回覆」這類具體承諾是正當的。「輕鬆」「立即」單獨出現也不收（「請放輕鬆」「立即更新」），只收固定搭配；「保證最低價」可能是真的價格政策，也不收。這條只檢查文字，不代表符合任何廣告或消費者保護法規。嚴重度為 info，只提醒。",
       "message": "這是空泛或絕對化的承諾，介面無法保證。請改成具體、可以查證的說明（例如用了什麼保護方式、需要幾個步驟），或刪掉。",
       "layer": "role",
       "category": "marketing",
@@ -1833,7 +2107,13 @@
             "輕鬆上手",
             "輕而易舉",
             "毫不費力",
-            "立即見效"
+            "立即見效",
+            "輕鬆駕馭",
+            "輕鬆打造",
+            "輕鬆實現",
+            "輕鬆擁有",
+            "一次搞定",
+            "一手掌握"
           ],
           "skip_quoted": true,
           "skip_sentence_with": [
@@ -1856,7 +2136,7 @@
           "description": "同一個子句中有「不保證」「並非」「不構成」等否定或免責字眼時不檢查，例如「本公司不保證投資零風險」。"
         },
         {
-          "description": "「保證」「安全」「簡單」單獨出現不檢查；只收固定的絕對化說法。"
+          "description": "「保證」「安全」「簡單」「輕鬆」「立即」單獨出現不檢查；只收固定的絕對化說法與搭配。"
         },
         {
           "description": "宣告為非產品角色（user_content、code）的字串永不檢查。宣告為行銷文案（marketing_copy）或法律文字（legal_text）時不執行。"
@@ -1971,6 +2251,106 @@
           "text": "廣告中零風險等說法與本條款不符時，以本條款為準。",
           "role": "legal_text",
           "note": "宣告為法律文字，語氣規則不執行。"
+        },
+        {
+          "kind": "positive",
+          "expect": "flag",
+          "text": "輕鬆駕馭各種拍攝場景。",
+          "role": null
+        },
+        {
+          "kind": "positive",
+          "expect": "flag",
+          "text": "輕鬆打造專屬網站。",
+          "role": null
+        },
+        {
+          "kind": "positive",
+          "expect": "flag",
+          "text": "三個步驟，輕鬆實現自動化。",
+          "role": null
+        },
+        {
+          "kind": "positive",
+          "expect": "flag",
+          "text": "每月 99 元，輕鬆擁有 1 TB 雲端空間。",
+          "role": null
+        },
+        {
+          "kind": "positive",
+          "expect": "flag",
+          "text": "繳費、查帳一次搞定。",
+          "role": null
+        },
+        {
+          "kind": "positive",
+          "expect": "flag",
+          "text": "一手掌握所有訂單。",
+          "role": "empty_state"
+        },
+        {
+          "kind": "boundary",
+          "expect": "pass",
+          "text": "輕鬆駕馭各種拍攝場景。",
+          "role": "marketing_copy",
+          "note": "宣告為行銷文案，語氣規則不執行。"
+        },
+        {
+          "kind": "boundary",
+          "expect": "pass",
+          "text": "《輕鬆打造好習慣》已加入書櫃。",
+          "role": null,
+          "note": "書名號內是作品名稱，不檢查。"
+        },
+        {
+          "kind": "boundary",
+          "expect": "pass",
+          "text": "本方案不保證能輕鬆實現任何財務目標。",
+          "role": null,
+          "note": "同一子句有「不保證」，不檢查。"
+        },
+        {
+          "kind": "boundary",
+          "expect": "pass",
+          "text": "終於輕鬆擁有自己的房間",
+          "role": "user_content",
+          "note": "使用者內容永不檢查。"
+        },
+        {
+          "kind": "boundary",
+          "expect": "pass",
+          "text": "搜尋「一次搞定」沒有結果。",
+          "role": null,
+          "note": "引號內是使用者輸入，不檢查。"
+        },
+        {
+          "kind": "boundary",
+          "expect": "pass",
+          "text": "〈一手掌握〉專欄已更新。",
+          "role": null,
+          "note": "書名號內是專欄名稱，不檢查。"
+        },
+        {
+          "kind": "boundary",
+          "expect": "pass",
+          "text": "請放輕鬆，慢慢呼吸。",
+          "role": null,
+          "note": "「輕鬆」單獨出現不收。"
+        },
+        {
+          "kind": "boundary",
+          "expect": "pass",
+          "text": "有新版本，請立即更新。",
+          "role": null,
+          "note": "「立即」單獨出現不收。"
+        },
+        {
+          "kind": "boundary",
+          "expect": "flag",
+          "text": "輕鬆駕馭未來",
+          "severity": "info",
+          "role": null,
+          "note": "「輕鬆駕馭」由本條標記；「駕馭未來」另由 FUX-MKT-001 標記。"
         }
       ],
       "sources": [
@@ -1985,6 +2365,328 @@
       ],
       "fix_class": "suggest",
       "since": "0.2.0"
+    },
+    {
+      "id": "FUX-MKT-003",
+      "title": "空泛的商業術語",
+      "description": "語氣規則第二批。字串中有空泛的商業術語，例如「賦能」「一站式解決方案」「無縫整合」「降本增效」。這些詞聽起來在描述產品，卻沒有說產品做什麼。只比對固定詞（detection.params.phrases）。「一站式」只收「一站式解決方案」「一站式平台」「一站式體驗」，「一站式服務」不收，以放過「一站式服務窗口」這類事實描述。",
+      "rationale": "這條是本專案自己的選擇，沒有來源列出這些詞。理由：介面文字要讓使用者知道能做什麼、下一步是什麼；「賦能」「一站式解決方案」「無縫整合」沒有說清楚整合了什麼、省了哪些步驟。相關的來源只有一般原則：GOV.UK 要語氣平實（#tone）、文字簡短直接（#keep-copy-short-and-direct），G16 原則 #8 要刪掉不增加意義的字。和 FUX-MKT-001 分開，是因為這些詞不是誇大或最高級，而是空泛：改寫的方向是說出具體做了什麼，不是把語氣調低。「一站式服務」「數位轉型」「生態系」「解決方案」「無縫」單獨出現不收，因為政府與產業有事實性的用法（一站式服務窗口、數位轉型補助、無縫內衣）。沒有在產品語料上量過，嚴重度為 info，只提醒。",
+      "message": "這是空泛的商業術語，沒有說明產品具體做什麼。請改成具體的說明（例如整合了哪些服務、省了哪些步驟），或刪掉。",
+      "layer": "role",
+      "category": "marketing",
+      "severity": "info",
+      "roles": [
+        "button",
+        "page_title",
+        "navigation",
+        "form_label_help",
+        "inline_validation",
+        "error_message",
+        "success_toast",
+        "empty_state",
+        "destructive_confirm",
+        "permission_denied"
+      ],
+      "when_role_unknown": "run",
+      "min_role_source": "heuristic",
+      "detection": {
+        "type": "pattern",
+        "params": {
+          "phrases": [
+            "賦能",
+            "一站式解決方案",
+            "一站式平台",
+            "一站式平臺",
+            "一站式體驗",
+            "全方位解決方案",
+            "解決痛點",
+            "直擊痛點",
+            "無縫接軌",
+            "無縫整合",
+            "無縫銜接",
+            "無縫體驗",
+            "降本增效"
+          ],
+          "protect": [
+            "天賦能"
+          ],
+          "skip_quoted": true,
+          "skip_sentence_with": [
+            "不保證",
+            "無法保證",
+            "不能保證",
+            "不擔保",
+            "不代表",
+            "不構成"
+          ]
+        }
+      },
+      "needs_facts": [],
+      "exceptions": [
+        {
+          "description": "「一站式服務」與單獨的「一站式」不檢查，例如政府的「一站式服務窗口」。代價是行銷頁上的「提供一站式服務」也不會被標記。"
+        },
+        {
+          "description": "「天賦能力」這類跨詞的命中不算（詞界保護「天賦能」）。"
+        },
+        {
+          "description": "引號與書名號內的文字不檢查，例如計畫名稱、課程名稱、使用者輸入的關鍵字。沒有引號的計畫名稱（例如「數位賦能計畫」）會被標記，要放過時用 ignore。"
+        },
+        {
+          "description": "同一個子句中有「不保證」「不代表」「不構成」等否定或免責字眼時不檢查。"
+        },
+        {
+          "description": "宣告為非產品角色（user_content、code）的字串永不檢查。宣告為行銷文案（marketing_copy）或法律文字（legal_text）時不執行。"
+        }
+      ],
+      "examples": [
+        {
+          "kind": "positive",
+          "expect": "flag",
+          "text": "賦能企業，一站式解決方案。",
+          "severity": "info",
+          "role": null
+        },
+        {
+          "kind": "positive",
+          "expect": "flag",
+          "text": "AI 賦能每一位員工。",
+          "role": null
+        },
+        {
+          "kind": "positive",
+          "expect": "flag",
+          "text": "打造一站式平台，管理所有門市。",
+          "role": null
+        },
+        {
+          "kind": "positive",
+          "expect": "flag",
+          "text": "一站式平臺，整合金流與物流。",
+          "role": null
+        },
+        {
+          "kind": "positive",
+          "expect": "flag",
+          "text": "帶來一站式體驗。",
+          "role": "empty_state"
+        },
+        {
+          "kind": "positive",
+          "expect": "flag",
+          "text": "提供全方位解決方案。",
+          "role": null
+        },
+        {
+          "kind": "positive",
+          "expect": "flag",
+          "text": "幫您解決痛點。",
+          "role": null
+        },
+        {
+          "kind": "positive",
+          "expect": "flag",
+          "text": "直擊痛點的記帳功能。",
+          "role": null
+        },
+        {
+          "kind": "positive",
+          "expect": "flag",
+          "text": "與既有系統無縫接軌。",
+          "role": null
+        },
+        {
+          "kind": "positive",
+          "expect": "flag",
+          "text": "無縫整合 Google 日曆。",
+          "role": null
+        },
+        {
+          "kind": "positive",
+          "expect": "flag",
+          "text": "手機與電腦無縫銜接。",
+          "role": null
+        },
+        {
+          "kind": "positive",
+          "expect": "flag",
+          "text": "享受無縫體驗",
+          "role": "button"
+        },
+        {
+          "kind": "positive",
+          "expect": "flag",
+          "text": "自動排班，降本增效。",
+          "role": null
+        },
+        {
+          "kind": "negative",
+          "expect": "pass",
+          "text": "可以匯入 Google 日曆的活動。",
+          "role": null
+        },
+        {
+          "kind": "negative",
+          "expect": "pass",
+          "text": "金流與物流的設定在同一個頁面。",
+          "role": null
+        },
+        {
+          "kind": "negative",
+          "expect": "pass",
+          "text": "在手機上編輯的內容，會同步到電腦。",
+          "role": null
+        },
+        {
+          "kind": "negative",
+          "expect": "pass",
+          "text": "自動排班每週約可減少 3 小時的人工作業。",
+          "role": null
+        },
+        {
+          "kind": "negative",
+          "expect": "pass",
+          "text": "匯入完成：共 128 筆。",
+          "role": "success_toast"
+        },
+        {
+          "kind": "boundary",
+          "expect": "pass",
+          "text": "請至一樓的一站式服務窗口辦理。",
+          "role": null,
+          "note": "「一站式服務」不收：政府與機關的服務窗口是事實描述。"
+        },
+        {
+          "kind": "boundary",
+          "expect": "pass",
+          "text": "本中心提供一站式服務，申請與領件在同一個櫃檯。",
+          "role": null,
+          "note": "「一站式服務」不收。行銷頁的同一說法也會放過，是已知的取捨。"
+        },
+        {
+          "kind": "boundary",
+          "expect": "pass",
+          "text": "無縫內衣已補貨。",
+          "role": null,
+          "note": "「無縫」單獨出現不收，這裡是商品屬性。"
+        },
+        {
+          "kind": "boundary",
+          "expect": "pass",
+          "text": "天賦能力測驗已完成。",
+          "role": null,
+          "note": "「賦能」橫跨「天賦」與「能力」，詞界保護使它不報。"
+        },
+        {
+          "kind": "boundary",
+          "expect": "pass",
+          "text": "找不到「賦能」的相關結果。",
+          "role": null,
+          "note": "引號內是使用者輸入的關鍵字，不檢查。"
+        },
+        {
+          "kind": "boundary",
+          "expect": "pass",
+          "text": "《一站式解決方案設計》已加入書櫃。",
+          "role": null,
+          "note": "書名號內是作品名稱，不檢查。"
+        },
+        {
+          "kind": "boundary",
+          "expect": "pass",
+          "text": "終於有一站式平台了",
+          "role": "user_content",
+          "note": "使用者內容永不檢查。"
+        },
+        {
+          "kind": "boundary",
+          "expect": "pass",
+          "text": "已將群組名稱改為「一站式平臺」。",
+          "role": null,
+          "note": "引號內是名稱，不檢查。"
+        },
+        {
+          "kind": "boundary",
+          "expect": "pass",
+          "text": "〈一站式體驗〉工作坊的報名已截止。",
+          "role": null,
+          "note": "書名號內是活動名稱，不檢查。"
+        },
+        {
+          "kind": "boundary",
+          "expect": "pass",
+          "text": "全方位解決方案，助您降本增效。",
+          "role": "marketing_copy",
+          "note": "宣告為行銷文案，語氣規則不執行。"
+        },
+        {
+          "kind": "boundary",
+          "expect": "pass",
+          "text": "解決痛點，從了解顧客開始。",
+          "role": "marketing_copy",
+          "note": "宣告為行銷文案，語氣規則不執行。"
+        },
+        {
+          "kind": "boundary",
+          "expect": "pass",
+          "text": "這個 App 直擊痛點",
+          "role": "user_content",
+          "note": "使用者內容永不檢查。"
+        },
+        {
+          "kind": "boundary",
+          "expect": "pass",
+          "text": "本服務不保證與所有銀行系統無縫接軌。",
+          "role": null,
+          "note": "同一子句有「不保證」，不檢查。"
+        },
+        {
+          "kind": "boundary",
+          "expect": "pass",
+          "text": "本服務不保證能無縫整合所有第三方系統。",
+          "role": null,
+          "note": "同一子句有「不保證」，不檢查。"
+        },
+        {
+          "kind": "boundary",
+          "expect": "pass",
+          "text": "宣傳資料中無縫銜接、無縫體驗等用語，以本條款的服務範圍為準。",
+          "role": "legal_text",
+          "note": "宣告為法律文字，語氣規則不執行。"
+        },
+        {
+          "kind": "boundary",
+          "expect": "flag",
+          "text": "數位賦能計畫的申請已開放。",
+          "severity": "info",
+          "role": null,
+          "note": "沒有引號的計畫名稱仍會標記；要放過時用 ignore 或加引號。"
+        },
+        {
+          "kind": "boundary",
+          "expect": "flag",
+          "text": "立即體驗一站式體驗",
+          "role_source": "key",
+          "role": "button",
+          "note": "角色由 key 推得也照常執行。"
+        }
+      ],
+      "sources": [
+        {
+          "id": "wordpress-zh-tw-styleguide",
+          "locator": "#句型語氣修正"
+        },
+        {
+          "id": "govuk-service-manual-ui-writing",
+          "locator": "#tone"
+        },
+        {
+          "id": "govuk-service-manual-ui-writing",
+          "locator": "#keep-copy-short-and-direct"
+        }
+      ],
+      "fix_class": "suggest",
+      "since": "0.4.0"
     },
     {
       "id": "FUX-EMO-001",
