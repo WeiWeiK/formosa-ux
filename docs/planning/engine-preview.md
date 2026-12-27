@@ -5,6 +5,7 @@
 - 程式：[src/formosa_ux/](../../src/formosa_ux/)；測試：[tests/](../../tests/)；CI：[.github/workflows/ci.yml](../../.github/workflows/ci.yml)。
 - 規則資料：[data/rules/first-batch.json](../../data/rules/first-batch.json)（8 條）、[data/charsets/](../../data/charsets/)、[data/profiles/formal.json](../../data/profiles/formal.json)，都沒有改。
 - 2026-12-26 補記：規則資料加了[語氣規則第一批](tone-rules.md) 4 條，引擎加了 `pattern` 偵測（該文件第 3.2 節）。同日再加[中國用語第一批](china-terms.md) 1 條，`term` 偵測加 `skip_quoted`（該文件第 3.2 節），共 13 條。同日[語氣規則第二批](tone-rules.md)新增 FUX-MKT-003（該文件第 8 節），現在共 14 條。本文件其餘部分描述的是首批 8 條時的狀態。
+- 2026-12-27 補記：T3 不再檢查 `console.log`、`console.error` 等呼叫的引數，略過的字面值數目寫在終端機摘要（第 3.2 節）。規則資料升為 0.5.0：FUX-LEX-001 加「什麽」這類「麽」字寫法，FUX-LEX-002 移出「字符」（[開源語料量測](../research/experiments/oss-fp-measurement.md)第 9 節）。範例 297 個，單元測試 55 個。
 
 ## 1. 為什麼先做
 
@@ -43,6 +44,7 @@ Schema v0 與 ADR 沒有定的地方，選最小的做法，理由如下。
 - 目錄中路徑像 zh-TW 語系檔、但格式不支援的檔案（例如 `zh-TW.yml`）是錯誤，結束碼 2。專案確定不需要檢查時，把它加進 `exclude`。指令中直接寫出的不支援檔案也是錯誤。
 - 其他含中文、但不在支援格式內的檔案（例如 `.md`、`.svelte`），終端機的摘要會列出數目與副檔名，不影響結束碼。
 - T3 是詞法層級的啟發式，不是 parser。字串與 template literal 要含漢字才算候選；`${…}` 在字串中換成一個 U+FFFC，位置涵蓋整段運算式，運算式內的字串另外取出。JSX 與 HTML 的文字節點也取出。註解、regex literal、`<style>` 略過。物件 key 與變數名稱用漢字時，盡量不當成文字。
+- 2026-12-27 起，`console.log`、`info`、`warn`、`error`、`debug`、`trace`、`dir`、`dirxml`、`table`、`group`、`groupCollapsed`、`assert`、`count`、`timeLog` 的引數不檢查。這些是寫給工程師看的紀錄訊息，不是介面文字（需求文件 §九 要求分開 log 與使用者可見文字）。引數照一般程式碼斷詞，所以跨行、樣板字串、巢狀括號、字串中的括號都會找到正確的右括號；同一行在呼叫之外的字串照常檢查。`window.console.log(…)` 與 `console.log?.(…)` 也算；`myconsole.log(…)` 不算。找不到右括號時，整段照一般程式碼檢查，避免一個壞掉的呼叫藏住檔案其餘部分。略過的字面值只計數，終端機摘要列出數目。`alert`、`confirm`、`toast`、`throw new Error(…)` 這類可能顯示給使用者的呼叫，照常檢查。
 - 預設排除（ADR 0007 第 4 點、AC-15）：測試與 fixture 路徑（`test`、`tests`、`__tests__`、`__mocks__`、`__fixtures__`、`fixture(s)`、`e2e`、`cypress`、`playwright`、`*.test.*`、`*.spec.*`），相依套件與建置輸出（`node_modules`、`vendor`、`dist`、`build`、`out`、`.next` 等），以及 `*.min.js`、`*.d.ts`。`scripts/`、`tools/`、seed 與 migration 不排除。指令中直接寫出的檔案一律檢查。
 - 不跟隨符號連結。單檔上限 16 MiB。檔案要是 UTF-8；不是時是錯誤，不當成通過。
 
@@ -121,7 +123,8 @@ Schema v0 沒有定專案設定（第 1 節）。預覽版用根目錄的 `.form
 
 - 只有 8 條規則：字元層 3 條、詞彙層 1 條（12 個詞）、profile 4 條（稱謂、「請」、冒號）。抓不到語氣、公文腔、行銷、用詞、冒號以外的標點寬度、中英空格、缺少資訊。沒有發現不代表沒有問題。
 - 「請」與標籤冒號兩條規則只在角色已宣告時執行，而目前只有 JSONL 能宣告角色。語系檔與原始碼中的字串，這兩條都不會跑。
-- T3 是啟發式：可能把非 UI 的字串（log、錯誤代碼說明、資料）當成候選，也可能漏掉寫法特殊的文字。所以只回報，最高 warning。
+- T3 是啟發式：可能把非 UI 的字串（log、錯誤代碼說明、資料）當成候選，也可能漏掉寫法特殊的文字。所以只回報，最高 warning。`console.*` 的引數已略過（第 3.2 節），其他紀錄工具（例如 `logger.info`、`debug(…)`）的引數仍會被檢查。
+- `console.*` 略過的數目只在終端機摘要，JSON 報告沒有這個欄位；要加，得改報告 Schema。
 - 稱謂規則以單字比對：「你們」會被標記，建議的「您」需要人改寫成合適的說法。
 - 被忽略的發現不在 JSON 報告裡；要稽核忽略標記，目前只能看終端機摘要的數字與原始碼。
 - 沒有量測。字元層的 error 依據仍是 ADR 0005 的 Phase 0 數字，分母小。

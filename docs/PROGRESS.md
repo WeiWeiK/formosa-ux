@@ -1,6 +1,6 @@
 # 專案進度
 
-- 最後更新：2026-12-26
+- 最後更新：2026-12-27
 - 目前狀態：Phase 2 進行中，閘門還沒過。Phase 1 的 5/5 項閘門條件已達成（[路線圖](planning/roadmap.md)第 4 節）。2026-12-26 先做了 Phase 3 的一部分：[檢查器預覽版](planning/engine-preview.md)，執行首批 8 條規則，2026-12-26 加上語氣規則 5 條與中國用語 1 條，可從 git 安裝，未發布。這不是 MVP：mvp.md 第 5 節的驗收條件只有一部分做到（該文件第 5 節）。
 - 下一步：請擁有者決定 O1、O2 與其他提案，見[待決事項](planning/decisions-needed.md)第 13 節。Phase 2 第 1 步已合併（Schema 0.2.0，[ADR 0013](adr/0013-first-check-only-and-rule-suppression.md)）。第 2 步：[首批規則](planning/phase2-first-rules.md) 8 條（`FUX-CHAR-001`–`003`、`FUX-LEX-001`、`FUX-PROF-001`–`004`），擁有者已審閱；8 個產品角色待補，formal 五個開關仍 pending（該文件第 6 節）。第 3 步前半：[字元層字集](planning/charsets-unihan.md)由 Unihan 18.0.0 產生（R1 1,903、S2′ 281、R3 1,002 字加 2 個部首區塊），5 個問題擁有者已決定，都照建議（該文件第 6 節）。下一步是第 3 步後半：用預覽版的引擎在 P5 上量字元層誤報，再做詞彙層資料，另開 PR。預覽版的 3 個技術選擇，擁有者 2026-12-26 照建議決定（[engine-preview.md](planning/engine-preview.md) 第 8 節）。同日擁有者選了語氣規則當下一步：[語氣規則第一批](planning/tone-rules.md) 4 條（行銷腔 2 條、道歉 2 條，info），擁有者同日同意合併，7 題都照建議（該文件第 7 節）。接著選了中國用語：[中國用語第一批](planning/china-terms.md) `FUX-LEX-002`，49 個用正體字寫出的中國大陸用語，info，附臺灣詞界保護；擁有者同日同意合併，7 題都照建議（該文件第 7 節）。再來是[語氣規則第二批](planning/tone-rules.md)（該文件第 8 節）：擴充 `FUX-MKT-001`、`002`，新增 `FUX-MKT-003`（空泛的商業術語，例如「賦能」「一站式解決方案」），info；擁有者同日同意，5 題都照建議（第 8.6 節）。之後擁有者選了拿其他專案量誤報：[開源語料量測](research/experiments/oss-fp-measurement.md)在重建的 P5 與 5 個開源專案上跑 14 條規則，字元層 0 誤報；5 個問題待擁有者決定（該文件第 7 節）。
 
@@ -138,7 +138,7 @@ Phase 0 做了三輪研究，再做一次綜合，把結論寫進本 repo 的 `d
 
 ## 6. 下一步
 
-0. 開源語料量測（2026-12-26）：請擁有者決定 [oss-fp-measurement.md](research/experiments/oss-fp-measurement.md) 第 7 節的 5 個問題，主要是「字符」（glyph）怎麼處理，以及稱謂與語氣規則要不要只在介面語系檔上量。語氣規則兩批與中國用語第一批的問題擁有者都已決定（[tone-rules.md](planning/tone-rules.md) 第 7、8.6 節、[china-terms.md](planning/china-terms.md) 第 7 節）。
+0. 開源語料量測：擁有者 2026-12-27 決定了第 7 節的 5 題，三項修正已做（[oss-fp-measurement.md](research/experiments/oss-fp-measurement.md) 第 9 節）。還沒做：`logger.info` 這類其他紀錄工具的判斷；JSON 報告加略過數目要改報告 Schema；「字符」作 character 的用法要等英文原文的詞義規則。
 1. 順序調整（2026-12-26）：路線圖要 Phase 2 閘門過了才進 Phase 3。字元層在 P5 上的誤報量測需要能執行規則的引擎，首批規則的範例也還沒被引擎跑過，所以先做了[檢查器預覽版](planning/engine-preview.md)。P5 量測已做（見第 0 項）；接下來是詞彙層擴充，另開 PR。Phase 2 與 MVP 都還沒完成：Phase 2 閘門還要每條規則都有測試與證據欄位，error 規則要有機會數。
 2. 請擁有者決定 O1、O2、編譯核心門檻與 G15，並依[待決事項](planning/decisions-needed.md)第 13 節安排治理與 Schema 問題。Phase 2 寫規則前先處理規則 ID 與證據欄位。
 3. Phase 2 依證據提出其餘五個開關的預設值，再另寫 prereg 重算。新的盲標要把工作目錄與凍結輸出分開。
@@ -206,3 +206,4 @@ Phase 0 做了三輪研究，再做一次綜合，把結論寫進本 repo 的 `d
 - 2026-12-26：[語氣規則第二批](planning/tone-rules.md)（第 8 節）。規則資料升為 0.4.0。`FUX-MKT-001` 加 18 個詞（例如「劃時代」「引領未來」「駕馭未來」「您的最佳選擇」），`FUX-MKT-002` 加 6 個（例如「輕鬆駕馭」「一手掌握」），新增 `FUX-MKT-003` 空泛的商業術語 13 個詞（例如「賦能」「一站式解決方案」「無縫整合」），三條都是 info。「一站式服務」「無縫」「解決方案」單獨出現等有事實性用法的詞不收。範例加 89 個，289/289 個符合；單元測試 50 個。詞表自編，沒有量測；在擁有者的兩個未公開專案上試跑過，結果只回報給擁有者。
 - 2026-12-26：記錄擁有者對語氣規則第二批的決定：5 題都照建議（[tone-rules.md](planning/tone-rules.md) 第 8.6 節、[待決事項](planning/decisions-needed.md)第 13 節）。
 - 2026-12-26：[開源語料量測](research/experiments/oss-fp-measurement.md)。用 G5 的 commit 重建 P5，另加 Saleor、Ghost、Excalidraw、Hoppscotch、Jitsi Meet（都是寬鬆授權），共 59,229 個去重字串，跑 14 條規則，先做 prereg，以種子 20261226 分 dev 與 test。字元層 30 次命中全是真問題，P5 部分 0 誤報（每萬字串單尾上界 0.53）。`FUX-PROF-001` 抽樣 32/80 是誤報，全在 Common Voice 的一般句子；`FUX-LEX-002` 32 筆中 TP 9、FP 1、UN 22。依 dev 修正 1 筆：`FUX-LEX-002` 加詞界保護「公民黑客」，規則資料升為 0.4.1，範例 290 個，單元測試照舊 50 個（擴充 1 個）。修正前後分開報。單一模型家族的單次標註，只當內部參考。在擁有者的一個未公開專案上也跑過，結果只回報給擁有者。
+- 2026-12-27：記錄擁有者對開源語料量測 5 題的決定，並修三個問題（[oss-fp-measurement.md](research/experiments/oss-fp-measurement.md) 第 9 節）。(1) T3 不檢查 `console.log`、`console.error` 等呼叫的引數，略過的數目寫在終端機摘要；`alert`、`toast`、`throw new Error` 照常檢查。(2) 規則資料升為 0.5.0：`FUX-LEX-001` 加「什麽」「怎麽」「那麽」「這麽」「多麽」，warning；「幺麽」這類讀 mó 的用法不報。(3) `FUX-LEX-002` 移出「字符」，「字符串」維持。稱謂與語氣規則以後只在介面語系檔上量，記成[凍結紀錄](planning/internal-eval-plan-freeze.md)的一筆修訂。範例 297/297 符合；單元測試 55 個。同一批語料重跑：`FUX-LEX-001` 0 → 3 筆（都是 TP），`FUX-LEX-002` 31 → 12 筆（少掉的 19 筆都是「字符」，原本標 UN）；修正是看過這批資料後定的，數字是樣本內。在擁有者的一個未公開專案上也重跑過，結果只回報給擁有者。

@@ -31,7 +31,7 @@ class Examples(unittest.TestCase):
                     self.assertEqual(bool(got), ex['expect'] == 'flag')
                     if 'severity' in ex:
                         self.assertEqual({r.severity for r in got}, {ex['severity']})
-        self.assertEqual(total, 290)
+        self.assertEqual(total, 297)
 
     def test_at_least_five_positive_and_negative_per_rule(self):
         for rule in RULES.rules:
@@ -87,6 +87,19 @@ class Behaviour(unittest.TestCase):
     def test_lexical_protect_and_overlap(self):
         self.assertEqual(run('皇后來訪'), [])
         self.assertEqual(run('之后來'), [('FUX-LEX-001', 'warning')])
+
+    def test_u9ebd_mo_words_but_not_the_character_alone(self):
+        # 麽 (U+9EBD) is outside Big5 and outside S2', so only these fixed words catch it.
+        for text, term, prefer in (('為什麽', '什麽', '什麼'), ('怎麽辦', '怎麽', '怎麼'),
+                                   ('那麽多', '那麽', '那麼'), ('這麽大', '這麽', '這麼'),
+                                   ('多麽好', '多麽', '多麼')):
+            with self.subTest(text=text):
+                got = [(text[r.start:r.end], r.suggestion, r.severity)
+                       for r in check_text(RULES, FORMAL, text)]
+                self.assertEqual(got, [(term, prefer, 'warning')])
+        for text in ('幺麽小事', '麽', '什麼', '這麼做之後'):
+            with self.subTest(text=text):
+                self.assertEqual(run(text), [])
 
 
 class ToneRules(unittest.TestCase):
@@ -168,6 +181,13 @@ class RegionalTerms(unittest.TestCase):
         self.assertEqual([h[1] for h in self.found('「視頻')], ['視頻'])
         self.assertEqual([h[1] for h in self.found('電視上看視頻')], ['視頻'])
         self.assertEqual([h[1] for h in self.found('防範黑客入侵')], ['黑客'])
+
+    def test_zifu_is_not_listed_but_zifuchuan_is(self):
+        # 字符 is often glyph, where 字元 would be wrong (oss-fp-measurement.md section 9).
+        for text in ('字符邊界', '最多 20 個字符', '文字符號'):
+            with self.subTest(text=text):
+                self.assertEqual(self.found(text), [])
+        self.assertEqual(self.found('輸入字符串'), [('FUX-LEX-002', '字符串', '字串', 'info')])
 
     def test_marketing_and_legal_roles_skip_tone_rules_only(self):
         text = '業界領先，一鍵搞定的軟件'
