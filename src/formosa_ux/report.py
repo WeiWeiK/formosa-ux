@@ -164,6 +164,9 @@ def to_text(report, excerpts, notes):
                      inp['files'], inp['strings']['T1'], inp['strings']['direct'],
                      inp['strings']['T3'], notes['excluded_dirs'], inp['excluded']['files'],
                      inp['excluded']['strings']))
+    if notes.get('log_strings'):
+        lines.append('摘要：略過 console 紀錄訊息（console.log、console.error 等呼叫的引數）中的'
+                     '原始碼字面值 %d 個；這些是給工程師看的，不檢查。' % notes['log_strings'])
     lines.append('摘要：發現 %d 筆：錯誤 %d、警告 %d、提示 %d；依忽略設定略過 %d 筆。' % (
         report['stats']['findings'], stats['error'], stats['warning'], stats['info'],
         notes['suppressed']))

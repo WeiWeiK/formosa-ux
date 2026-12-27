@@ -245,7 +245,7 @@ class Report(CliCase):
     def test_self_test_command(self):
         res = self.cli('self-test')
         self.assertEqual(res.code, 0, res.text)
-        self.assertIn('290 個範例：290 個符合、0 個不符', res.text)
+        self.assertIn('297 個範例：297 個符合、0 個不符', res.text)
 
 
 class Positions(CliCase):
@@ -321,6 +321,36 @@ class SourceFiles(CliCase):
                                (3, 14, 'FUX-PROF-001'), (3, 23, 'FUX-CHAR-001'),
                                (4, 16, 'FUX-CHAR-001')])
         self.assertEqual(res.code, 0)  # T3 is at most warning
+
+    def test_console_arguments_are_counted_not_checked(self):
+        self.write('a.ts', 'console.log("登入失败", e); const a = "设定"; toast("连线中");\n'
+                           'console.error(`使用者 ${u.name("设")} 的设定 (x)`,\n'
+                           '  f("內部(设)"), { a: [1, (2)] }, \'纪錄)\')\n'
+                           'throw new Error("无法連線");\n'
+                           "alert('设定'); window.console.warn('设'); myconsole.log('设');\n"
+                           'console.debug(/\\)/, "设") ; const b = "设";\n'
+                           'console . info ?.("设"); console.table(["设"]);\n')
+        res, report = self.check_json('a.ts')
+        got = [(f['line'], f['column']) for f in report['findings']]
+        self.assertEqual(got, [(1, 36), (1, 48), (1, 49), (4, 18), (5, 8), (5, 55), (6, 39)])
+        self.assertEqual(report['input']['strings']['T3'], 6)
+        text = self.cli('check', 'a.ts').text
+        self.assertIn('略過 console 紀錄訊息（console.log、console.error 等呼叫的引數）中的'
+                      '原始碼字面值 9 個', text)
+
+    def test_unclosed_console_call_does_not_hide_the_rest(self):
+        self.write('a.ts', 'console.log("设定"\nconst b = "设";\n')
+        res, report = self.check_json('a.ts')
+        self.assertEqual([f['line'] for f in report['findings']], [1, 2])
+        self.assertNotIn('略過 console', self.cli('check', 'a.ts').text)
+
+    def test_console_arguments_in_vue_template(self):
+        self.write('a.vue', '<template><button @click="console.log(\'设定\')">设定</button>'
+                            '</template>\n<script>\nconsole.log(\n  "设",\n  `${"设"}`\n);\n'
+                            'const t = "设";\n</script>\n')
+        res, report = self.check_json('a.vue')
+        self.assertEqual([f['line'] for f in report['findings']], [1, 7])
+        self.assertIn('原始碼字面值 3 個', self.cli('check', 'a.vue').text)
 
     def test_han_identifiers_are_not_text(self):
         self.write('a.ts', "const m = {請款單:'1', 出貨單: '2'}[k];\nsay(`x`, { 秒: s });\n"

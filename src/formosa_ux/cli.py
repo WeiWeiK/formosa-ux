@@ -82,6 +82,7 @@ class Run:
         self.findings = []
         self.excerpts = {}
         self.counts = dict(files=0, T1=0, T3=0, direct=0, excluded_files=0, excluded_strings=0)
+        self.log_strings = 0
         self.suppressed = 0
         self.excluded_dirs = 0
         self.unchecked = {}
@@ -241,6 +242,7 @@ class Run:
                     line = index.line_of(offset) + (1 if mode == 'next-line' else 0)
                     directives.setdefault(line, set()).update(ids)
                 self.counts['T3'] += len(units)
+                self.log_strings += scan.log_strings
         except InputError as exc:
             self.error(rel, exc.message, text, exc.offset)
             return
@@ -282,6 +284,7 @@ class Run:
                            self.findings if self.ruleset else [], self.fail_on, self.errors)
         notes = {'rules': len(self.ruleset.rules) if self.ruleset else 0,
                  'suppressed': self.suppressed, 'excluded_dirs': self.excluded_dirs,
+                 'log_strings': self.log_strings,
                  'unchecked': sorted(self.unchecked.items()), 'disabled': sorted(self.disabled)}
         return report, rep.to_text(report, self.excerpts, notes)
 

@@ -6,7 +6,9 @@
 - Direct input: JSONL, one object per line: text, plus optional id, role, role_source, locale, facts.
 - T3: string literals, template literals and JSX/HTML text in .ts .tsx .js .jsx .mjs .vue .astro
   .html. This is a lexical heuristic, not a parser: report-only (ADR 0007 point 3). Comments are
-  skipped (ADR 0007 point 5); a comment may carry an ignore directive.
+  skipped (ADR 0007 point 5); a comment may carry an ignore directive. The arguments of
+  console.log/error/warn/info/debug/... calls are log messages for engineers, not UI text: their
+  literals are counted (SourceScan.log_strings) and not checked.
 
 Offsets are code points into the decoded file with any leading BOM removed (schemas-v0.md 7.1).
 Nothing here imports or runs code from the scanned files.
@@ -273,10 +275,15 @@ class SourceScan:
         self.units = []
         self.directives = []  # (offset, 'line' | 'next-line', [rule ids])
         self.errors = []      # (offset, message)
+        self.log_strings = 0  # CJK literals skipped because they are console.* arguments
+        self.muted = 0        # > 0 while lexing the arguments of a console.* call
 
     def add(self, unit):
         if CJK.search(unit.text):
-            self.units.append(unit)
+            if self.muted:
+                self.log_strings += 1
+            else:
+                self.units.append(unit)
 
     def add_plain(self, start, end):
         seg = self.text[start:end]
@@ -362,13 +369,43 @@ _IDENT_RUN = re.compile(r'[\w$\u2e80-\u2fdf\u3007\u3400-\u4dbf\u4e00-\u9fff\uf90
 _SPACES = re.compile(r'[ \t]*')
 _DECL_BEFORE = re.compile(r'\b(?:const|let|var|function|class)\s+\Z')
 _WORD_BEFORE = re.compile(r'([A-Za-z_$][A-Za-z0-9_$]*)\Z')
+# console methods whose arguments go to the developer console. Calls that may reach users
+# (alert, toast, throw new Error, ...) are not listed and stay checked.
+_CONSOLE_CALL = re.compile(r'console\s*\??\.\s*(?:log|info|warn|error|debug|trace|dir|dirxml|'
+                           r'table|group|groupCollapsed|assert|count|timeLog)\s*(?:\?\.\s*)?\(')
 
 
-def scan_js(scan, i, end, stop_at_brace=False):
+def _skip_console_call(scan, i, end):
+    """If text[i:] is a console.* call, lex its arguments without collecting them and return the
+    index after the closing ')'. Return None when it is not one, or has no closing ')' (then the
+    text is lexed as ordinary code, so a broken file cannot hide the rest of itself)."""
+    text = scan.text
+    if i > 0 and (_IDENT.match(text[i - 1]) or CJK.match(text[i - 1])):
+        return None
+    m = _CONSOLE_CALL.match(text, i, end)
+    if not m:
+        return None
+    saved = (scan.log_strings, len(scan.directives), len(scan.errors))
+    scan.muted += 1
+    try:
+        close = scan_js(scan, m.end(), end, stop_at_paren=True)
+    finally:
+        scan.muted -= 1
+    if close >= end:
+        scan.log_strings = saved[0]
+        del scan.directives[saved[1]:]
+        del scan.errors[saved[2]:]
+        return None
+    return close + 1
+
+
+def scan_js(scan, i, end, stop_at_brace=False, stop_at_paren=False):
     """Lex JavaScript/TypeScript (with JSX) in text[i:end]. With stop_at_brace, return the index
-    of the first unmatched '}' (template ${...}, Astro {...}); otherwise return end."""
+    of the first unmatched '}' (template ${...}, Astro {...}); with stop_at_paren, of the first
+    unmatched ')' (console.* arguments); otherwise, or when there is none, return end."""
     text = scan.text
     depth = 0
+    parens = 0
     prev = ''           # last significant code character
     prev_end = i        # where the last significant token ended
     seg_start = i       # JSX text may start here (after '>', '}', or a token)
@@ -425,12 +462,24 @@ def scan_js(scan, i, end, stop_at_brace=False):
             i = prev_end = seg_start = stop
             prev = '"'
             continue
+        if ch == 'c':
+            after = _skip_console_call(scan, i, end)
+            if after is not None:
+                i = prev_end = seg_start = after
+                prev = ')'
+                continue
         if ch == '{':
             depth += 1
         elif ch == '}':
             if depth == 0 and stop_at_brace:
                 return i
             depth -= 1
+        elif ch == '(':
+            parens += 1
+        elif ch == ')':
+            if parens == 0 and stop_at_paren:
+                return i
+            parens -= 1
         if ch in '>}':
             seg_start = i + 1
         prev, prev_end = ch, i + 1
