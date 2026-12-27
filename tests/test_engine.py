@@ -31,7 +31,7 @@ class Examples(unittest.TestCase):
                     self.assertEqual(bool(got), ex['expect'] == 'flag')
                     if 'severity' in ex:
                         self.assertEqual({r.severity for r in got}, {ex['severity']})
-        self.assertEqual(total, 289)
+        self.assertEqual(total, 290)
 
     def test_at_least_five_positive_and_negative_per_rule(self):
         for rule in RULES.rules:
@@ -161,11 +161,13 @@ class RegionalTerms(unittest.TestCase):
         self.assertEqual((rule.layer, rule.severity, rule.fix_class), ('lexical', 'info', 'suggest'))
 
     def test_word_guards_and_quotes(self):
-        for text in ('電視頻道', '全屏東縣', '文字符合', '黑客松', '頻帶寬度', '「視頻」', '《軟件》'):
+        for text in ('電視頻道', '全屏東縣', '文字符合', '黑客松', '公民黑客', '頻帶寬度', '「視頻」',
+                     '《軟件》'):
             with self.subTest(text=text):
                 self.assertEqual(self.found(text), [])
         self.assertEqual([h[1] for h in self.found('「視頻')], ['視頻'])
         self.assertEqual([h[1] for h in self.found('電視上看視頻')], ['視頻'])
+        self.assertEqual([h[1] for h in self.found('防範黑客入侵')], ['黑客'])
 
     def test_marketing_and_legal_roles_skip_tone_rules_only(self):
         text = '業界領先，一鍵搞定的軟件'
